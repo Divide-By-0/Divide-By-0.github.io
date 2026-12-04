@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultrasonic mist buying preview</title>
+<style>
+:root{color-scheme:light;--paper:#f4f7f6;--ink:#14272b;--soft:#4a6569;--line:#c5d4d1;--green:#0c5c4e;--mint:#d9f0e6;--panel:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(1330px,calc(100% - 64px));margin:0 auto;padding:40px 0 64px}
+header.top{border-bottom:1px solid var(--line);padding-bottom:26px}
+h1,h2,h3,p,dl,figure{margin:0}
+h1{font-size:clamp(36px,5vw,69px);font-weight:700;letter-spacing:-.063em;line-height:1.01}
+h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.043em;line-height:1.15}
+h3{font-size:20px;letter-spacing:-.035em;line-height:1.15;text-wrap:balance}
+header p{color:var(--soft);max-width:80ch;margin-top:12px}
+strong{font-weight:700}
+a{color:var(--green);text-underline-offset:.15em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #15765f;outline-offset:4px}
+.shortlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.shortlist a{display:block;background:#e6f0ec;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none}
+.shortlist a:hover{background:var(--mint)}
+.shortlist strong{display:block;font-size:18px;color:var(--ink)}
+.shortlist small{display:block;color:var(--soft);margin-top:3px}
+.physics{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:24px 0;padding:18px}
+.physics figure{align-self:center}
+.physics img,.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#10232b;border-radius:8px}
+.physics p{margin:9px 0;color:#28484c}
+.physics figcaption,.card figcaption{margin-top:6px;color:var(--soft);font-size:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+button{font-size:13px;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:6px 11px}
+button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}
+.cataloggroup{margin-top:35px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.card{display:grid;grid-template-columns:minmax(125px,39%) 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;scroll-margin-top:14px}
+.card:target{outline:3px solid #80c8b1;outline-offset:2px}
+.cardtext{min-width:0}
+.title{display:flex;flex-direction:column;gap:5px}
+.price{font-size:14px;font-weight:700;color:var(--green)}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
+dt{font-size:11px;line-height:1.2;color:var(--soft)}
+dd{margin:3px 0 0;font-size:13px;line-height:1.25;overflow-wrap:anywhere;font-weight:650}
+.eta{margin-top:9px;background:#e8f3ef;padding:5px 8px;border-radius:6px;font-size:12px}
+.eta strong{padding-right:4px}
+.fit{margin-top:8px;font-size:13px;color:#29474a}
+nav{display:flex;flex-wrap:wrap;gap:4px 11px;margin-top:8px;font-size:12px}
+nav span{color:var(--soft)}
+details{font-size:14px;color:#29474a;margin-top:18px}
+summary{color:var(--ink);font-weight:650;cursor:pointer}
+details p{margin-top:8px}
+footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:1050px){.card{grid-template-columns:minmax(125px,33%) 1fr}}
+@media(max-width:850px){main{width:calc(100% - 32px);padding-top:25px}.cards{grid-template-columns:1fr}.card{grid-template-columns:minmax(125px,36%) 1fr}.physics{grid-template-columns:minmax(150px,38%) 1fr}}
+@media(max-width:540px){.shortlist,.physics{grid-template-columns:1fr}.physics figure{max-width:320px}.card{grid-template-columns:1fr}.card figure{max-width:320px}.toolbar{align-items:flex-start}.title{flex-direction:row;align-items:baseline;justify-content:space-between}.price{text-align:right}}
+.used{margin-top:24px;padding:20px;background:#e6f0ec;border:1px solid var(--line);border-radius:14px}.used-note{margin-top:8px;color:var(--soft);font-size:13px}.used-listing{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.used-listing .price{margin-top:5px}.used-jump{display:inline-block;margin-top:14px;font-size:14px;font-weight:650}@media(max-width:540px){.used{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<h1>Ultrasonic mist buying preview</h1>
+<p>22 options for a three-foot mist tree. Prices are in USD. Shipping is for San Francisco, CA, with checkout or freight quotes called out where a delivery date is unavailable. Checked December 3, 2026, Pacific time.</p>
+<div class="shortlist" aria-label="Recommended tests">
+<a href="#hh3"><strong>Two 3-disc heads</strong><small>$199.98 · 3 L/h combined · est. 2–7 business days</small></a>
+<a href="#t7"><strong>Cloudforge T7</strong><small>$179 · 1.3 L/h · est. 1–6 business days if UPS Ground</small></a>
+<a href="#hh12XL"><strong>12XL head</strong><small>$299.99 · 9 L/h · requires a large reservoir</small></a>
+</div>
+<a class="used-jump" href="#used">Used and open-box options near San Francisco</a>
+</header>
+<section id="used" class="used" aria-labelledby="used-heading">
+<h2 id="used-heading">Used and open-box listings</h2>
+<p class="used-note">Checked December 3, 2026. Shipped totals are before tax and use the shipping shown by eBay. The eBay dates below are the public quotes for Phoenix ZIP 85032. A San Francisco delivery date still needs a ZIP quote.</p>
+<div class="cards">
+<article class="used-listing">
+<h3>House of Hydro 12-disc head</h3>
+<p class="eta"><strong>Phoenix reference</strong> Dec 8–11, UPS Ground. The transformer and float ship separately, so allow roughly 2–7 business days for those.</p>
+<p class="price">$132.94 with listed shipping · Used · San Marcos, CA</p>
+<p class="fit">The photos show the head and cable. Budget $74.99 for the U.S. transformer and $24.99 for the float, bringing it to about <strong>$232.92</strong> before spare discs. The complete new kit is $249.99 with free U.S. shipping. Rated 6 L/h, 263 W and ~1.7 MHz.</p>
+<nav><a href="https://www.ebay.com/itm/318767980692">eBay listing</a><a href="https://thehouseofhydro.com/products/replacement-power-supply?variant=32228217585801">Transformer</a><a href="https://thehouseofhydro.com/products/replacement-floats-buoys?variant=34324906213513">Float</a><a href="#hh12">New kit and real footage</a></nav>
+</article>
+<article class="used-listing">
+<h3>House of Hydro 12-disc with transformer</h3>
+<p class="eta"><strong>Phoenix reference</strong> Dec 8–11, UPS Ground. Allow roughly 2–7 business days if ordering the float separately.</p>
+<p class="price">$214.94 with listed shipping · Open box · San Marcos, CA</p>
+<p class="fit">The U.S. transformer is pictured. Add a $24.99 float for <strong>$239.93</strong> before any spare discs. At the asking price, the full new kit is about $10 more. The eBay seller accepts offers.</p>
+<nav><a href="https://www.ebay.com/itm/318767986048">eBay listing</a><a href="#hh12">New kit and real footage</a></nav>
+</article>
+<article class="used-listing">
+<h3>House of Hydro 5-disc kit</h3>
+<p class="eta"><strong>Phoenix reference</strong> Dec 9–16, USPS Priority Mail.</p>
+<p class="price">$129.24 with listed shipping · Used · Hudson, OH</p>
+<p class="fit">The seller lists a float and spare discs and says the unit runs fine with under 500 hours of use. Rated 1.9 L/h, 82 W and ~1.7 MHz. The complete new kit is $149.99 with free U.S. shipping.</p>
+<nav><a href="https://www.ebay.com/itm/156253769329">eBay listing</a><a href="#hh5">New kit and real footage</a></nav>
+</article>
+<article class="used-listing">
+<h3>Three separate single-disc heads</h3>
+<p class="eta"><strong>Phoenix reference</strong> Dec 8–14, USPS Ground Advantage.</p>
+<p class="price">$54 with listed shipping · Used · New London, CT</p>
+<p class="fit">The photo shows three heads of mixed designs, one wall adapter and one float. Confirm which heads work and how many compatible adapters are included before counting on simultaneous outlets. Three current House of Hydro 1-disc kits cost $98.97 new.</p>
+<nav><a href="https://www.ebay.com/itm/227431268068">eBay listing</a><a href="#hh1">New kit and real footage</a></nav>
+</article>
+<article class="used-listing">
+<h3>House of Hydro 3-disc kit</h3>
+<p class="eta"><strong>Pickup</strong> As soon as the Oakland seller can meet.</p>
+<p class="price">$150 · Used · Oakland pickup</p>
+<p class="fit">The listing photo shows the 3-disc box marked 1.5 L/h. The current model is rated 62 W and ~1.7 MHz. The complete new kit is $99.99 with free U.S. shipping, so the pickup only makes sense at a lower offer or if timing matters.</p>
+<nav><a href="https://offerup.com/item/detail/6bd8f356-e946-3042-a125-ae0143a51199">OfferUp listing</a><a href="#hh3">New kit and real footage</a></nav>
+</article>
+<article class="used-listing">
+<h3>PureGuardian 2-gallon humidifier</h3>
+<p class="eta"><strong>Pickup</strong> As soon as the San Carlos seller can meet.</p>
+<p class="price">$20 · Used · San Carlos pickup</p>
+<p class="fit">The photo identifies a PureGuardian ultrasonic room humidifier. Use cool mist for a small plume or lighting test. The exact model, atomizer frequency and mist output are unverified.</p>
+<nav><a href="https://offerup.com/item/detail/b6aacdb1-3339-3297-a9e8-5174cfac5298">OfferUp listing</a></nav>
+</article>
+</div>
+</section>
+<section class="physics" aria-labelledby="how">
+<figure><img src="media/be547e7f0e209659.jpg" data-gif="media/fa49f7d260417ef4.gif" data-poster="media/be547e7f0e209659.jpg" alt="Supplier footage of a single-disc ultrasonic fogger making mist" width="320" height="180"><figcaption>Supplier footage · single-disc fogger</figcaption></figure>
+<div>
+<h2 id="how">How water becomes mist</h2>
+<p>A piezo disc flexes when driven by an alternating voltage. In a submerged fogger, its vibration creates tiny surface ripples. When the ripples become unstable, drops pinch off and scatter light. A vibrating-mesh atomizer instead pushes liquid through microscopic holes.</p>
+<p><strong>Frequency</strong> is how fast the atomizer vibrates. In comparable free-surface designs, higher frequency generally makes smaller droplets. The classic capillary-wave estimate varies roughly as frequency to the power of −⅔. In that approximation, moving from 1.7 to 2.4 MHz makes drops about 20% smaller under otherwise similar conditions. Mesh geometry, water depth, and the way a nozzle feeds liquid also affect droplet size.</p>
+<p><strong>Power</strong> is electrical draw or a component rating. It can help drive more or larger discs. Compare <strong>rated water output</strong> for how much mist you can supply, then test how much stays visible. A 60 Hz wall supply and a 1.7 MHz atomizer drive are two different specifications.</p>
+<nav><a href="https://pubs.aip.org/asa/jasa/article-abstract/34/1/6/734260/Ultrasonic-Atomization-of-Liquids">Lang’s atomization paper</a><a href="https://media.physics.hmc.edu/media/pubs/RevSciInstrum_76_113301.pdf#page=8">Measurements at MHz frequencies</a><a href="https://www.youtube.com/watch?v=4Z_AxRAnoJ0">DIY mist waterfall video</a><a href="https://omronhealthcare.com/products/portable-microair-battery-operated-nebulizer-ne-u100">Vibrating-mesh example</a></nav>
+</div>
+</section>
+<div class="toolbar">
+<div class="filters" aria-label="Show equipment category"><button type="button" data-filter="all" aria-pressed="true">All options</button><button type="button" data-filter="Drop-in heads">Drop-in heads</button><button type="button" data-filter="Hose-fed and plumbed">Hose-fed and plumbed</button><button type="button" data-filter="Components and prototypes">Components and prototypes</button><button type="button" data-filter="Industrial and special effects">Industrial and special effects</button></div>
+<div class="filters"><button type="button" id="footage" aria-pressed="false">Footage only</button><button type="button" id="motion" aria-pressed="false">Pause GIFs</button></div>
+</div>
+<details>
+<summary>How to read the delivery and power figures</summary>
+<p>House of Hydro showed all six base U.S. variants available when checked. Its usual handling is same day to two business days from Florida. The 2–7 business-day planning estimate uses USPS Ground Advantage’s two to five business days. The actual UPS or USPS service and delivery date depend on checkout. The Cloudforge T7 estimate combines AC Infinity’s one-business-day dispatch window with UPS Ground’s typical one to five business days. Confirm the service and date at checkout. DigiKey's overnight and two-day labels describe shipping options after dispatch for eligible in-stock orders. No address-level checkout dates were confirmed.</p>
+<p>Adapter capacity, electrical draw, maximum disc power, and installed power are named where each is published. About 1 kg/h of atomized water corresponds to 1 L/h of liquid feed. The same output can look very different depending on condensate loss, enclosure, and how much air is mixed into the plume.</p>
+<p>A large head needs a reservoir sized to manage heat and water depth. House of Hydro’s manual recommends at least a 20-gallon container for the 9- and 12-disc class, with at least 10 gallons in it. Check the exact model's reservoir and duty-cycle guidance before putting a large head into a shallow crown. <a href="https://thehouseofhydro.com/pages/mist-maker-manual">Manufacturer setup guide</a></p>
+</details>
+<section class="cataloggroup" data-section><h2>Drop-in heads</h2><div class="cards">
+<article id="hh1" class="card" data-group="Drop-in heads" data-media="footage" data-eta="estimate">
+  <figure><img src="media/be547e7f0e209659.jpg" data-gif="media/fa49f7d260417ef4.gif" data-poster="media/be547e7f0e209659.jpg" alt="House of Hydro 1 disc · Supplier footage · earlier revision" width="320" height="180"><figcaption>Supplier footage · earlier revision</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>House of Hydro 1 disc</h3><p class="price">$32.99</p></div>
+    <dl><div><dt>Output</dt><dd>0.50 L/h</dd></div><div><dt>Power</dt><dd>22 W draw</dd></div><div><dt>Atomizer frequency</dt><dd>~1.7 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Est. 2–7 business days</p>
+    <p class="fit">One small spillway or a branch-tip test.</p>
+    <nav aria-label="Sources for House of Hydro 1 disc"><a href="https://www.youtube.com/watch?v=Lwz3a7pwHWM" target="_blank" rel="noopener noreferrer">Supplier demo</a> <a href="https://thehouseofhydro.com/products/1-disc-mist-maker-with-float-and-spare-discs" target="_blank" rel="noopener noreferrer">Buy US kit</a> <a href="https://thehouseofhydro.com/pages/mist-maker-manual" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://thehouseofhydro.com/pages/commonly-asked-questions-about-ultrasonic-mist-makers" target="_blank" rel="noopener noreferrer">Seller handling</a> <a href="https://www.usps.com/ship/mail-shipping-services.htm" target="_blank" rel="noopener noreferrer">USPS transit</a> <a href="https://www.ups.com/us/en/support/shipping-support/shipping-services/domestic/ups-ground" target="_blank" rel="noopener noreferrer">UPS transit</a></nav>
+  </div>
+</article>
+
+<article id="hh3" class="card" data-group="Drop-in heads" data-media="footage" data-eta="estimate">
+  <figure><img src="media/773610b0b9532d07.jpg" data-gif="media/e2d5d59a5b378e63.gif" data-poster="media/773610b0b9532d07.jpg" alt="House of Hydro 3 disc · Supplier footage · earlier revision" width="320" height="180"><figcaption>Supplier footage · earlier revision</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>House of Hydro 3 disc</h3><p class="price">$99.99</p></div>
+    <dl><div><dt>Output</dt><dd>1.50 L/h</dd></div><div><dt>Power</dt><dd>62 W draw</dd></div><div><dt>Atomizer frequency</dt><dd>~1.7 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Est. 2–7 business days</p>
+    <p class="fit">Best first buy. Two heads supply 3 L/h across two outlets. The vendor recommends a 5-gallon container or larger for each single-head setup.</p>
+    <nav aria-label="Sources for House of Hydro 3 disc"><a href="https://www.youtube.com/watch?v=a7UIdZmPrSg" target="_blank" rel="noopener noreferrer">Supplier demo</a> <a href="https://thehouseofhydro.com/products/3-disc-mist-maker-with-float-and-spare-discs" target="_blank" rel="noopener noreferrer">Buy US kit</a> <a href="https://thehouseofhydro.com/pages/mist-maker-manual" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://thehouseofhydro.com/pages/commonly-asked-questions-about-ultrasonic-mist-makers" target="_blank" rel="noopener noreferrer">Seller handling</a> <a href="https://www.usps.com/ship/mail-shipping-services.htm" target="_blank" rel="noopener noreferrer">USPS transit</a> <a href="https://www.ups.com/us/en/support/shipping-support/shipping-services/domestic/ups-ground" target="_blank" rel="noopener noreferrer">UPS transit</a></nav>
+  </div>
+</article>
+
+<article id="hh5" class="card" data-group="Drop-in heads" data-media="footage" data-eta="estimate">
+  <figure><img src="media/866e908c4b9da833.jpg" data-gif="media/2dd752cdc5897f35.gif" data-poster="media/866e908c4b9da833.jpg" alt="House of Hydro 5 disc · Supplier footage · earlier revision" width="320" height="180"><figcaption>Supplier footage · earlier revision</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>House of Hydro 5 disc</h3><p class="price">$149.99</p></div>
+    <dl><div><dt>Output</dt><dd>1.90 L/h</dd></div><div><dt>Power</dt><dd>82 W draw</dd></div><div><dt>Atomizer frequency</dt><dd>~1.7 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Est. 2–7 business days</p>
+    <p class="fit">A middle step for a compact crown with one reservoir.</p>
+    <nav aria-label="Sources for House of Hydro 5 disc"><a href="https://www.youtube.com/watch?v=fEbLLOyCJcg" target="_blank" rel="noopener noreferrer">Supplier demo</a> <a href="https://thehouseofhydro.com/products/5-disc-mist-maker-with-float-and-spare-discs" target="_blank" rel="noopener noreferrer">Buy US kit</a> <a href="https://thehouseofhydro.com/pages/mist-maker-manual" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://thehouseofhydro.com/pages/commonly-asked-questions-about-ultrasonic-mist-makers" target="_blank" rel="noopener noreferrer">Seller handling</a> <a href="https://www.usps.com/ship/mail-shipping-services.htm" target="_blank" rel="noopener noreferrer">USPS transit</a> <a href="https://www.ups.com/us/en/support/shipping-support/shipping-services/domestic/ups-ground" target="_blank" rel="noopener noreferrer">UPS transit</a></nav>
+  </div>
+</article>
+
+<article id="hh9" class="card" data-group="Drop-in heads" data-media="footage" data-eta="estimate">
+  <figure><img src="media/91387cd221a59a10.jpg" data-gif="media/7d66a23fbc4f61cf.gif" data-poster="media/91387cd221a59a10.jpg" alt="House of Hydro 9 disc · Supplier footage · earlier revision" width="320" height="180"><figcaption>Supplier footage · earlier revision</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>House of Hydro 9 disc</h3><p class="price">$199.99</p></div>
+    <dl><div><dt>Output</dt><dd>2.50 L/h</dd></div><div><dt>Power</dt><dd>240 W draw</dd></div><div><dt>Atomizer frequency</dt><dd>~1.7 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Est. 2–7 business days</p>
+    <p class="fit">One larger head. The manufacturer’s video shows an earlier 9-disc revision.</p>
+    <nav aria-label="Sources for House of Hydro 9 disc"><a href="https://www.youtube.com/watch?v=gWSNF1xpyMQ" target="_blank" rel="noopener noreferrer">Supplier demo</a> <a href="https://thehouseofhydro.com/products/9-disc-mist-maker-with-float-and-spare-discs" target="_blank" rel="noopener noreferrer">Buy US kit</a> <a href="https://thehouseofhydro.com/pages/mist-maker-manual" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://thehouseofhydro.com/pages/commonly-asked-questions-about-ultrasonic-mist-makers" target="_blank" rel="noopener noreferrer">Seller handling</a> <a href="https://www.usps.com/ship/mail-shipping-services.htm" target="_blank" rel="noopener noreferrer">USPS transit</a> <a href="https://www.ups.com/us/en/support/shipping-support/shipping-services/domestic/ups-ground" target="_blank" rel="noopener noreferrer">UPS transit</a></nav>
+  </div>
+</article>
+
+<article id="hh12" class="card" data-group="Drop-in heads" data-media="footage" data-eta="estimate">
+  <figure><img src="media/670808f09895a396.jpg" data-gif="media/5a9cc9474b05be0c.gif" data-poster="media/670808f09895a396.jpg" alt="House of Hydro 12 disc · Supplier footage · earlier revision" width="320" height="180"><figcaption>Supplier footage · earlier revision</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>House of Hydro 12 disc</h3><p class="price">$249.99</p></div>
+    <dl><div><dt>Output</dt><dd>6.00 L/h</dd></div><div><dt>Power</dt><dd>263 W draw</dd></div><div><dt>Atomizer frequency</dt><dd>~1.7 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Est. 2–7 business days</p>
+    <p class="fit">High-output head for a short, wide spillway. The seller recommends a 20-gallon or larger reservoir for this class.</p>
+    <nav aria-label="Sources for House of Hydro 12 disc"><a href="https://www.youtube.com/watch?v=bb7EeJytbPw" target="_blank" rel="noopener noreferrer">Supplier demo</a> <a href="https://thehouseofhydro.com/products/12-disc-mist-maker-with-float-and-spare-discs" target="_blank" rel="noopener noreferrer">Buy US kit</a> <a href="https://thehouseofhydro.com/pages/mist-maker-manual" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://thehouseofhydro.com/pages/commonly-asked-questions-about-ultrasonic-mist-makers" target="_blank" rel="noopener noreferrer">Seller handling</a> <a href="https://www.usps.com/ship/mail-shipping-services.htm" target="_blank" rel="noopener noreferrer">USPS transit</a> <a href="https://www.ups.com/us/en/support/shipping-support/shipping-services/domestic/ups-ground" target="_blank" rel="noopener noreferrer">UPS transit</a></nav>
+  </div>
+</article>
+
+<article id="hh12XL" class="card" data-group="Drop-in heads" data-media="footage" data-eta="estimate">
+  <figure><img src="media/444fd1765e0e6d42.jpg" data-gif="media/dec2daa7736e8e4a.gif" data-poster="media/444fd1765e0e6d42.jpg" alt="House of Hydro 12XL · Supplier footage · two 12XL heads" width="320" height="180"><figcaption>Supplier footage · two 12XL heads</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>House of Hydro 12XL</h3><p class="price">$299.99</p></div>
+    <dl><div><dt>Output</dt><dd>9.00 L/h</dd></div><div><dt>Power</dt><dd>319 W draw</dd></div><div><dt>Atomizer frequency</dt><dd>~1.7 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Est. 2–7 business days</p>
+    <p class="fit">High-output head. The stage demo uses two 12XL heads together.</p>
+    <nav aria-label="Sources for House of Hydro 12XL"><a href="https://www.youtube.com/watch?v=OrR-QxIu6Fo" target="_blank" rel="noopener noreferrer">Two-head stage demo</a> <a href="https://thehouseofhydro.com/products/12-disc-xl-mist-maker-with-float-and-spare-discs" target="_blank" rel="noopener noreferrer">Buy US kit</a> <a href="https://thehouseofhydro.com/pages/mist-maker-manual" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://thehouseofhydro.com/pages/commonly-asked-questions-about-ultrasonic-mist-makers" target="_blank" rel="noopener noreferrer">Seller handling</a> <a href="https://www.usps.com/ship/mail-shipping-services.htm" target="_blank" rel="noopener noreferrer">USPS transit</a> <a href="https://www.ups.com/us/en/support/shipping-support/shipping-services/domestic/ups-ground" target="_blank" rel="noopener noreferrer">UPS transit</a></nav>
+  </div>
+</article>
+
+<article id="mx12" class="card" data-group="Drop-in heads" data-media="photo" data-eta="quote">
+  <figure><img src="media/9cf4655886deeb03.jpg" alt="Mxmoonant 12-head · Product photo" width="320" height="180"><figcaption>Product photo</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Mxmoonant 12-head</h3><p class="price">Check retailer</p></div>
+    <dl><div><dt>Output</dt><dd>Up to 8.4 L/h</dd></div><div><dt>Power</dt><dd>400 W supply rating</dd></div><div><dt>Atomizer frequency</dt><dd>Unpublished</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Checkout estimate needed</p>
+    <p class="fit">A high-output alternative. The 400 W label describes the supplied adapter, so it cannot be compared directly with measured wall draw.</p>
+    <nav aria-label="Sources for Mxmoonant 12-head"><a href="https://www.youtube.com/watch?v=v2mH_UNSmWM" target="_blank" rel="noopener noreferrer">Related 10-head demo</a> <a href="https://www.gosupps.com/mxmoonant-mist-maker-12-head-ultrasonic-fogger-8-4l-h-fogger-humidifier-400w-for-hydroponics-landscape-festival-atmosphere-food-preservation-mist-maker-12-head.html" target="_blank" rel="noopener noreferrer">Retail listing</a> <a href="https://www.gosupps.com/international-shipping" target="_blank" rel="noopener noreferrer">Retailer shipping</a> <a href="https://www.gosupps.com/media/catalog/product/cache/25/image/9df78eab33525d08d6e5fb8d27136e95/7/1/71VJV848jeL.jpg" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="con10" class="card" data-group="Drop-in heads" data-media="footage" data-eta="quote">
+  <figure><img src="media/fd9a19ab9fd92fe1.jpg" data-gif="media/48012378c0f9ecc9.gif" data-poster="media/fd9a19ab9fd92fe1.jpg" alt="Conloon CL-MK10 kit · Supplier footage · CL-MK10" width="320" height="180"><figcaption>Supplier footage · CL-MK10</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Conloon CL-MK10 kit</h3><p class="price">$70 before freight</p></div>
+    <dl><div><dt>Output</dt><dd>7 L/h</dd></div><div><dt>Power</dt><dd>See order configuration</dd></div><div><dt>Atomizer frequency</dt><dd>1.7 MHz family</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Factory quote + freight</p>
+    <p class="fit">OEM submersible kit. Confirm the exact transformer, frequency and US wall plug on the quoted set.</p>
+    <nav aria-label="Sources for Conloon CL-MK10 kit"><a href="https://www.madeinchina.com/video/show-Cl-Mk10-Conloon-Mini-Mist-Maker-Ultrasonic-Industrial-Humidifier_995677.html" target="_blank" rel="noopener noreferrer">Supplier demo</a> <a href="https://conloon.en.made-in-china.com/product/NFmQUGjDORkn/China-Wholesale-Ultrasonic-Industrial-Mist-Maker-10-Head-Set.html" target="_blank" rel="noopener noreferrer">Factory listing</a> <a href="https://conloon.en.made-in-china.com/product/pOqnaxEMvIhi/China-10-Liter-New-Develop-10-Head-Ultrasonic-Cool-Mist-Maker.html" target="_blank" rel="noopener noreferrer">Family specs</a></nav>
+  </div>
+</article></div></section>
+<section class="cataloggroup" data-section><h2>Hose-fed and plumbed</h2><div class="cards">
+<article id="t7" class="card" data-group="Hose-fed and plumbed" data-media="photo" data-eta="estimate">
+  <figure><img src="media/fb284548be52aa4d.jpg" alt="AC Infinity Cloudforge T7 · Product photo" width="320" height="180"><figcaption>Product photo</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>AC Infinity Cloudforge T7</h3><p class="price">$179</p></div>
+    <dl><div><dt>Output</dt><dd>1.30 L/h</dd></div><div><dt>Power</dt><dd>100 W listed</dd></div><div><dt>Atomizer frequency</dt><dd>Unpublished</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Est. 1–6 business days if UPS Ground</p>
+    <p class="fit">The photo shows the current automatic-refill model. The linked video shows an earlier T7.</p>
+    <nav aria-label="Sources for AC Infinity Cloudforge T7"><a href="https://www.youtube.com/watch?v=BTUVZrW6gq4" target="_blank" rel="noopener noreferrer">Earlier T7 demo</a> <a href="https://acinfinity.com/cloudforge-t7-auto-refill-plant-humidifier-15l-with-adaptive-vpd-humidity-controls/" target="_blank" rel="noopener noreferrer">Buy and specs</a> <a href="https://acinfinity.com/pages/company/shipping-times-and-policies.html" target="_blank" rel="noopener noreferrer">Seller handling</a> <a href="https://www.ups.com/us/en/support/shipping-support/shipping-services/domestic/ups-ground" target="_blank" rel="noopener noreferrer">Ground transit</a> <a href="https://cdn11.bigcommerce.com/s-238e9/products/511/images/14302/AC-CFT7-a__51063.1794516539.320.320.jpg?c=2" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="u80" class="card" data-group="Hose-fed and plumbed" data-media="footage" data-eta="quote">
+  <figure><img src="media/149fe18d01970d8c.jpg" data-gif="media/d6a7ccda6a7d365b.gif" data-poster="media/149fe18d01970d8c.jpg" alt="Horticat U80 Pro · U80 Pro footage" width="320" height="180"><figcaption>U80 Pro footage</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Horticat U80 Pro</h3><p class="price">$449.99</p></div>
+    <dl><div><dt>Output</dt><dd>1.58 L/h</dd></div><div><dt>Power</dt><dd>130 W listed</dd></div><div><dt>Atomizer frequency</dt><dd>Unpublished</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Checkout estimate needed</p>
+    <p class="fit">A wall-mounted ultrasonic unit for a continuous water connection. Manufacturer lists 80 US pints per day.</p>
+    <nav aria-label="Sources for Horticat U80 Pro"><a href="https://www.youtube.com/watch?v=IXGoDTJ15JM" target="_blank" rel="noopener noreferrer">U80 Pro video</a> <a href="https://horticat.com/product/u80-pro/" target="_blank" rel="noopener noreferrer">Buy</a> <a href="https://horticat.com/wp-content/uploads/2024/02/U80PRO-manual-Horticat-updated-2024.pdf#page=7" target="_blank" rel="noopener noreferrer">Manual / power</a></nav>
+  </div>
+</article>
+
+<article id="dimplex" class="card" data-group="Hose-fed and plumbed" data-media="footage" data-eta="quote">
+  <figure><img src="media/8e3bfc114668532d.jpg" data-gif="media/3b427f525584b085.gif" data-poster="media/8e3bfc114668532d.jpg" alt="Dimplex Optimyst Pro 1000 · 40-inch Pro 1000 footage" width="320" height="180"><figcaption>40-inch Pro 1000 footage</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Dimplex Optimyst Pro 1000</h3><p class="price">$6,527.98 dealer listing</p></div>
+    <dl><div><dt>Output</dt><dd>40-inch effect width</dd></div><div><dt>Power</dt><dd>460 W appliance</dd></div><div><dt>Atomizer frequency</dt><dd>Unpublished</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Freight estimate on request</p>
+    <p class="fit">A 40-inch strip of illuminated ultrasonic mist. The video shows this model operating in a showroom.</p>
+    <nav aria-label="Sources for Dimplex Optimyst Pro 1000"><a href="https://www.youtube.com/watch?v=U72KvsA_M-g" target="_blank" rel="noopener noreferrer">40-inch Pro 1000 demo</a> <a href="https://www.exceptionalfire.com/products/dimplex-40-opti-myst-pro-built-in-electric-cassette-model-cdfi1000-pro" target="_blank" rel="noopener noreferrer">Buy / freight</a> <a href="https://www.dimplex.com/en-us/node/81561" target="_blank" rel="noopener noreferrer">Manufacturer specs</a></nav>
+  </div>
+</article></div></section>
+<section class="cataloggroup" data-section><h2>Components and prototypes</h2><div class="cards">
+<article id="grove" class="card" data-group="Components and prototypes" data-media="footage" data-eta="estimate">
+  <figure><img src="media/93aea4898f6c6fe0.jpg" data-gif="media/325c04f53c175a9d.gif" data-poster="media/93aea4898f6c6fe0.jpg" alt="Seeed Grove Water Atomization · Maker footage · Grove module in use" width="320" height="180"><figcaption>Maker footage · Grove module in use</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Seeed Grove Water Atomization</h3><p class="price">$10.90</p></div>
+    <dl><div><dt>Output</dt><dd>Unpublished</dd></div><div><dt>Power</dt><dd>2 W max, 5 V input</dd></div><div><dt>Atomizer frequency</dt><dd>105 ± 5 kHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> 3–5 business days if US stock</p>
+    <p class="fit">A small atomizer and driver board for testing a detailed effect near a branch tip. Verify which warehouse serves this SKU.</p>
+    <nav aria-label="Sources for Seeed Grove Water Atomization"><a href="https://www.youtube.com/watch?v=yns77OqJQ3g" target="_blank" rel="noopener noreferrer">Grove maker demo</a> <a href="https://www.seeedstudio.com/Grove-Water-Atomization-v1-0.html" target="_blank" rel="noopener noreferrer">Buy</a> <a href="https://wiki.seeedstudio.com/Grove-Water_Atomization/" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://www.seeedstudio.com/blog/2026/06/05/seeed-studio-18th-anniversary-mid-year-sale/" target="_blank" rel="noopener noreferrer">US warehouse transit</a></nav>
+  </div>
+</article>
+
+<article id="pzstandard" class="card" data-group="Components and prototypes" data-media="photo" data-eta="quote">
+  <figure><img src="media/6e877b9530892817.jpg" alt="Piezo Direct 20 mm standard · Product photo" width="320" height="180"><figcaption>Product photo</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Piezo Direct 20 mm standard</h3><p class="price">$20.00</p></div>
+    <dl><div><dt>Output</dt><dd>0.68 L/h at 23 W</dd></div><div><dt>Power</dt><dd>29 W max at disc</dd></div><div><dt>Atomizer frequency</dt><dd>1.72 ± 0.02 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Stock listed, ETA at checkout</p>
+    <p class="fit">Bare disc rated at 180 V peak-to-peak on the driver output. Useful if discreet branch outlets justify custom electronics and seals.</p>
+    <nav aria-label="Sources for Piezo Direct 20 mm standard"><span>Model demo unavailable</span> <a href="https://piezodirect.com/product/20mm-1-7mhz-ultrasonic-atomizer" target="_blank" rel="noopener noreferrer">Buy and specs</a> <a href="https://piezodirect.com/contact-us/" target="_blank" rel="noopener noreferrer">Local logistics contact</a> <a href="https://piezodirect.com/wp-content/uploads/products/PSU00003-1.JPG" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="pzfocus" class="card" data-group="Components and prototypes" data-media="photo" data-eta="quote">
+  <figure><img src="media/70b8da28bdb4e959.jpg" alt="Piezo Direct 20 mm focused · Product photo" width="320" height="180"><figcaption>Product photo</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Piezo Direct 20 mm focused</h3><p class="price">$20.00</p></div>
+    <dl><div><dt>Output</dt><dd>1.15 L/h at 23 W</dd></div><div><dt>Power</dt><dd>29 W max at disc</dd></div><div><dt>Atomizer frequency</dt><dd>1.7 ± 0.1 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Stock listed, ETA at checkout</p>
+    <p class="fit">Same nominal disc diameter, more quoted output with a focused design and the vendor’s specified water depth. Requires its own matched driver.</p>
+    <nav aria-label="Sources for Piezo Direct 20 mm focused"><span>Model demo unavailable</span> <a href="https://piezodirect.com/product/20mm-1-7mhz-focused-ultrasonic-atomizer" target="_blank" rel="noopener noreferrer">Buy and specs</a> <a href="https://piezodirect.com/contact-us/" target="_blank" rel="noopener noreferrer">Local logistics contact</a> <a href="https://piezodirect.com/wp-content/uploads/products/PSU00005-1.JPG" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="tdk" class="card" data-group="Components and prototypes" data-media="photo" data-eta="estimate">
+  <figure><img src="media/c2e3d531bbdddd22.jpg" alt="TDK NB-59S-09S-0 · Product photo · TDK datasheet" width="320" height="180"><figcaption>Product photo · TDK datasheet</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>TDK NB-59S-09S-0</h3><p class="price">$87.35</p></div>
+    <dl><div><dt>Output</dt><dd>0.45 L/h nominal</dd></div><div><dt>Power</dt><dd>30 W, 48 VAC input</dd></div><div><dt>Atomizer frequency</dt><dd>1.60–1.72 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Next-day or 2-day air options</p>
+    <p class="fit">A commercial module with exposed electronics and parallel operation. DigiKey listed stock. Air transit is conditional on cutoff and checkout.</p>
+    <nav aria-label="Sources for TDK NB-59S-09S-0"><span>Model demo unavailable</span> <a href="https://www.digikey.com/en/products/detail/tdk-corporation/NB-59S-09S-0/1992376" target="_blank" rel="noopener noreferrer">Buy / stock</a> <a href="https://product.tdk.com/en/search/sw_piezo/sw_piezo/nebulizer/info?part_no=NB-59S-09S-0" target="_blank" rel="noopener noreferrer">TDK specs</a> <a href="https://www.digikey.com/en/help-support/delivery-information/delivery-time-and-cost" target="_blank" rel="noopener noreferrer">Shipping options</a> <a href="https://tdktransducers.com/wp-content/uploads/2020/07/NB-59S-09S-0.pdf#page=3" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="sonaer" class="card" data-group="Components and prototypes" data-media="photo" data-eta="quote">
+  <figure><img src="media/0e65e94577aa5901.jpg" alt="Sonaer HF modules and arrays · Product photo · 241T / 241V" width="320" height="180"><figcaption>Product photo · 241T / 241V</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Sonaer HF modules and arrays</h3><p class="price">Quote</p></div>
+    <dl><div><dt>Output</dt><dd>Request water output</dd></div><div><dt>Power</dt><dd>24 VDC module, array by quote</dd></div><div><dt>Atomizer frequency</dt><dd>1.65 / 2.4 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Build and delivery by quote</p>
+    <p class="fit">A lab-grade route for a custom-frequency array. The 2.4 MHz 241 series is sold as modules or in vessels.</p>
+    <nav aria-label="Sources for Sonaer HF modules and arrays"><span>Model demo unavailable</span> <a href="https://sonozap.com/ultrasonic-products/high-frequency-nebulizers/" target="_blank" rel="noopener noreferrer">Modules / quote</a> <a href="https://sonozap.com/services/ultrasonic-nebulizer-arrays/" target="_blank" rel="noopener noreferrer">Arrays / quote</a> <a href="https://sonozap.com/ultrasonic-products/ultrasonic-information-and-processes/" target="_blank" rel="noopener noreferrer">Application notes</a> <a href="https://sonozap.com/wp-content/uploads/2025/11/241.jpg" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article></div></section>
+<section class="cataloggroup" data-section><h2>Industrial and special effects</h2><div class="cards">
+<article id="hu85" class="card" data-group="Industrial and special effects" data-media="photo" data-eta="quote">
+  <figure><img src="media/b491c9adc283e9c5.jpg" alt="Contronics HU-85 · Product photo" width="320" height="180"><figcaption>Product photo</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Contronics HU-85</h3><p class="price">Quote</p></div>
+    <dl><div><dt>Output</dt><dd>0–6 kg/h</dd></div><div><dt>Power</dt><dd>450 W, 230 V</dd></div><div><dt>Atomizer frequency</dt><dd>1.7 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Dealer lead time / freight</p>
+    <p class="fit">Closest industrial match for piping fog around a crown. Four 80 mm or eight 40 mm outlets. Advertised droplets are 1–3 µm.</p>
+    <nav aria-label="Sources for Contronics HU-85"><a href="https://www.youtube.com/channel/UCS2xeAlPCNSo3_yRV9285mg" target="_blank" rel="noopener noreferrer">Manufacturer application videos</a> <a href="https://contronics.nl/en/producten/hu-85/" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://contronics.nl/en/contact/" target="_blank" rel="noopener noreferrer">Sales</a> <a href="https://contronics.nl/wp-content/uploads/2023/07/ep-HU-85_uitgeknipt-1024x683.png" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="carel" class="card" data-group="Industrial and special effects" data-media="photo" data-eta="quote">
+  <figure><img src="media/da9aec0e889bd7e7.jpg" alt="CAREL humiSonic · Product photo · humiSonic family" width="320" height="180"><figcaption>Product photo · humiSonic family</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>CAREL humiSonic</h3><p class="price">Quote</p></div>
+    <dl><div><dt>Output</dt><dd>0.5–18 kg/h by family</dd></div><div><dt>Power</dt><dd>40–1,150 W installed</dd></div><div><dt>Atomizer frequency</dt><dd>Unpublished in US sheet</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Distributor lead time / freight</p>
+    <p class="fit">US Compact 0.5–1 kg/h, Direct 2–8 kg/h, and Ventilation 2.4–18 kg/h. The video shows the Direct unit.</p>
+    <nav aria-label="Sources for CAREL humiSonic"><a href="https://www.youtube.com/watch?v=zF7OmNXekbI" target="_blank" rel="noopener noreferrer">Manufacturer presentation</a> <a href="https://www.carelusa.com/documents/277830/611886/%2B30U0103US/306613b6-51d5-4fbe-b55b-1f8913734b08?version=1.0#page=8" target="_blank" rel="noopener noreferrer">US specs</a> <a href="https://corporate.carel.com/contact-us" target="_blank" rel="noopener noreferrer">Quote</a> <a href="https://www.climaset.it/files/2017/11/humisonic.jpg" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="cond" class="card" data-group="Industrial and special effects" data-media="footage" data-eta="quote">
+  <figure><img src="media/7af0ecb265221735.jpg" data-gif="media/11496d0845b26b3d.gif" data-poster="media/7af0ecb265221735.jpg" alt="Condair US Series · Condair US Series footage" width="320" height="180"><figcaption>Condair US Series footage</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Condair US Series</h3><p class="price">Quote</p></div>
+    <dl><div><dt>Output</dt><dd>3–18 kg/h</dd></div><div><dt>Power</dt><dd>250–1,250 W rated</dd></div><div><dt>Atomizer frequency</dt><dd>1.7 MHz</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Distributor lead time / freight</p>
+    <p class="fit">Building humidifier with optional blower distribution. Condair advertises 1–3 µm droplets. Ask the distributor which models remain available.</p>
+    <nav aria-label="Sources for Condair US Series"><a href="https://www.youtube.com/watch?v=N2gZfdEgBAQ" target="_blank" rel="noopener noreferrer">Manufacturer video</a> <a href="https://www.condair.com/m/0/20-22-condair-product-handbook-1.pdf#page=14" target="_blank" rel="noopener noreferrer">Specs</a> <a href="https://www.condair.com/m/0/2588786-c-us-series-installation-manual.pdf#page=18" target="_blank" rel="noopener noreferrer">Power table</a> <a href="https://weber-corp.com/humidification/condair/" target="_blank" rel="noopener noreferrer">US distributor</a></nav>
+  </div>
+</article>
+
+<article id="con21" class="card" data-group="Industrial and special effects" data-media="photo" data-eta="quote">
+  <figure><img src="media/aec2e6c828fc610e.jpg" alt="Conloon JDH-21Z cabinet · Product photo" width="320" height="180"><figcaption>Product photo</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Conloon JDH-21Z cabinet</h3><p class="price">Quote</p></div>
+    <dl><div><dt>Output</dt><dd>21 L/h</dd></div><div><dt>Power</dt><dd>2,100 W, 220 V / 50 Hz</dd></div><div><dt>Atomizer frequency</dt><dd>Unpublished for this cabinet</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Factory lead time + freight</p>
+    <p class="fit">Large ducted greenhouse fogger. Ask for a US-compatible configuration before ordering.</p>
+    <nav aria-label="Sources for Conloon JDH-21Z cabinet"><span>Model demo unavailable</span> <a href="https://www.dehumidity.com/humidifier/ultraonic-humidifier/ultrasonic-industrial-humidifier.html" target="_blank" rel="noopener noreferrer">Factory specs and inquiry</a> <a href="https://www.dehumidity.com/uploads/201914391/ultrasonic-industrial-humidifier201904231107346175030.jpg" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="wide" class="card" data-group="Industrial and special effects" data-media="photo" data-eta="quote">
+  <figure><img src="media/6c7f79e2276ea29f.jpg" alt="Sono-Tek WideTrack · Product photo" width="320" height="180"><figcaption>Product photo</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>Sono-Tek WideTrack</h3><p class="price">Quote</p></div>
+    <dl><div><dt>Output</dt><dd>Up to 24 in spray width</dd></div><div><dt>Power</dt><dd>1–8 W typical at nozzle</dd></div><div><dt>Atomizer frequency</dt><dd>Nozzle dependent</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Configured system by quote</p>
+    <p class="fit">The photo shows the WideTrack spray head. The linked video shows a WideTrack Impact coating line.</p>
+    <nav aria-label="Sources for Sono-Tek WideTrack"><a href="https://www.youtube.com/watch?v=apYImLAM2Bk" target="_blank" rel="noopener noreferrer">WideTrack Impact demo</a> <a href="https://www.sono-tek.com/product/widetrack-single-dual/" target="_blank" rel="noopener noreferrer">System / quote</a> <a href="https://www.sono-tek.com/ultrasonic-coating/how-ultrasonic-nozzles-work/" target="_blank" rel="noopener noreferrer">Atomization specs</a> <a href="https://www.sono-tek.com/ultrasonic-coating/spray-shaping-systems/" target="_blank" rel="noopener noreferrer">Air-shaping specs</a> <a href="https://www.sono-tek.com/wp-content/uploads/2018/03/WideTrack-Single-2026-500x342.png" target="_blank" rel="noopener noreferrer">Photo source</a></nav>
+  </div>
+</article>
+
+<article id="raring" class="card" data-group="Industrial and special effects" data-media="footage" data-eta="quote">
+  <figure><img src="media/18b5c0d9eae9a248.jpg" data-gif="media/5147a539f114110e.gif" data-poster="media/18b5c0d9eae9a248.jpg" alt="PEBCO / Raring Dry Fog · PEBCO / Raring application footage" width="320" height="180"><figcaption>PEBCO / Raring application footage</figcaption></figure>
+  <div class="cardtext">
+    <div class="title"><h3>PEBCO / Raring Dry Fog</h3><p class="price">Quote</p></div>
+    <dl><div><dt>Output</dt><dd>Nozzle and air supply dependent</dd></div><div><dt>Power</dt><dd>Compressed air + water</dd></div><div><dt>Atomizer frequency</dt><dd>Acoustic frequency unpublished</dd></div></dl>
+    <p class="eta"><strong>San Francisco</strong> Configured system by quote</p>
+    <p class="fit">An acoustic resonator uses compressed air to break water into fog. A route to investigate if the installation already has compressed air.</p>
+    <nav aria-label="Sources for PEBCO / Raring Dry Fog"><a href="https://www.youtube.com/watch?v=4phLCBdj1Ag" target="_blank" rel="noopener noreferrer">Manufacturer application video</a> <a href="https://pebco.com/portfolio/dust-suppression-systems/" target="_blank" rel="noopener noreferrer">US quote</a> <a href="https://www.raringcorp.com/technologies/adstm-dry-fog" target="_blank" rel="noopener noreferrer">Nozzle mechanism</a></nav>
+  </div>
+</article></div></section>
+<footer>GIFs come from real video. An exact product photo is shown where verified model footage was unavailable. Video links identify earlier revisions, related equipment, and multi-head setups. Linked product pages carry the current price and availability.</footer>
+</main>
+<script>
+const images = [...document.querySelectorAll("img[data-gif]")];
+const motion = document.querySelector("#motion");
+let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const visible = new Set();
+function sync(image) {
+  const source = paused || !visible.has(image) ? image.dataset.poster : image.dataset.gif;
+  if (image.getAttribute("src") !== source) image.setAttribute("src", source);
+}
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target);
+    else visible.delete(entry.target);
+    sync(entry.target);
+  }
+}, { rootMargin: "80px" });
+images.forEach(image => observer.observe(image));
+function updateMotion() {
+  motion.setAttribute("aria-pressed", String(paused));
+  motion.textContent = paused ? "Play GIFs" : "Pause GIFs";
+  images.forEach(sync);
+}
+motion.addEventListener("click", () => {
+  paused = !paused;
+  updateMotion();
+});
+updateMotion();
+const buttons = [...document.querySelectorAll("[data-filter]")];
+const groups = [...document.querySelectorAll("[data-section]")];
+const cards = [...document.querySelectorAll("[data-group]")];
+const footage = document.querySelector("#footage");
+let activeCategory = "all";
+let footageOnly = false;
+function applyFilters() {
+  cards.forEach(card => {
+    const matchesCategory = activeCategory === "all" || card.dataset.group === activeCategory;
+    const matchesMedia = !footageOnly || card.dataset.media === "footage";
+    card.hidden = !(matchesCategory && matchesMedia);
+  });
+  groups.forEach(group => group.hidden = !group.querySelector("article:not([hidden])"));
+}
+buttons.forEach(button => button.addEventListener("click", () => {
+  activeCategory = button.dataset.filter;
+  buttons.forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+  applyFilters();
+}));
+footage.addEventListener("click", () => {
+  footageOnly = !footageOnly;
+  footage.setAttribute("aria-pressed", String(footageOnly));
+  applyFilters();
+});
+document.querySelectorAll(".shortlist a").forEach(anchor => anchor.addEventListener("click", () => {
+  if (footageOnly) footage.click();
+  buttons[0].click();
+}));
+</script>
+</body>
+</html>
