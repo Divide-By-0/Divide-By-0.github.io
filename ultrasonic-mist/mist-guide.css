@@ -100,3 +100,8 @@
 @media (max-width: 620px) {
   .guide-grid, .fog-grid { grid-template-columns: 1fr; }
 }
+.card .rental, .fog-option .rental {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--soft);
+}
