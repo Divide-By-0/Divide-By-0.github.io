@@ -73,6 +73,7 @@ footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-si
 <a class="used-jump" href="#used">Used and open-box options near San Francisco</a>
 <nav class="guide-nav" aria-label="Guide sections">
   <a href="#tree-build">6–10 ft tree designs</a>
+  <a href="#operating-cost">Running costs and maintenance</a>
   <a href="#falling-fog">Falling-fog machines</a>
   <a href="#how">Ultrasonic buying guide</a>
 </nav>
@@ -113,6 +114,75 @@ footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-si
     </article>
   </div>
   <p class="guide-note">Related installations show how much of the visible shape comes from the outlets and surrounding air. <a href="https://www.lozano-hemmer.com/cloud_display.php">Cloud Display</a> · <a href="https://gasathj.com/en/article93-Orogeny-of-the-Mists">Orogeny of the Mists</a> · <a href="https://ultratecfx.com/atmospherics/products-catalog/fog-curtain/">Ultratec Fog Curtain</a></p>
+</section>
+<section id="operating-cost" class="guide-section" aria-labelledby="operating-heading">
+  <h2 id="operating-heading">What it costs to run for one night</h2>
+  <p class="guide-intro">For an 8-ft tree test, water mist is the option you can run for a whole six-hour evening. A pair of 3-disc heads costs about $10 in water and power at full rated output. A single 12-disc or 12XL costs about $20–$29 for the evening. The 8-ft silhouette still needs a prototype. The fog machines below are budgeted by minutes of actual fog output.</p>
+
+  <h3 class="subhead">Ultrasonic tree operating cost</h3>
+  <p class="guide-note">Budget uses $0.40/kWh and $2/US gal of low-mineral water as San Francisco planning inputs. The daily House of Hydro example uses 22 hours of misting over 24 hours, with two one-hour cool-downs. A full day is a cost comparison. Check the actual installation for wet floors, room humidity and refill capacity before extending the run. <a href="https://www.pge.com/en/account/rate-plans/tiered-rate-plan.html">PG&amp;E rate plans</a> · <a href="https://www.ubereats.com/store/target-mission-st/ndHnCu0JU6CE5OpXum4rSQ">Local water price benchmark</a> · <a href="https://thehouseofhydro.com/pages/mist-maker-manual">Head ratings and duty cycle</a></p>
+  <div class="guide-table-wrap">
+    <table class="guide-table">
+      <caption>Water and electricity at rated output, including a 30 W fan</caption>
+      <thead><tr><th scope="col">Source</th><th scope="col">Six-hour night</th><th scope="col">24-hour schedule</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Two 3-disc heads · 3 L/h</th><td>$10 · 18 L</td><td>$36 · 66 L</td></tr>
+        <tr><th scope="row">One 12-disc head · 6 L/h</th><td>$20 · 36 L</td><td>$72 · 132 L</td></tr>
+        <tr><th scope="row">One 12XL head · 9 L/h</th><td>$29 · 54 L</td><td>$108 · 198 L</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="guide-note">Treat rated fog output as an initial estimate of water consumed. The actual refill depends on output setting, how much condensate you recover and the depth of water you need to leave above the heads. Use the refill method below after running the actual build.</p>
+  <form id="mist-cost-form" class="guide-panel mist-estimator" aria-labelledby="estimator-heading">
+    <h3 id="estimator-heading">Estimate your water and power</h3>
+    <div class="estimate-grid">
+      <label>Active misting hours <input name="hours" type="number" min="0" max="24" step="0.5" value="6"></label>
+      <label>Total draw with fan (W) <input name="watts" type="number" min="0" step="1" value="154"></label>
+      <label>Total water use (L/h) <input name="liters" type="number" min="0" step="0.01" value="3"></label>
+      <label>Water ($/US gal) <input name="water" type="number" min="0" step="0.01" value="2"></label>
+      <label>Power ($/kWh) <input name="power" type="number" min="0" step="0.01" value="0.40"></label>
+    </div>
+    <p><output id="mist-cost-result" aria-live="polite">$9.88 total · 18.0 L water · 0.92 kWh</output></p>
+  </form>
+
+  <h3 class="subhead">Heavy fog during an event</h3>
+  <p class="guide-note">These examples cover consumables. Add the equipment day rate below if you rent. Delivery, venue labor and any gas service minimum are separate. For dry ice and chilled fog, a short cue and a long event have very different costs even if the rental period is the same.</p>
+  <div class="guide-grid operations-grid">
+    <article class="guide-panel">
+      <h3>Dry ice · Nimbus, MOKA, Entour and AquaFog</h3>
+      <p><strong>Nimbus benchmark</strong> About $100 of dry ice for 30 minutes of total fog time or $200 for 60 minutes. That uses 10 lb per roughly six minutes at the published local benchmark of $2/lb. One 1.5 kW heater running at full draw adds up to $4 over six hours or $15 over a full day. The $125 local Nimbus rental brings the 30-minute example to roughly $225–$230 before staffing and delivery.</p>
+      <p>MOKA, Entour and AquaFog have different ice loading and heater setups. Budget $20 per 10 lb at that benchmark and use the operator’s measured pounds per cue for the model you rent. For a staffed one-night job, a Bay Area vendor publishes $850–$1,100 for one machine, 50 lb of ice and a four-hour technician call. <a href="https://www.chauvetdj.com/products/nimbus/">Nimbus specs</a> · <a href="https://www.venegeest.com/blog/av-equipment-rental-in-san-francisco-sound-wla">Local ice prices</a> · <a href="https://www.venegeest.com/blog/dry-ice-machine-rental-san-francisco-afz">Staffed package</a></p>
+    </article>
+    <article class="guide-panel">
+      <h3>Liquid CO₂ · Freezefog, Eclipse and Jet I</h3>
+      <p><strong>Freezefog Pro with G300</strong> Roughly $210–$460 in CO₂ and fluid for 30 minutes at the manual’s rated consumption, or $415–$915 for 60 minutes. The example uses 3.5 kg/min of CO₂, about 4 L/h of fog fluid at $28.50/L, and $30–$80 per 50 lb fill as a gas-only price benchmark. Confirm delivered liquid CO₂ pricing and the Eclipse system’s specific consumption with the production supplier.</p>
+      <p><strong>Jet I</strong> About $30–$80 in fill cost for 30 seconds of total output or $60–$160 for 60 seconds, budgeting one or two 50 lb fills at the published consumption. This is a brief burst effect. <a href="https://lemaitreltd.com/downloads/smoke-machine-manuals/freezefog-pro-manual/#page=2">Freezefog manual</a> · <a href="https://lemaitreltd.com/price-lists-us-2026-2027/master-price-list-us/master-price-list-2026-2027/#page=64">Fog fluid prices</a> · <a href="https://www.cryofx.com/co2-tank-refill-cost">Gas price benchmark</a> · <a href="https://magicfx.com/products/co2-jet-i">Jet I consumption</a></p>
+    </article>
+    <article class="guide-panel">
+      <h3>Liquid nitrogen · Apollo 35, Apollo 100 and Megatron</h3>
+      <p><strong>One full fill</strong> Roughly $53–$88 of LN₂ for the 35 L Apollo 35 and $150–$250 for the 100 L Apollo 100, using a supplier benchmark of $1.50–$2.50/L. The supplier lists roughly an hour or more per operating cycle depending on model and setting. An event with more than one cycle needs additional fills. A service minimum, delivery, Dewar, ultrapure water or crew can change the total.</p>
+      <p><strong>Megatron</strong> Use $150–$250 per 100 L as a supply-only allowance. Actual draw per cue is unverified. Have the production operator specify both LN₂ volume and service cost for the planned cues. <a href="https://cleanroom-smokestudies.com/apollo-100-ultrapure-fogger/">Apollo tank sizes and cycle duration</a> · <a href="https://appliedphysicsusa.com/portable-cleanroom-fogger-for-sale-buyers-guide/">LN₂ cost benchmark</a></p>
+    </article>
+    <article class="guide-panel">
+      <h3>Electric low fog · Aqua Pure</h3>
+      <p><strong>Fluid allowance</strong> About $16–$51 for 30 minutes or $33–$102 for 60 minutes, using Aqua Pure’s $17/L list price and 32–100 mL/min from two other professional low-fog machines as planning bounds. Aqua Pure’s actual draw is unverified. Add water and power. Use the fluid specified by the manufacturer.</p>
+      <p>At 2 kW, six hours at full electrical draw costs about $5 and a full day about $19. Actual input depends on model and heater or chiller cycling. <a href="https://lemaitreltd.com/price-lists-us-2026-2027/master-price-list-us/master-price-list-2026-2027/#page=65">Aqua Pure fluid price</a> · <a href="https://www.showven.cn/wp-content/uploads/2024/07/Creeper-AQ-PLUS-20240624.pdf#page=2">Showven consumption</a> · <a href="https://antari.com/wp-content/uploads/2023-Antari-Product-Guide.pdf#page=28">Antari consumption</a></p>
+    </article>
+  </div>
+
+  <h3 class="subhead">What needs checking and cleaning</h3>
+  <div class="guide-grid">
+    <article class="guide-panel">
+      <h3>Before and during one night</h3>
+      <p>Run the assembled tree for 30 minutes before guests arrive. Measure water lost, see where condensate lands and check that the low-water cutoff works. At rated output, a 12XL can use about 9 L per hour. With only 18 L available above the cutoff, plan to refill within two hours, sooner if the wet-floor or humidity check calls for stopping.</p>
+      <p>Assign someone to check the water level, catch pan, duct drains and wet surfaces during the event. A homemade rig should stay supervised. Dry ice, liquid CO₂ and LN₂ effects need a trained operator who can manage the venue’s ventilation and required gas monitoring. <a href="https://tsp.esta.org/tsp/documents/docs/ANSI_E1-23_2023.pdf">ESTA atmospheric effects guidance</a></p>
+    </article>
+    <article class="guide-panel">
+      <h3>Shutdown and repeat use</h3>
+      <p>After a night, switch off and unplug the ultrasonic rig. Empty the reservoir and catch pan, rinse, and let the wet parts and ducts air-dry. For repeated portable use, refresh the water daily and clean water-contact surfaces every third day or on the manufacturer’s schedule. Use low-mineral water compatible with the sensor. House of Hydro notes that water below about 15 ppm TDS may fail to register on the water sensor.</p>
+      <p>Clean scaled discs according to the manual and replace them if output stays weak. House of Hydro lists spare discs from $12.49 per pack. For a long run, use a rated plumbed unit or a correctly tested low-water cutoff, refill and drain setup. Follow the manual’s duty cycle. For dry ice or refrigerated effects, the operator handles reloads, condensate and shutdown under the equipment manual. <a href="https://thehouseofhydro.com/pages/mist-maker-manual">House of Hydro care</a> · <a href="https://thehouseofhydro.com/products/high-output-replacement-discs">Replacement discs</a> · <a href="https://www.epa.gov/indoor-air-quality-iaq/use-and-care-home-humidifiers">EPA humidifier care</a></p>
+    </article>
+  </div>
 </section>
 <section id="falling-fog" class="guide-section" aria-labelledby="fog-heading">
   <h2 id="fog-heading">Falling fog and how far you can duct it</h2>
@@ -636,5 +706,6 @@ document.querySelectorAll(".shortlist a").forEach(anchor => anchor.addEventListe
   buttons[0].click();
 }));
 </script>
+<script src="operating-cost.js" defer></script>
 </body>
 </html>

@@ -105,3 +105,52 @@
   font-size: 13px;
   color: var(--soft);
 }
+.guide-table-wrap {
+  margin-top: 14px;
+  overflow: auto;
+}
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  font-size: 14px;
+}
+.guide-table th, .guide-table td, .guide-table caption {
+  padding: 8px;
+  text-align: left;
+}
+.guide-table th, .guide-table td {
+  border: 1px solid var(--line);
+}
+.guide-table caption {
+  font-weight: 650;
+  background: var(--mint);
+}
+.operations-grid, .mist-estimator {
+  margin-top: 14px;
+}
+.estimate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.estimate-grid label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--soft);
+}
+.estimate-grid input {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.mist-estimator output {
+  font-weight: 650;
+  color: var(--green);
+}
