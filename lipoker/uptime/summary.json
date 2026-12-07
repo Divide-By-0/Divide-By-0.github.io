@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T03:06:31Z",
+  "generatedAt": "2026-12-07T14:52:09Z",
   "source": {
     "provider": "GitHub Actions",
     "repo": "Divide-By-0/Divide-By-0.github.io",
@@ -14,8 +14,8 @@
       "method": "HTTP GET",
       "target": "https://lipoker.io/",
       "status": "up",
-      "checkedAt": "2026-12-07T03:06:31Z",
-      "latestLatencyMs": 186.8,
+      "checkedAt": "2026-12-07T14:52:09Z",
+      "latestLatencyMs": 236.74,
       "latestReason": "HTTP 200",
       "uptimePct": {
         "24h": 100.0,
@@ -200,8 +200,8 @@
         {
           "date": "2026-12-07",
           "uptimePct": 100.0,
-          "avgLatencyMs": 186.8,
-          "checks": 1
+          "avgLatencyMs": 211.77,
+          "checks": 2
         }
       ],
       "incidents": []
@@ -213,8 +213,8 @@
       "method": "HTTP GET",
       "target": "https://api.lipoker.io/api/health",
       "status": "up",
-      "checkedAt": "2026-12-07T03:06:31Z",
-      "latestLatencyMs": 309.45,
+      "checkedAt": "2026-12-07T14:52:09Z",
+      "latestLatencyMs": 242.03,
       "latestReason": "HTTP 200",
       "uptimePct": {
         "24h": 100.0,
@@ -399,8 +399,8 @@
         {
           "date": "2026-12-07",
           "uptimePct": 100.0,
-          "avgLatencyMs": 309.45,
-          "checks": 1
+          "avgLatencyMs": 275.74,
+          "checks": 2
         }
       ],
       "incidents": []
@@ -412,8 +412,8 @@
       "method": "HTTP GET",
       "target": "https://api.lipoker.io/api/ready",
       "status": "up",
-      "checkedAt": "2026-12-07T03:06:32Z",
-      "latestLatencyMs": 194.15,
+      "checkedAt": "2026-12-07T14:52:09Z",
+      "latestLatencyMs": 200.36,
       "latestReason": "HTTP 200",
       "uptimePct": {
         "24h": 100.0,
@@ -598,8 +598,8 @@
         {
           "date": "2026-12-07",
           "uptimePct": 100.0,
-          "avgLatencyMs": 194.15,
-          "checks": 1
+          "avgLatencyMs": 197.25,
+          "checks": 2
         }
       ],
       "incidents": []
