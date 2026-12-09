@@ -19,11 +19,6 @@ strong{font-weight:700}
 a{color:var(--green);text-underline-offset:.15em}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid #15765f;outline-offset:4px}
-.shortlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.shortlist a{display:block;background:#e6f0ec;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none}
-.shortlist a:hover{background:var(--mint)}
-.shortlist strong{display:block;font-size:18px;color:var(--ink)}
-.shortlist small{display:block;color:var(--soft);margin-top:3px}
 .physics{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:24px 0;padding:18px}
 .physics figure{align-self:center}
 .physics img,.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#10232b;border-radius:8px}
@@ -51,36 +46,59 @@ nav span{color:var(--soft)}
 details{font-size:14px;color:#29474a;margin-top:18px}
 summary{color:var(--ink);font-weight:650;cursor:pointer}
 details p{margin-top:8px}
-footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
 [hidden]{display:none!important}
 @media(max-width:1050px){.card{grid-template-columns:minmax(125px,33%) 1fr}}
 @media(max-width:850px){main{width:calc(100% - 32px);padding-top:25px}.cards{grid-template-columns:1fr}.card{grid-template-columns:minmax(125px,36%) 1fr}.physics{grid-template-columns:minmax(150px,38%) 1fr}}
-@media(max-width:540px){.shortlist,.physics{grid-template-columns:1fr}.physics figure{max-width:320px}.card{grid-template-columns:1fr}.card figure{max-width:320px}.toolbar{align-items:flex-start}.title{flex-direction:row;align-items:baseline;justify-content:space-between}.price{text-align:right}}
-.used{margin-top:24px;padding:20px;background:#e6f0ec;border:1px solid var(--line);border-radius:14px}.used-note{margin-top:8px;color:var(--soft);font-size:13px}.used-listing{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.used-listing .price{margin-top:5px}.used-jump{display:inline-block;margin-top:14px;font-size:14px;font-weight:650}@media(max-width:540px){.used{padding:12px}}
+@media(max-width:540px){.physics{grid-template-columns:1fr}.physics figure{max-width:320px}.card{grid-template-columns:1fr}.card figure{max-width:320px}.toolbar{align-items:flex-start}.title{flex-direction:row;align-items:baseline;justify-content:space-between}.price{text-align:right}}
 </style>
 <link rel="stylesheet" href="mist-guide.css">
 </head>
 <body>
 <main>
 <header class="top">
-<a href="./">← Mist Tree Planning</a>
-<h1>Mist Tree Research</h1>
-<p>22 options for a three-foot mist tree. Prices are in USD. Shipping is for San Francisco, CA, with checkout or freight quotes called out where a delivery date is unavailable. Checked December 3, 2026, Pacific time.</p>
-<div class="shortlist" aria-label="Recommended tests">
-<a href="#hh3"><strong>Two 3-disc heads</strong><small>$199.98 · 3 L/h combined · est. 2–7 business days</small></a>
-<a href="#t7"><strong>Cloudforge T7</strong><small>$179 · 1.3 L/h · est. 1–6 business days if UPS Ground</small></a>
-<a href="#hh12XL"><strong>12XL head</strong><small>$299.99 · 9 L/h · requires a large reservoir</small></a>
-</div>
-<a class="used-jump" href="#used">Used and open-box options near San Francisco</a>
-<nav class="guide-nav" aria-label="Guide sections">
-  <a href="#tree-build">6–10 ft tree designs</a>
-  <a href="#operating-cost">Running costs and maintenance</a>
-  <a href="#falling-fog">Falling-fog machines</a>
-  <a href="#how">Ultrasonic buying guide</a>
-</nav>
+  <a href="./">← Mist Tree Planning</a>
+  <h1>Mist Tree Research</h1>
 </header>
-<section id="tree-build" class="guide-section" aria-labelledby="tree-heading">
-  <h2 id="tree-heading">A 6–10 ft mist Christmas tree</h2>
+<section id="machines" class="quick-guide" aria-labelledby="machines-heading">
+  <h2 id="machines-heading">Fog machine shortlist</h2>
+  <p>I’ll test ice-cooled fog through a 6 ft riser. Prices are listing references.</p>
+  <ul class="deal-list" aria-label="Good deals and price references">
+    <li><a href="https://www.amazon.com/dp/B0H9DJGT1V">BORGOVA 1200W</a> · ~$200 · ice tray</li>
+    <li><a href="https://megamusicstore.net/product/american-dj-adj-mister-kool-ii-fog-machine-used/">Mister Kool II</a> · $150 used · timer</li>
+    <li><a href="https://savercratemart.com/products/tcfundy-1500w-low-lying-fog-machine-dry-ice-effect-fogger-w-tube-ground-smoke-machine-w-dmx-wireless-remote-control-ideal-atmosphere-maker-for-halloween-parties-weddings-and-stage">TCFUNDY DMX</a> · ~$275 · 6.6 ft hose</li>
+    <li><a href="https://www.amazon.com/dp/B0DQWXB1CG">XWSTGEQ 1500W</a> · ~$340 · 10 ft hose</li>
+    <li><a href="https://www.fullscalefx.com/product-page/dng-250-antari-low-lying-fog">Antari DNG-250</a> · $450 rental in LA</li>
+  </ul>
+  <details class="disclosure">
+    <summary>Hose, drainage, and controls</summary>
+    <div class="disclosure-body">
+      <ul class="machine-notes">
+        <li><strong>BORGOVA</strong> · The listing shows a removable ice tray and advertises a timer and DMX. Empty the meltwater after the run. For the rectangular outlet, try a separately supported 12 × 4 in register boot and 6 in aluminum duct. Leave an air gap at the machine. The boot is a catch hood to test. Its fit and the fan speed control are unverified. <a href="https://www.tiendamia.cr/p/amz/b0h9djgt1v/borgova-maquina-baja-de-la-niebla-de-1200w-para-la">Model listing</a> · <a href="https://www.supplyhouse.com/GAF-Master-Flow-90RB12X4X6-12-x-4-to-6-Register-Box-90-Degree">Boot</a> · <a href="https://www.homedepot.com/p/342727714">Duct</a></li>
+        <li><strong>Mister Kool II</strong> · A 4 lb ice load can leave about 1.8 L of meltwater. The included hose drains it to a bag below the machine. The VFTR13 controls burst length and spacing through a proprietary 5-pin port. It has no documented fan-speed control or DMX input. <a href="https://www.adj.com/products/mister-kool-ii">Machine</a> · <a href="https://www.adj.com/products/vftr13">Remote</a></li>
+        <li><strong>TCFUNDY and XWSTGEQ</strong> · The hose versions use water and fog fluid. XWSTGEQ’s 1500 W model has onboard fan and pulse settings. Verify the fan’s DMX channel on the unit. For laptop cues, use QLC+ with an active USB-to-DMX interface that matches the machine’s DMX input. <a href="https://manuals.plus/asin/B0DQWXB1CG">XWSTGEQ manual</a> · <a href="https://docs.qlcplus.org/v4/plugins/dmx-usb">QLC+ interfaces</a></li>
+        <li><strong>Antari</strong> · The DNG-250 chills fluid-generated fog with a compressor. It uses Antari FLL, has a condensate tray and a 3 m fog hose, and supports timed or DMX cues. Listed new at $9,429. For a machine that explicitly accepts dry ice as well as regular ice, see the ICE-101. <a href="https://www.antari.com/usermanual/DNG/DNG-250/DNG-250.pdf">DNG-250 manual</a> · <a href="https://phantomdynamics.com/dng-250-low-lying-fog-generator-create-stunning-ground-hugging-fog-effects/">DNG-250 dealer</a> · <a href="https://antari.com/products/ice-101/">ICE-101 specs</a></li>
+      </ul>
+      <p>Hose length alone does not establish vertical lift. Compare the plume at floor level and at the top of the riser, using the same pulse setting.</p>
+    </div>
+  </details>
+</section>
+<details id="used" class="disclosure">
+  <summary>Used ultrasonic deals</summary>
+  <div class="disclosure-body">
+    <p>December 3 listings. Shipped prices are historical before tax. Check availability and current San Francisco delivery.</p>
+    <ul class="deal-list">
+      <li><a href="https://offerup.com/item/detail/b6aacdb1-3339-3297-a9e8-5174cfac5298">PureGuardian 2-gal</a> · $20 · San Carlos pickup</li>
+      <li><a href="https://www.ebay.com/itm/227431268068">Three single-disc heads</a> · $54 shipped · one adapter shown</li>
+      <li><a href="https://www.ebay.com/itm/156253769329">House of Hydro 5-disc kit</a> · $129.24 shipped · $149.99 <a href="#hh5">new</a></li>
+      <li><a href="https://offerup.com/item/detail/6bd8f356-e946-3042-a125-ae0143a51199">House of Hydro 3-disc kit</a> · $150 Oakland pickup · $99.99 <a href="#hh3">new</a></li>
+      <li><a href="https://www.ebay.com/itm/318767980692">House of Hydro 12-disc head</a> · $132.94 shipped · ~$233 with transformer and float</li>
+      <li><a href="https://www.ebay.com/itm/318767986048">House of Hydro 12-disc with transformer</a> · $214.94 shipped · ~$240 with float, $249.99 <a href="#hh12">new</a></li>
+    </ul>
+  </div>
+</details>
+<details id="tree-build" class="disclosure">
+  <summary id="tree-heading">Tree design</summary>
+  <div class="disclosure-body guide-section">
   <p class="guide-intro">Use 8 ft tall and 4½ ft wide as the reference. For the stepped Christmas-tree silhouette, release mist from several staggered tiers. For a smooth cone, give the mist a clear wall to flow against.</p>
   <div class="guide-grid">
     <article class="guide-panel">
@@ -115,9 +133,11 @@ footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-si
     </article>
   </div>
   <p class="guide-note">Related installations show how much of the visible shape comes from the outlets and surrounding air. <a href="https://www.lozano-hemmer.com/cloud_display.php">Cloud Display</a> · <a href="https://gasathj.com/en/article93-Orogeny-of-the-Mists">Orogeny of the Mists</a> · <a href="https://ultratecfx.com/atmospherics/products-catalog/fog-curtain/">Ultratec Fog Curtain</a></p>
-</section>
-<section id="operating-cost" class="guide-section" aria-labelledby="operating-heading">
-  <h2 id="operating-heading">What it costs to run for one night</h2>
+  </div>
+</details>
+<details id="operating-cost" class="disclosure">
+  <summary id="operating-heading">Costs and maintenance</summary>
+  <div class="disclosure-body guide-section">
   <p class="guide-intro">For an 8-ft tree test, water mist is the option you can run for a whole six-hour evening. A pair of 3-disc heads costs about $10 in water and power at full rated output. A single 12-disc or 12XL costs about $20–$29 for the evening. The 8-ft silhouette still needs a prototype. The fog machines below are budgeted by minutes of actual fog output.</p>
 
   <h3 class="subhead">Ultrasonic tree operating cost</h3>
@@ -184,9 +204,11 @@ footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-si
       <p>Clean scaled discs according to the manual and replace them if output stays weak. House of Hydro lists spare discs from $12.49 per pack. For a long run, use a rated plumbed unit or a correctly tested low-water cutoff, refill and drain setup. Follow the manual’s duty cycle. For dry ice or refrigerated effects, the operator handles reloads, condensate and shutdown under the equipment manual. <a href="https://thehouseofhydro.com/pages/mist-maker-manual">House of Hydro care</a> · <a href="https://thehouseofhydro.com/products/high-output-replacement-discs">Replacement discs</a> · <a href="https://www.epa.gov/indoor-air-quality-iaq/use-and-care-home-humidifiers">EPA humidifier care</a></p>
     </article>
   </div>
-</section>
-<section id="falling-fog" class="guide-section" aria-labelledby="fog-heading">
-  <h2 id="fog-heading">Falling fog and how far you can duct it</h2>
+  </div>
+</details>
+<details id="falling-fog" class="disclosure">
+  <summary id="fog-heading">Dry ice, CO₂, and nitrogen</summary>
+  <div class="disclosure-body guide-section">
   <p class="guide-intro">An ultrasonic disc makes water droplets directly. A dry-ice machine lowers solid CO₂ into a hot-water bath, creating a burst of cold, wet air. Liquid CO₂ chillers cool fog made by a separate theatrical fog generator. Liquid nitrogen can chill water or humid air, depending on the equipment. Cold fog tends to sink because the surrounding mixture is denser, then lifts or disperses as it warms and mixes. A fan or the machine’s blower can still carry finished fog upward before it exits.</p>
   <div class="guide-grid">
     <div class="guide-panel">
@@ -316,55 +338,10 @@ footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-si
       <p class="guide-links"><a href="https://lemaitreltd.com/products/smoke-fog-haze/smoke-fog-haze-machines/aqua-pure-low-fog-machine/">Manufacturer specs</a><a href="https://lemaitreltd.com/price-lists-us-2026-2027/master-price-list-us/master-price-list-2026-2027/#page=62">U.S. price list</a></p>
     </article>
   </div>
-</section>
-<section id="used" class="used" aria-labelledby="used-heading">
-<h2 id="used-heading">Used and open-box listings</h2>
-<p class="used-note">Checked December 3, 2026. Shipped totals are before tax and use the shipping shown by eBay. The eBay dates below are the public quotes for Phoenix ZIP 85032. A San Francisco delivery date still needs a ZIP quote.</p>
-<div class="cards">
-<article class="used-listing">
-<h3>House of Hydro 12-disc head</h3>
-<p class="eta"><strong>Phoenix reference</strong> Dec 8–11, UPS Ground. The transformer and float ship separately, so allow roughly 2–7 business days for those.</p>
-<p class="price">$132.94 with listed shipping · Used · San Marcos, CA</p>
-<p class="fit">The photos show the head and cable. Budget $74.99 for the U.S. transformer and $24.99 for the float, bringing it to about <strong>$232.92</strong> before spare discs. The complete new kit is $249.99 with free U.S. shipping. Rated 6 L/h, 263 W and ~1.7 MHz.</p>
-<nav><a href="https://www.ebay.com/itm/318767980692">eBay listing</a><a href="https://thehouseofhydro.com/products/replacement-power-supply?variant=32228217585801">Transformer</a><a href="https://thehouseofhydro.com/products/replacement-floats-buoys?variant=34324906213513">Float</a><a href="#hh12">New kit and real footage</a></nav>
-</article>
-<article class="used-listing">
-<h3>House of Hydro 12-disc with transformer</h3>
-<p class="eta"><strong>Phoenix reference</strong> Dec 8–11, UPS Ground. Allow roughly 2–7 business days if ordering the float separately.</p>
-<p class="price">$214.94 with listed shipping · Open box · San Marcos, CA</p>
-<p class="fit">The U.S. transformer is pictured. Add a $24.99 float for <strong>$239.93</strong> before any spare discs. At the asking price, the full new kit is about $10 more. The eBay seller accepts offers.</p>
-<nav><a href="https://www.ebay.com/itm/318767986048">eBay listing</a><a href="#hh12">New kit and real footage</a></nav>
-</article>
-<article class="used-listing">
-<h3>House of Hydro 5-disc kit</h3>
-<p class="eta"><strong>Phoenix reference</strong> Dec 9–16, USPS Priority Mail.</p>
-<p class="price">$129.24 with listed shipping · Used · Hudson, OH</p>
-<p class="fit">The seller lists a float and spare discs and says the unit runs fine with under 500 hours of use. Rated 1.9 L/h, 82 W and ~1.7 MHz. The complete new kit is $149.99 with free U.S. shipping.</p>
-<nav><a href="https://www.ebay.com/itm/156253769329">eBay listing</a><a href="#hh5">New kit and real footage</a></nav>
-</article>
-<article class="used-listing">
-<h3>Three separate single-disc heads</h3>
-<p class="eta"><strong>Phoenix reference</strong> Dec 8–14, USPS Ground Advantage.</p>
-<p class="price">$54 with listed shipping · Used · New London, CT</p>
-<p class="fit">The photo shows three heads of mixed designs, one wall adapter and one float. Confirm which heads work and how many compatible adapters are included before counting on simultaneous outlets. Three current House of Hydro 1-disc kits cost $98.97 new.</p>
-<nav><a href="https://www.ebay.com/itm/227431268068">eBay listing</a><a href="#hh1">New kit and real footage</a></nav>
-</article>
-<article class="used-listing">
-<h3>House of Hydro 3-disc kit</h3>
-<p class="eta"><strong>Pickup</strong> As soon as the Oakland seller can meet.</p>
-<p class="price">$150 · Used · Oakland pickup</p>
-<p class="fit">The listing photo shows the 3-disc box marked 1.5 L/h. The current model is rated 62 W and ~1.7 MHz. The complete new kit is $99.99 with free U.S. shipping, so the pickup only makes sense at a lower offer or if timing matters.</p>
-<nav><a href="https://offerup.com/item/detail/6bd8f356-e946-3042-a125-ae0143a51199">OfferUp listing</a><a href="#hh3">New kit and real footage</a></nav>
-</article>
-<article class="used-listing">
-<h3>PureGuardian 2-gallon humidifier</h3>
-<p class="eta"><strong>Pickup</strong> As soon as the San Carlos seller can meet.</p>
-<p class="price">$20 · Used · San Carlos pickup</p>
-<p class="fit">The photo identifies a PureGuardian ultrasonic room humidifier. Use cool mist for a small plume or lighting test. The exact model, atomizer frequency and mist output are unverified.</p>
-<nav><a href="https://offerup.com/item/detail/b6aacdb1-3339-3297-a9e8-5174cfac5298">OfferUp listing</a></nav>
-</article>
-</div>
-</section>
+  </div>
+</details>
+
+<details class="disclosure"><summary>How ultrasonic mist works</summary>
 <section class="physics" aria-labelledby="how">
 <figure><img src="media/be547e7f0e209659.jpg" data-gif="media/fa49f7d260417ef4.gif" data-poster="media/be547e7f0e209659.jpg" alt="Supplier footage of a single-disc ultrasonic fogger making mist" width="320" height="180"><figcaption>Supplier footage · single-disc fogger</figcaption></figure>
 <div>
@@ -375,6 +352,9 @@ footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-si
 <nav><a href="https://pubs.aip.org/asa/jasa/article-abstract/34/1/6/734260/Ultrasonic-Atomization-of-Liquids">Lang’s atomization paper</a><a href="https://media.physics.hmc.edu/media/pubs/RevSciInstrum_76_113301.pdf#page=8">Measurements at MHz frequencies</a><a href="https://www.youtube.com/watch?v=4Z_AxRAnoJ0">DIY mist waterfall video</a><a href="https://omronhealthcare.com/products/portable-microair-battery-operated-nebulizer-ne-u100">Vibrating-mesh example</a></nav>
 </div>
 </section>
+</details>
+<details id="catalog" class="disclosure"><summary>All 22 ultrasonic options</summary>
+<div class="disclosure-body">
 <div class="toolbar">
 <div class="filters" aria-label="Show equipment category"><button type="button" data-filter="all" aria-pressed="true">All options</button><button type="button" data-filter="Drop-in heads">Drop-in heads</button><button type="button" data-filter="Hose-fed and plumbed">Hose-fed and plumbed</button><button type="button" data-filter="Components and prototypes">Components and prototypes</button><button type="button" data-filter="Industrial and special effects">Industrial and special effects</button></div>
 <div class="filters"><button type="button" id="footage" aria-pressed="false">Footage only</button><button type="button" id="motion" aria-pressed="false">Pause GIFs</button></div>
@@ -649,7 +629,8 @@ footer{padding-top:26px;margin-top:36px;border-top:1px solid var(--line);font-si
     <nav aria-label="Sources for PEBCO / Raring Dry Fog"><a href="https://www.youtube.com/watch?v=4phLCBdj1Ag" target="_blank" rel="noopener noreferrer">Manufacturer application video</a> <a href="https://pebco.com/portfolio/dust-suppression-systems/" target="_blank" rel="noopener noreferrer">US quote</a> <a href="https://www.raringcorp.com/technologies/adstm-dry-fog" target="_blank" rel="noopener noreferrer">Nozzle mechanism</a></nav>
   </div>
 </article></div></section>
-<footer>GIFs come from real video. An exact product photo is shown where verified model footage was unavailable. Video links identify earlier revisions, related equipment, and multi-head setups. Linked product pages carry the current price and availability.</footer>
+</div>
+</details>
 </main>
 <script>
 const images = [...document.querySelectorAll("img[data-gif]")];
@@ -702,10 +683,30 @@ footage.addEventListener("click", () => {
   footage.setAttribute("aria-pressed", String(footageOnly));
   applyFilters();
 });
-document.querySelectorAll(".shortlist a").forEach(anchor => anchor.addEventListener("click", () => {
-  if (footageOnly) footage.click();
-  buttons[0].click();
-}));
+function revealFragment(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+
+  if (target.matches("[data-group]")) {
+    if (footageOnly) footage.click();
+    buttons[0].click();
+  }
+
+  for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+    if (parent.matches("details")) parent.open = true;
+  }
+  if (target.matches("details")) target.open = true;
+  if (hash === location.hash) requestAnimationFrame(() => target.scrollIntoView());
+}
+
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    revealFragment(link.hash);
+  }
+});
+window.addEventListener("hashchange", () => revealFragment(location.hash));
+revealFragment(location.hash);
 </script>
 <script src="operating-cost.js" defer></script>
 </body>
