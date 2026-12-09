@@ -200,3 +200,124 @@
 .disclosure-body .cataloggroup {
   margin-top: 20px;
 }
+
+html {
+  scroll-padding-top: 18px;
+}
+.page-layout {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+  width: min(1300px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 36px 0 64px;
+}
+.page-layout > main {
+  min-width: 0;
+}
+.page-toc {
+  position: sticky;
+  top: 24px;
+  display: block;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.toc-label {
+  display: block;
+  padding: 0 10px 7px;
+  font-weight: 700;
+}
+.toc-links {
+  list-style: none;
+  margin: 0;
+  padding: 0 3px;
+}
+.toc-links a {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 7px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.toc-links a:hover {
+  background: #e8f3ef;
+}
+.toc-links a[aria-current="location"] {
+  background: var(--mint);
+  font-weight: 700;
+  color: var(--green);
+}
+.toc-links a:focus-visible {
+  outline-offset: -2px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  gap: clamp(16px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(18px, 4vw, 46px);
+  border-radius: 14px;
+  background: #101517;
+  color: #f4f1ec;
+}
+.hero p {
+  color: #d9e6e2;
+  max-width: 36ch;
+}
+.hero figcaption {
+  margin-top: 5px;
+  color: #afbdb9;
+  font-size: 13px;
+}
+.hero-crop {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 9px;
+}
+.hero-crop img {
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  display: block;
+  width: 200%;
+  height: 200%;
+}
+@media (max-width: 800px) {
+  html { scroll-padding-top: 62px; }
+  .page-layout {
+    display: block;
+    width: 100%;
+    padding: 0 0 48px;
+  }
+  .page-layout > main {
+    width: min(100% - 32px, 650px);
+    margin: 12px auto 0;
+  }
+  .page-toc {
+    top: 0;
+    z-index: 2;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .toc-label { display: none; }
+  .toc-links {
+    display: flex;
+    gap: 4px;
+    padding: 7px 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .toc-links a { white-space: nowrap; }
+}
+@media (max-width: 540px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero figure { max-width: 360px; }
+}
