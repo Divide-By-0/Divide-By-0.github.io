@@ -1,11 +1,3 @@
-.guide-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-top: 18px;
-  font-size: 14px;
-  font-weight: 650;
-}
 .guide-section {
   margin: 36px 0;
   scroll-margin-top: 18px;
@@ -153,4 +145,58 @@
 .mist-estimator output {
   font-weight: 650;
   color: var(--green);
+}
+.quick-guide {
+  margin: 22px 0 18px;
+}
+.quick-guide > p {
+  color: var(--soft);
+  margin-top: 5px;
+}
+.deal-list, .machine-notes {
+  padding-left: 20px;
+  margin: 10px 0 0;
+}
+.deal-list li, .machine-notes li {
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.deal-list {
+  font-size: 14px;
+}
+.deal-list a:first-child {
+  font-weight: 650;
+}
+.disclosure {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 8px 0;
+  background: var(--panel);
+  scroll-margin-top: 14px;
+}
+.disclosure > summary {
+  padding: 11px 14px;
+  font-size: 16px;
+}
+.disclosure > summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.disclosure[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.disclosure > .guide-section, .disclosure > .physics {
+  margin: 0;
+}
+.disclosure > .physics {
+  border: 0;
+}
+.disclosure > .disclosure-body {
+  padding: 12px 14px;
+}
+.disclosure-body > :first-child {
+  margin-top: 0;
+}
+.disclosure-body .cataloggroup {
+  margin-top: 20px;
 }
