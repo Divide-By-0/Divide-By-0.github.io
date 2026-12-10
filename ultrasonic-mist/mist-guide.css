@@ -321,3 +321,17 @@ html {
   .hero { grid-template-columns: 1fr; }
   .hero figure { max-width: 360px; }
 }
+
+@media (max-width: 620px) {
+  #operating-cost .guide-table {
+    table-layout: fixed;
+    font-size: 13px;
+  }
+  #operating-cost .guide-table th,
+  #operating-cost .guide-table td {
+    padding: 6px;
+    overflow-wrap: anywhere;
+  }
+  #operating-cost .guide-table thead th:nth-child(1) { width: 30%; }
+  #operating-cost .guide-table thead th:nth-child(2) { width: 27%; }
+}
