@@ -51,7 +51,7 @@ details p{margin-top:8px}
 @media(max-width:850px){.cards{grid-template-columns:1fr}.card{grid-template-columns:minmax(125px,36%) 1fr}.physics{grid-template-columns:minmax(150px,38%) 1fr}}
 @media(max-width:540px){.physics{grid-template-columns:1fr}.physics figure{max-width:320px}.card{grid-template-columns:1fr}.card figure{max-width:320px}.toolbar{align-items:flex-start}.title{flex-direction:row;align-items:baseline;justify-content:space-between}.price{text-align:right}}
 </style>
-<link rel="stylesheet" href="mist-guide.css?v=shopping-20261213">
+<link rel="stylesheet" href="mist-guide.css?v=delivery-20261213">
 </head>
 <body>
 <div class="page-layout">
@@ -158,7 +158,26 @@ details p{margin-top:8px}
   <details id="shopping-list" class="disclosure">
     <summary>Shopping list · fog tree</summary>
     <div class="disclosure-body shopping">
-      <p><strong>Start with one outlet.</strong> Reuse the 6-in riser and 4-in hose when you add tiers. Prices and delivery estimates checked Dec 13 for San Francisco 94103, before tax and shipping.</p>
+      <p><strong>Delivery only · San Francisco</strong> · Dec 13. Look for arrival by Dec 15. Check the address and total at checkout. Parts prices below exclude shipping and tax.</p>
+      <section class="shopping-bundle" aria-labelledby="delivery-plan">
+        <h3 id="delivery-plan">Fast delivery <span>Choose one seller per part</span></h3>
+        <p><a href="https://www.amazon.com/dp/B0HJ27RNB1">Amazon · Hon&amp;Guan 4-in hose</a> · $22.39 with four clamps. Prime showed Dec 14 in SF. Recheck for 94103. Skip the other 4-in roll if you buy this one.</p>
+        <p><a href="https://www.ubereats.com/store/the-home-depot-303-e-lake-merced-blvd/7Qt3C3OoWxujoU-VvcEPng">Home Depot on Uber Eats</a> · Check same-day delivery from Daly City for the aluminum duct and clamps. Compare fees with direct delivery below.</p>
+        <p><a href="https://www.walmart.com/c/kp/deflecto-semi-rigid-aluminum-duct">Walmart · Deflecto A068/4</a> · $33.43 for the 6-in × 8-ft riser. The listing showed 3+ days. Use only if the delivery date improves.</p>
+      </section>
+      <section class="shopping-bundle" aria-labelledby="budget-heading">
+        <h3 id="budget-heading">Spending tracker <span id="budget-total" aria-live="polite">5 items bought</span></h3>
+        <p>Enter final order totals with tax and delivery. Count each receipt once. Leave unconfirmed charges blank.</p>
+        <div class="mist-ledger">
+          <label>Fogger ($)<input type="number" min="0" step=".01" inputmode="decimal" name="fogger" placeholder="Unknown"></label>
+          <label>Fluid &amp; supplies ($)<input type="number" min="0" step=".01" inputmode="decimal" name="supplies" placeholder="Unknown"></label>
+          <label>DMX adapter ($)<input type="number" min="0" step=".01" inputmode="decimal" name="dmx" placeholder="Unknown"></label>
+          <label>Splitter delivered ($)<input type="number" min="0" step=".01" inputmode="decimal" name="splitter" placeholder="Pending"></label>
+          <label>Other orders ($)<input type="number" min="0" step=".01" inputmode="decimal" name="other" placeholder="Optional"></label>
+        </div>
+        <small id="budget-note">Amounts stay in this browser. The $28.99 splitter is pending. Enter its delivered cost only after purchase.</small>
+        <p><strong>$45.44</strong> for the hood, riser and clamps. Add the Amazon roll and three-way splitter for <strong>$96.82 total</strong> before delivery and tax. Skip the two-way wye on this route.</p>
+      </section>
 
       <section class="shopping-bundle" aria-labelledby="confirmed-purchases">
         <h3 id="confirmed-purchases">Already bought on Amazon</h3>
@@ -175,18 +194,18 @@ details p{margin-top:8px}
           <p>Buy these together if you need to send fog up 6 ft. Test the bare riser before adding any splitters. Support the hood separately and leave an air gap at the fogger.</p>
           <ul class="shopping-items">
             <li><img src="media/shopping/hood.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.supplyhouse.com/GAF-Master-Flow-90RB12X4X6-12-x-4-to-6-Register-Box-90-Degree">12 × 4-in metal catch hood to 6 in</a> <strong>$15.40</strong><small>SupplyHouse · in stock · check 94103 at checkout</small></div></li>
-            <li><img src="media/shopping/duct.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/342727714">6-in × 8-ft aluminum riser</a> <strong>$19.45</strong><small>Home Depot · pickup or 1–2 days where eligible*</small></div></li>
-            <li><img src="media/shopping/clamp-six.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/337117266">6-in clamps · pack of 5</a> <strong>$10.59</strong><small>Home Depot · pickup or 1–2 days where eligible*</small></div></li>
+            <li><img src="media/shopping/duct.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/342727714">6-in × 8-ft aluminum riser</a> <strong>$19.45</strong><small>Home Depot · 1–2 day delivery where eligible*</small></div></li>
+            <li><img src="media/shopping/clamp-six.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/337117266">6-in clamps · pack of 5</a> <strong>$10.59</strong><small>Home Depot · 1–2 day delivery where eligible*</small></div></li>
           </ul>
           <p>Use a support and a catch pan you already have. If you want just one smaller outlet, add the reducer below.</p>
         </section>
 
         <section class="shopping-bundle" aria-labelledby="two-outlet-parts">
-          <h3 id="two-outlet-parts">Two-tier test <span>~$54–$61 more</span></h3>
+          <h3 id="two-outlet-parts">Two-tier test <span>~$51–$61 more</span></h3>
           <p>Add one 4-in hose roll and one splitter. If you already plan to build five tiers, get the three-way splitter below and cap its spare leg for this test. Check for a cap in the box.</p>
           <ul class="shopping-items">
-            <li><img src="media/shopping/metal-wye.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/204165430">6-in to two 4-in metal wye</a> <strong>$31.54</strong><small>Home Depot · pickup or 1–2 days where eligible*</small></div></li>
-            <li><img src="media/shopping/branch-four.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/307623263">4-in × 10-ft clear hose · two clamps included</a> <strong>~$29</strong><small>Home Depot · pickup or 1–2 days where eligible*</small><small>Or the <a href="https://www.amazon.com/dp/B0HJ27RNB1">Hon&amp;Guan roll with four clamps</a> at ~$22 when last checked · Amazon ETA at checkout</small></div></li>
+            <li><img src="media/shopping/metal-wye.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/204165430">6-in to two 4-in metal wye</a> <strong>$31.54</strong><small>Home Depot · 1–2 day delivery where eligible*</small></div></li>
+            <li><img src="media/shopping/branch-four.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/307623263">4-in × 10-ft clear hose · two clamps included</a> <strong>~$29</strong><small>Home Depot · 1–2 day delivery where eligible*</small><small>Or the <a href="https://www.amazon.com/dp/B0HJ27RNB1">Hon&amp;Guan roll with four clamps</a> at $22.39 · Amazon ETA at checkout</small></div></li>
           </ul>
           <p>Cut the roll into two short runs. Count one clamp per attached end. Start with one high outlet and one wide lower outlet.</p>
         </section>
@@ -195,10 +214,10 @@ details p{margin-top:8px}
           <h3 id="five-tier-feed">Five-tier layout <span>~$59 in splitters</span></h3>
           <p>On the cool side, use one 6-in-to-three-4-in splitter and two smaller Ys. Short pieces of the 4-in hose link them. You get one 4-in feed for the widest tier and four 2½-in feeds above.</p>
           <ul class="shopping-items">
-            <li><img src="media/shopping/splitter.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.woodcraft.com/products/woodriver-dust-connection-6-to-4-3-way-splitter">WoodRiver 6-in to three 4-in · #182048</a> <strong>$28.99</strong><small>Woodcraft · Dec 16–22 standard estimate or Dec 15 via overnight if shipped Dec 14 · <a href="https://www.woodcraft.com/pages/store/san-carlos">San Carlos</a> showed 1 on Dec 13</small></div></li>
+            <li><img src="media/shopping/splitter.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.woodcraft.com/products/woodriver-dust-connection-6-to-4-3-way-splitter">WoodRiver 6-in to three 4-in · #182048</a> <strong>$28.99</strong><small>Woodcraft · Dec 16–22 standard estimate or Dec 15 via overnight if shipped Dec 14 · awaiting shipping quote</small></div></li>
             <li><img src="media/shopping/small-wye.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.woodcraft.com/products/woodriver-dust-connection-4-to-2-1-2-splitter-dust-collection-fitting">WoodRiver 4-in to two 2½-in Ys · buy two</a> <strong>$14.99 each</strong><small>Woodcraft · 2–6 business days standard, next-day air available</small></div></li>
-            <li><img src="media/shopping/branch-small.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/307622900">2½-in × 10-ft clear hose · two clamps included</a> <strong>$32.99</strong><small>Home Depot · pickup or 1–2 days where eligible*</small></div></li>
-            <li><img src="media/shopping/clamp-small.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/207141273">Extra 2½-in clamps · pack of 5</a> <strong>$8.59</strong><small>Home Depot · pickup or 1–2 days where eligible*</small></div></li>
+            <li><img src="media/shopping/branch-small.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/307622900">2½-in × 10-ft clear hose · two clamps included</a> <strong>$32.99</strong><small>Home Depot · 1–2 day delivery where eligible*</small></div></li>
+            <li><img src="media/shopping/clamp-small.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/207141273">Extra 2½-in clamps · pack of 5</a> <strong>$8.59</strong><small>Home Depot · 1–2 day delivery where eligible*</small></div></li>
           </ul>
           <p>Measure the runs before buying hose. For four upper branches, count four to eight 2½-in clamps depending on how they attach to the tier outlets, including the two that come with the hose. A third small Y gives six 2½-in outlets for $73.96 in splitters, giving up the 4-in base feed. Use clamps on overlapping joints and foil tape to seal the seams.</p>
         </section>
@@ -206,16 +225,16 @@ details p{margin-top:8px}
         <section class="shopping-bundle" aria-labelledby="alternative-parts">
           <h3 id="alternative-parts">Alternatives and add-ons</h3>
           <ul class="shopping-items">
-            <li><img src="media/shopping/rack.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/339775480">HDX 48 × 24 × 72-in rack</a> <strong>~$129</strong><small>Home Depot · local pickup or delivery date at checkout*</small><small>Use a level, anchored shelf at 4–5 ft with a tray. Try this instead of the riser if a top-down drop works.</small></div></li>
-            <li><img src="media/shopping/clear-riser.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/308005544">6-in × 10-ft clear riser</a> <strong>~$46</strong><small>Home Depot · pickup or 1–2 days where eligible*</small><small>Swap in on the cool side after the lift test. Keep metal at the fogger.</small></div></li>
-            <li><img src="media/shopping/reducer.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/100111736">6-in to 4-in metal reducer</a> <strong>$12.98</strong><small>Home Depot · pickup or 1–2 days where eligible*</small><small>For one 4-in outlet. The splitters already reduce the individual branches.</small></div></li>
+            <li><img src="media/shopping/rack.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/339775480">HDX 48 × 24 × 72-in rack</a> <strong>~$129</strong><small>Home Depot · delivery date at checkout*</small><small>Use a level, anchored shelf at 4–5 ft with a tray. Try this instead of the riser if a top-down drop works.</small></div></li>
+            <li><img src="media/shopping/clear-riser.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/308005544">6-in × 10-ft clear riser</a> <strong>~$46</strong><small>Home Depot · 1–2 day delivery where eligible*</small><small>Swap in on the cool side after the lift test. Keep metal at the fogger.</small></div></li>
+            <li><img src="media/shopping/reducer.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/100111736">6-in to 4-in metal reducer</a> <strong>$12.98</strong><small>Home Depot · 1–2 day delivery where eligible*</small><small>For one 4-in outlet. The splitters already reduce the individual branches.</small></div></li>
             <li><img src="media/shopping/gate.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://powertecproducts.com/70135-4-aluminum-blast-gate/">4-in adjustable gate</a> <strong>$19.65</strong><small>POWERTEC · ETA at checkout</small><small>Add only if one branch hogs the fog.</small></div></li>
             <li><img src="media/shopping/prodmax.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.mbterm-krby.cz/p/6514-prodmax-distribucni-box-plochy-6x63-160-oc/">PRODMAX one-piece six-port manifold</a> <strong>1,482 Kč</strong><small>Czech seller · dispatch in 5–15 business days · SF shipping unverified</small><small>Six 63 mm outlets are close to 2½ in. Use a 160-to-152 mm adapter at the inlet.</small></div></li>
           </ul>
         </section>
       </div>
 
-      <p class="guide-note">*Home Depot’s faster windows apply to eligible inventory. Check the item’s SKU for pickup and delivery to 94103. <a href="https://www.homedepot.com/c/ai/4-ways-to-get-your-project-delivered/9ba683603be9fa5395fab9014601cc26">Home Depot fulfillment</a> · <a href="https://www.woodcraft.com/pages/shipping-returns">Woodcraft shipping</a></p>
+      <p class="guide-note">*Home Depot’s faster windows apply to eligible inventory. Confirm delivery to 94103 for each item. <a href="https://www.homedepot.com/c/ai/4-ways-to-get-your-project-delivered/9ba683603be9fa5395fab9014601cc26">Home Depot fulfillment</a> · <a href="https://www.woodcraft.com/pages/shipping-returns">Woodcraft shipping</a></p>
       <details class="disclosure shopping-notes">
         <summary>Baffles, fluid and airflow</summary>
         <div class="disclosure-body">
@@ -840,6 +859,7 @@ window.addEventListener("hashchange", queueContentsUpdate);
 document.addEventListener("toggle", queueContentsUpdate, true);
 queueContentsUpdate();
 </script>
+<script src="shopping-budget.js" defer></script>
 <script src="operating-cost.js" defer></script>
 </body>
 </html>
