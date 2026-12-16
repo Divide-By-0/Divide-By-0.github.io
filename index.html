@@ -163,6 +163,8 @@
         max-height: 320px;
         overflow-y: auto;
       }
+      #tweets-list { max-height: 360px; overflow-y: auto; }
+      #tweets-list .tweet-date { font-size: 0.8rem; white-space: nowrap; }
       #thoughts-hint {
         text-align: center;
         margin-top: 0.35rem;
@@ -521,18 +523,62 @@
         <aside class="sidebar">
           <section class="box">
             <h3>Thoughts</h3>
-            <div class="muted" id="thoughts-loading">Loading…</div>
-            <ul class="micro-list" id="thoughts-list" hidden></ul>
+            <!-- REASON: headings are baked in by scripts/update_sidebar.py (daily Action) so the
+                 box never renders empty when the live fetch below is blocked. Don't revert to a
+                 JS-only list: visitors with ad blockers saw "Couldn't fetch headings" (2026-12-16). -->
+            <ul class="micro-list" id="thoughts-list">
+              <!-- thoughts:start -->
+              <li><a href="https://blog.aayushg.com/thoughts#magnetism-to-what-i-dont-understand" target="_blank">Magnetism to what I don’t understand</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#prompt-surfing" target="_blank">Prompt surfing</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#training-distributions" target="_blank">Training Distributions</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#allergies" target="_blank">Allergies</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#new-training-data" target="_blank">New Training Data</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#misc-readings" target="_blank">Misc Readings</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#scaling-companies-and-inertia" target="_blank">Scaling Companies and Inertia</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#open-source" target="_blank">Open Source</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#biological-causality" target="_blank">Biological Causality</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#second-phone-number" target="_blank">Second Phone Number</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#microgrant-culture" target="_blank">Microgrant Culture</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#get-into-scuba-diving" target="_blank">Get Into Scuba Diving</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#balisong-for-adhd" target="_blank">Balisong for ADHD</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#coordination-in-games" target="_blank">Coordination in Games</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#plasticlistorg" target="_blank">plasticlist.org</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#sleep-tools" target="_blank">Sleep Tools</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#blogging-tools" target="_blank">Blogging Tools</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#defcon-talks" target="_blank">DEFCON Talks</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#groundnews" target="_blank">ground.news</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#long-covid" target="_blank">Long Covid</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#lucid-dreaming" target="_blank">Lucid Dreaming</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#the-blue-led" target="_blank">The Blue LED</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#wifi-cracking" target="_blank">Wifi Cracking</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#screensavers" target="_blank">Screensavers</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#my-position-on-eacc-vs-dacc" target="_blank">My Position on e/acc vs d/acc</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#quick-git-repo-clone" target="_blank">Quick Git Repo Clone</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#audio-timestamping" target="_blank">Audio Timestamping</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#ethics-of-truth" target="_blank">Ethics of Truth</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#ubi" target="_blank">UBI</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#bipartisan-climate-change" target="_blank">Bipartisan Climate Change</a></li>
+              <li><a href="https://blog.aayushg.com/thoughts#quail-eggs-detergent-and-eoe" target="_blank">Quail Eggs, Detergent, and EoE</a></li>
+              <!-- thoughts:end -->
+            </ul>
             <div class="muted" id="thoughts-hint" hidden>↓</div>
-            <div class="muted" id="thoughts-fallback" hidden>
-              Couldn’t fetch headings; view live:
-              <a href="https://blog.aayushg.com/thoughts" target="_blank">Thoughts</a>.
-            </div>
           </section>
 
           <section class="box">
             <h3>Twitter</h3>
-            <a class="twitter-timeline" data-theme="dark" data-height="500" data-width="360" data-chrome="noheader nofooter noborders transparent" href="https://x.com/yush_g">Tweets by @yush_g</a>
+            <!-- REASON: X's timeline widget renders blank for logged-out viewers and under tracking
+                 protection, so tweets are baked in by scripts/update_sidebar.py instead. -->
+            <ul class="micro-list" id="tweets-list">
+              <!-- tweets:start -->
+              <li><a href="https://x.com/yush_g/status/1885121418209484850" target="_blank">My Memorial to Suchir Balaji I knew Suchir for 8 years. He was one of the sharpest people I’d ever met, and a rare ex…</a> <span class="muted tweet-date">Jan 2025</span></li>
+              <li><a href="https://x.com/yush_g/status/1593009419637649408" target="_blank">A few weeks ago, we (@0xngmi, @yush_g, @outdoteth, @real_philogy) hacked together the first optimal second price auct…</a> <span class="muted tweet-date">Nov 2022</span></li>
+              <li><a href="https://x.com/yush_g/status/1887708924499140782" target="_blank">What did you get done this week? @msarthak29 and I built a tool to answer this for ANYONE via their GitHub. Whether i…</a> <span class="muted tweet-date">Feb 2025</span></li>
+              <li><a href="https://x.com/yush_g/status/1896362536498540797" target="_blank">This mainnet launch has been in progress for so long -- endless testing, auditing, and security reasoning have brough…</a> <span class="muted tweet-date">Mar 2025</span></li>
+              <li><a href="https://x.com/yush_g/status/1730672437308592608" target="_blank">Our zk email work is out and audited! Excited to see it start powering new categories of mainnet apps :)</a> <span class="muted tweet-date">Dec 2023</span></li>
+              <li><a href="https://x.com/yush_g/status/1829303228745535968" target="_blank">If more websites to adopt SXG, this means that you can make direct ZK proofs of their data, without any third party i…</a> <span class="muted tweet-date">Aug 2024</span></li>
+              <!-- tweets:end -->
+            </ul>
+            <div class="muted" style="margin-top:0.4rem"><a href="https://x.com/yush_g" target="_blank">More on X @yush_g →</a></div>
           </section>
         </aside>
       </div>
@@ -561,88 +607,67 @@
     <script src="assets/js/util.js"></script>
     <script src="assets/js/main.js"></script>
 
-    <!-- Twitter widgets -->
-    <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
-
-    <!-- Thoughts headers (with CORS-friendly fallback) -->
+    <!-- Thoughts: upgrade the baked-in list with live headings when reachable -->
     <script>
-      // --- Thoughts headers (CORS-friendly; h3 only; Markdown fallback + deep links) ---
-      (async function loadThoughtHeaders() {
+      (function () {
         const list = document.getElementById('thoughts-list');
-        const loading = document.getElementById('thoughts-loading');
-        const fallback = document.getElementById('thoughts-fallback');
+        const hint = document.getElementById('thoughts-hint');
         const url = 'https://blog.aayushg.com/thoughts';
 
-        async function fetchText(u) {
-          const res = await fetch(u);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          return await res.text();
+        function updateHint() {
+          const scrollable = list.scrollHeight > list.clientHeight + 2;
+          const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+          hint.hidden = !scrollable || atBottom;
         }
+        list.addEventListener('scroll', updateHint);
+        updateHint();
+
         function slugify(s) {
-          return (s || '')
-            .toLowerCase()
-            .replace(/[^\w\s-]/g, '')
-            .trim()
-            .replace(/\s+/g, '-');
+          return (s || '').toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
+        }
+        // REASON: 5 s cap so a hung proxy never matters; the baked-in list is already showing.
+        async function fetchText(u) {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 5000);
+          try {
+            const res = await fetch(u, { signal: ctrl.signal });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return await res.text();
+          } finally { clearTimeout(t); }
         }
 
-        function render(items) {
+        (async () => {
+          let text;
+          try {
+            // blog has no CORS headers, so this normally goes to the proxy
+            text = await fetchText(url);
+          } catch {
+            try { text = await fetchText('https://r.jina.ai/http://blog.aayushg.com/thoughts'); }
+            catch { return; } // blocked/offline: keep the baked-in snapshot silently
+          }
+          const doc = new DOMParser().parseFromString(text, 'text/html');
+          let items = Array.from(doc.querySelectorAll('h3'))
+            .map(h => ({ text: (h.textContent || '').trim(), id: h.id || null }))
+            .filter(h => h.text);
+          if (items.length === 0) {
+            items = text.split('\n').filter(l => l.startsWith('### '))
+              .map(l => ({ text: l.slice(4).trim(), id: null })).filter(h => h.text);
+          }
+          // REASON: only replace when the live result looks complete; a partial/garbled
+          // proxy response must not shrink a good snapshot.
+          if (items.length < Math.max(5, list.children.length - 3)) return;
           list.innerHTML = '';
-          items.forEach(item => {
+          for (const item of items) {
             const li = document.createElement('li');
             const a = document.createElement('a');
             a.textContent = item.text;
-            const anchor = item.id ? item.id : slugify(item.text);
-            a.href = url + '#' + encodeURIComponent(anchor);
+            a.href = url + '#' + encodeURIComponent(item.id || slugify(item.text));
             a.target = '_blank';
             li.appendChild(a);
             list.appendChild(li);
-          });
-          loading.hidden = true;
-          list.hidden = false;
-          // Show hint only if scrollable
-          const hint = document.getElementById('thoughts-hint');
-          const isScrollable = list.scrollHeight > list.clientHeight + 2;
-          hint.hidden = !isScrollable;
-          // Update hint visibility when user scrolls to bottom
-          list.addEventListener('scroll', () => {
-            const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
-            hint.hidden = atBottom;
-          });
-        }
-
-        try {
-          let html;
-          try {
-            // Try direct (if CORS allows)
-            html = await fetchText(url);
-          } catch {
-            // Fallback: read-only CORS-friendly proxy
-            html = await fetchText('https://r.jina.ai/http://blog.aayushg.com/thoughts');
           }
-
-          // Prefer actual HTML parse
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          let h3s = Array.from(doc.querySelectorAll('h3'))
-            .map(h => ({ text: (h.textContent || '').trim(), id: h.id || null }))
-            .filter(h => h.text);
-
-          if (h3s.length === 0) {
-            // Proxy may return markdown/text: parse ### headings
-            const parsed = html.split('\n')
-              .filter(l => l.trim().startsWith('### '))
-              .map(l => ({ text: l.replace(/^###\s+/, '').trim(), id: null }))
-              .filter(h => h.text);
-            h3s = parsed;
-          }
-
-          if (h3s.length === 0) throw new Error('No h3 headings found');
-
-          render(h3s);
-        } catch (e) {
-          loading.hidden = true;
-          fallback.hidden = false;
-        }
+          updateHint();
+        })();
       })();
     </script>
   </body>
