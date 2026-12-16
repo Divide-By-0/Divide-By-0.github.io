@@ -1,0 +1,32 @@
+# Refreshes the homepage sidebar (Thoughts headings + tweet highlights) baked into
+# index.html by scripts/update_sidebar.py. REASON: the sidebar must not depend on
+# third-party requests in the visitor's browser (ad blockers blanked it, 2026-12-16).
+name: Sidebar snapshot
+on:
+  schedule:
+    - cron: "17 9 * * *" # daily; Thoughts is a live post that changes every few weeks
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sidebar-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild sidebar
+        # REASON: non-zero exit means one source failed; the script already kept the old
+        # snapshot for it, so still commit whatever did refresh.
+        run: python3 scripts/update_sidebar.py || echo "::warning::a sidebar source failed; kept previous snapshot"
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- index.html; then echo "no changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Refresh sidebar snapshot"
+          # The uptime feed also pushes to master; rebase so a concurrent push doesn't fail this run.
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
