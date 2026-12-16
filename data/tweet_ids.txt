@@ -1,0 +1,12 @@
+# Tweet IDs for the homepage Twitter box (one per line). Replies and zk/crypto tweets are filtered by scripts/update_sidebar.py.
+# Add new ones with: python3 scripts/update_sidebar.py --discover   (Mac only)
+1992016984012419230
+2001553031348019584
+2020288323714236594
+2085298295061303785
+2100740957134262542
+2106887738410807493
+2106940928074342836
+2107305290307932336
+2111776553516556580
+2117140522519368019
