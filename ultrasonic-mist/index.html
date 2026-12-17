@@ -83,7 +83,7 @@ details p{margin-top:8px}
       <div>
         <span class="eyebrow">San Francisco · Dec 2026</span>
         <h1>Mist Tree Planning</h1>
-        <p>Can I make a Christmas tree out of fog? I’m trying one big spiral and a stack of clear circles.</p>
+        <p>Can I make a Christmas tree out of fog? I’m trying one big spiral and a fountain of clear circles.</p>
         <div class="hero-links"><a href="#shopping-list">Shopping list ↓</a><a href="#tree-build">See both designs</a></div>
       </div>
       <figure>
@@ -96,7 +96,7 @@ details p{margin-top:8px}
       <div class="section-head"><h2 id="tree-heading">Two ways to build it</h2><span>8 ft goal · 6 ft test rack</span></div>
       <div class="tree-controls">
         <label class="film-switch"><input type="checkbox" id="inner-tree" role="switch" aria-controls="spiral-design" checked>Inner cone · spiral only</label>
-        <label class="film-switch"><input type="checkbox" id="wrap-tree" role="switch" aria-controls="tree-options">Iridescent wrap · both</label>
+        <label class="film-switch"><input type="checkbox" id="wrap-tree" role="switch" aria-controls="tree-options" checked>Iridescent cone · both</label>
       </div>
       <svg class="tree-defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
@@ -116,41 +116,71 @@ details p{margin-top:8px}
       <stop stop-color="#8baafa" stop-opacity=".46"/><stop offset="1" stop-color="#7895ff" stop-opacity="0"/>
     </radialGradient>
     <filter id="soft-mist" x="-70%" y="-50%" width="240%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+    <linearGradient id="cone-sheen">
+      <stop stop-color="#34bedd"/><stop offset=".18" stop-color="#94faee"/><stop offset=".32" stop-color="#d0faff"/>
+      <stop offset=".52" stop-color="#9893f6"/><stop offset=".74" stop-color="#f9bee7"/><stop offset=".9" stop-color="#ade7fb"/><stop offset="1" stop-color="#89a1ed"/>
+    </linearGradient>
     <g id="outer-film">
-      <path d="M141 6 117 20 9 251Q135 302 273 251L165 20Z" fill="url(#opal)" fill-opacity=".49" stroke="#9685dc" stroke-width="1.7"/>
-      <path d="M141 9 43 262 78 269Z M141 9 177 272 201 269Z" fill="#fff" opacity=".29"/>
-      <path d="M141 9 110 273M141 9 233 264" stroke="#edefff" stroke-width="1.3"/>
-      <path d="M9 251Q142 291 273 251" fill="none" stroke="#fcf6ff" stroke-width="2"/>
+      <ellipse cx="141" cy="258" rx="134" ry="27" fill="url(#cone-sheen)" opacity=".24"/>
+      <path d="M141 5L7.765 255.119A134 27 0 1 0 274.235 255.119Z" fill="url(#cone-sheen)" fill-opacity=".48" stroke="#8e86db" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+    <g id="riser">
+      <path d="M134 266V34H148V266Q141 270 134 266Z" fill="var(--tube)" stroke="var(--tube-edge)" stroke-width="1.4"/>
+      <path d="M137 35V265" stroke="#d0faff" stroke-width="2"/>
+      <path d="M141 252V53" stroke="var(--tube-edge)" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <path d="M136 54 141 45 146 54Z" fill="var(--tube-edge)"/>
+    </g>
+    <g id="top-outlet">
+      <ellipse cx="141" cy="34" rx="7" ry="3" fill="var(--tube-edge)" stroke="#abf2fd"/>
+      <path d="M141 33Q141 20 135 32L129 46M141 33Q141 20 147 32L153 46" stroke="#94f9ff" stroke-width="8" fill="none" filter="url(#soft-mist)"/>
+      <path d="M141 32Q141 18 134 34L129 46M141 32Q141 18 148 34L153 46" fill="none" stroke="var(--tube-edge)" stroke-width="1.8"/>
+      <path d="M124 39 128 49 137 43 M145 43 154 49 158 39" fill="var(--tube-edge)"/>
     </g>
     <g id="base-shadow"><ellipse cx="141" cy="262" rx="136" ry="30" fill="url(#pool)"/></g>
   </defs>
 </svg>
       <div class="tree-pair" id="tree-options">
         <figure id="spiral-design">
-          <a href="#parts-spiral"><svg class="tree-art" viewBox="0 0 400 300" role="img" aria-label="Circles slit from the edge to the center join at the cut to make a continuous descending spiral. The translucent inner cone is optional.">
+          <a href="#parts-spiral"><svg class="tree-art" viewBox="0 0 400 300" role="img" aria-label="A single hose releases mist at the top. The cake collar follows the spiral’s outer edge. Circles slit from the edge to the center join at the cut to make a continuous descending spiral. The translucent inner cone is optional.">
   <use href="#base-shadow"/>
   <path d="M141 20 24 251Q141 216 258 251Z" fill="url(#clear-wall)" opacity=".52"/>
   <g class="turn rear"><path d="M119.8 56C117.7 58.2 125.8 59.3 141 63.4C156.2 67.5 171.5 73 173.5 81L156.9 81C155.9 74.8 148.4 70.3 141 66C133.6 61.7 129.6 59.4 130.6 56Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M119.8 56C117.7 58.2 125.8 59.3 141 63.4C156.2 67.5 171.5 73 173.5 81" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M119.8 56C117.7 58.2 125.8 59.3 141 63.4C156.2 67.5 171.5 73 173.5 81" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <g class="turn rear"><path d="M97.3 106C95.2 105.8 113.1 105 141 109.1C168.9 113.2 194 120.6 196 131L167.9 131C167 123.6 154.7 118.2 141 113.9C127.3 109.6 118.6 108.2 119.6 106Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M97.3 106C95.2 105.8 113.1 105 141 109.1C168.9 113.2 194 120.6 196 131" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M97.3 106C95.2 105.8 113.1 105 141 109.1C168.9 113.2 194 120.6 196 131" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <g class="turn rear"><path d="M74.8 156C72.7 153.4 100.4 150.7 141 154.8C181.6 159 216.5 168.2 218.5 181L179 181C178 172.4 160.9 166.1 141 161.8C121.1 157.5 107.5 157 108.5 156Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M74.8 156C72.7 153.4 100.4 150.7 141 154.8C181.6 159 216.5 168.2 218.5 181" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M74.8 156C72.7 153.4 100.4 150.7 141 154.8C181.6 159 216.5 168.2 218.5 181" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <g class="turn rear"><path d="M52.3 206C50.2 201 87.6 196.5 141 200.6C194.4 204.7 239 215.8 241 231L190 231C189 221.2 167.2 214 141 209.7C114.8 205.4 96.5 205.8 97.5 206Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M52.3 206C50.2 201 87.6 196.5 141 200.6C194.4 204.7 239 215.8 241 231" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M52.3 206C50.2 201 87.6 196.5 141 200.6C194.4 204.7 239 215.8 241 231" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
+  <use href="#riser"/>
   <g class="inner-cone" opacity=".48">
     <path d="M141 20 83 250Q141 273 199 250Z" fill="url(#opal)" fill-opacity=".52" stroke="#827ecd" stroke-dasharray="5 4" stroke-width="2"/>
   <path d="M141 20 109 258 120 259Z M141 20 164 259 183 255Z" fill="white" opacity=".32"/>
   <path d="M141 20 106 258M141 20 174 257" fill="none" stroke="#fff" opacity=".48"/>
   </g>
-  <g class="turn"><path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56L130.6 56C131.6 52.6 136.7 49.6 141 45C145.3 40.3 146.9 36 145.9 31Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
-  <g class="turn"><path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106L119.6 106C120.6 103.8 130.4 101.7 141 97C151.6 92.4 157.9 87.2 156.9 81Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
-  <g class="turn"><path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156L108.5 156C109.5 155 124.2 153.8 141 149.1C157.8 144.5 168.9 138.4 167.9 131Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
-  <g class="turn"><path d="M218.5 181C220.5 193.8 188 204.4 141 209.3C94 214.2 54.3 211 52.3 206L97.5 206C98.5 206.2 118 205.9 141 201.2C164 196.6 180 189.6 179 181Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M218.5 181C220.5 193.8 188 204.4 141 209.3C94 214.2 54.3 211 52.3 206" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M218.5 181C220.5 193.8 188 204.4 141 209.3C94 214.2 54.3 211 52.3 206" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
-  <g class="turn"><path d="M241 231C243 246.2 200.7 258.7 141 263.6C81.3 268.5 31.8 263.5 29.8 256L86.5 256C87.5 257.4 111.7 258 141 253.3C170.3 248.6 191 240.8 190 231Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M241 231C243 246.2 200.7 258.7 141 263.6C81.3 268.5 31.8 263.5 29.8 256" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M241 231C243 246.2 200.7 258.7 141 263.6C81.3 268.5 31.8 263.5 29.8 256" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
+  <g class="turn"><path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56L130.6 56C131.6 52.6 136.7 49.6 141 45C145.3 40.3 146.9 36 145.9 31Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/>
+    <path class="collar" d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56L119.8 50.6C121.8 48.4 132.2 46 141 41.1C149.8 36.2 153 31.2 151 25.6Z" fill="url(#clear-wall)" stroke="var(--tube-edge)" stroke-width="1.1"/>
+    <path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56" stroke="var(--tube-edge)" stroke-width="3" fill="none"/><path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
+  <g class="turn"><path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106L119.6 106C120.6 103.8 130.4 101.7 141 97C151.6 92.4 157.9 87.2 156.9 81Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/>
+    <path class="collar" d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106L97.3 99.2C99.3 99.4 119.4 98.8 141 93.9C162.6 89.1 175.5 82.2 173.5 74.2Z" fill="url(#clear-wall)" stroke="var(--tube-edge)" stroke-width="1.1"/>
+    <path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106" stroke="var(--tube-edge)" stroke-width="3" fill="none"/><path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
+  <g class="turn"><path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156L108.5 156C109.5 155 124.2 153.8 141 149.1C157.8 144.5 168.9 138.4 167.9 131Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/>
+    <path class="collar" d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156L74.8 147.8C76.8 150.4 106.7 151.7 141 146.8C175.3 141.9 198 133.2 196 122.8Z" fill="url(#clear-wall)" stroke="var(--tube-edge)" stroke-width="1.1"/>
+    <path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156" stroke="var(--tube-edge)" stroke-width="3" fill="none"/><path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
+  <g class="turn"><path d="M218.5 181C220.5 193.8 188 204.4 141 209.3C94 214.2 54.3 211 52.3 206L97.5 206C98.5 206.2 118 205.9 141 201.2C164 196.6 180 189.6 179 181Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/>
+    <path class="collar" d="M218.5 181C220.5 193.8 188 204.4 141 209.3C94 214.2 54.3 211 52.3 206L52.3 196.4C54.3 201.4 94 204.6 141 199.7C188 194.8 220.5 184.2 218.5 171.4Z" fill="url(#clear-wall)" stroke="var(--tube-edge)" stroke-width="1.1"/>
+    <path d="M218.5 181C220.5 193.8 188 204.4 141 209.3C94 214.2 54.3 211 52.3 206" stroke="var(--tube-edge)" stroke-width="3" fill="none"/><path d="M218.5 181C220.5 193.8 188 204.4 141 209.3C94 214.2 54.3 211 52.3 206" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
+  <g class="turn"><path d="M241 231C243 246.2 200.7 258.7 141 263.6C81.3 268.5 31.8 263.5 29.8 256L86.5 256C87.5 257.4 111.7 258 141 253.3C170.3 248.6 191 240.8 190 231Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/>
+    <path class="collar" d="M241 231C243 246.2 200.7 258.7 141 263.6C81.3 268.5 31.8 263.5 29.8 256L29.8 245C31.8 252.5 81.3 257.5 141 252.6C200.7 247.7 243 235.2 241 220Z" fill="url(#clear-wall)" stroke="var(--tube-edge)" stroke-width="1.1"/>
+    <path d="M241 231C243 246.2 200.7 258.7 141 263.6C81.3 268.5 31.8 263.5 29.8 256" stroke="var(--tube-edge)" stroke-width="3" fill="none"/><path d="M241 231C243 246.2 200.7 258.7 141 263.6C81.3 268.5 31.8 263.5 29.8 256" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <path d="M141 20 24 251Q70 266 111 266L141 20Z" fill="url(#clear-wall)" stroke="#59b7ca" stroke-width="1.3"/>
   <path d="M141 20 50 257 58 258Z" fill="#c8feff" opacity=".58"/>
   <path d="M141 20 258 251Q245 256 231 258" class="cut-line"/>
   <g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 4">
     <path d="M157 81H173.5M168 131H196M179 181H218.5M190 231H241"/>
   </g>
+  <use href="#top-outlet"/>
   <use class="film" href="#outer-film"/>
+    <g class="outlet-label">
+      <g class="leaders"><path d="M141 34 97 24H91"/><circle cx="141" cy="34" r="2.5"/></g>
+      <text class="art-label" x="8" y="28">Top outlet</text>
+    </g>
   <g class="art-label">
     <g class="inner-cone">
       <g class="leaders"><path d="M147 73 189 32H212"/><circle cx="147" cy="73" r="3"/></g>
@@ -159,7 +189,7 @@ details p{margin-top:8px}
     </g>
     <g class="leaders">
       <path d="M186 131 219 111H255"/><circle cx="186" cy="131" r="3"/>
-      <path d="M235 213 267 201H287"/><circle cx="235" cy="213" r="3"/>
+      <path d="M198 198 251 197H265"/><circle cx="198" cy="198" r="3"/>
     </g>
     <g transform="translate(311 85)">
       <path d="M45 -4A46 16 0 1 0 45 4L0 0Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
@@ -168,99 +198,93 @@ details p{margin-top:8px}
       <path d="M12 2V38M41 5V34" stroke="var(--ink)" stroke-dasharray="3 3" stroke-width="1.6"/>
     </g>
     <text x="309" y="160" text-anchor="middle">Join cut edges</text>
-    <text x="294" y="198">Outer tent</text><text class="sub" x="294" y="216">Clear</text>
+    <text x="272" y="201">Cake collar</text><text class="sub" x="272" y="219">Spiral rim</text>
   </g>
 </svg></a>
-          <figcaption><strong>One big spiral</strong>Slit each circle from the rim to the center. Join the lower cut edge of one to the upper edge of the next. I’d try it without the inner cone first.</figcaption>
+          <figcaption><strong>One big spiral</strong>Slit each circle to the center. Join the lower cut edge to the next circle’s upper edge. Clip the clear cake collar along the outside of the spiral.</figcaption>
         </figure>
         <figure id="tier-design">
-          <a href="#parts-branches"><svg class="tree-art" viewBox="0 0 400 300" role="img" aria-label="Five stacked circular shelves. Each joins two half circles, with a clear cake collar around the outside and a gap for mist.">
+          <a href="#parts-branches"><svg class="tree-art" viewBox="0 0 400 300" role="img" aria-label="One central hose blows mist out at the top. Mist spills from each open circle onto the wider circle below.">
   <use href="#base-shadow"/>
-  <path d="M132 28h18v234q-9 5-18 0Z" fill="url(#clear-wall)" stroke="var(--tube-edge)"/>
-  <path d="M137 28V262" stroke="#e9feff" stroke-width="3"/>
-  <g transform="translate(141 238)">
-    <path d="M-110 0a110 22 0 1 1 220 0Z" fill="#91dced" fill-opacity=".68" stroke="var(--tube-edge)"/>
-    <path d="M-110 0a110 22 0 1 0 220 0Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
-    <path d="M-110 0H110" stroke="var(--tube-edge)" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <path d="M0 -14v1q0 10 11 10h7" stroke="var(--tube-edge)" stroke-width="7" fill="none"/>
-    <path d="M0 -14v1q0 10 11 10h7" stroke="#bdeaf8" stroke-width="4.5" fill="none"/>
-    <path d="M-110 0v-13A110 22 0 0 0 89.1 -0.1v13A110 22 0 0 1 -110 0Z" stroke="#399fbf" stroke-width="1.3" fill="url(#clear-wall)"/>
-    <path d="M-110 -11A110 22 0 0 0 89.1 1.9" stroke="white" stroke-opacity=".9" fill="none" stroke-width="1.5"/>
-    <path d="M-105 0q-13 6-8 20t-9 19M105 3q14 7 11 14t6 20" fill="none" stroke="url(#vapor)" stroke-width="10" filter="url(#soft-mist)"/>
+  <use href="#riser"/>
+  <g class="fountain-tier" transform="translate(141 241)">
+    <ellipse rx="108" ry="22" fill="url(#opal)" fill-opacity=".45" stroke="var(--tube-edge)" stroke-width="1.4"/>
+    <path d="M-108 0H108" stroke="var(--tube-edge)" stroke-dasharray="4 3" stroke-width="1.3"/>
+    <path d="M-108 0a108 22 0 0 0 216 0" stroke="#73d4ed" fill="none" stroke-width="2.2"/>
+    <path d="M-108 0a108 22 0 0 0 216 0l10 30a118 26 0 0 1 -236 0Z" fill="url(#vapor)" opacity=".5"/>
+    <path d="M-106 0q-13 3-11 21t-3 8M106 0q13 3 11 21t3 8" stroke="url(#vapor)" fill="none" stroke-width="14" filter="url(#soft-mist)"/>
+    <path d="M-107 1q-10 3-10 20l-1 1m-4-7 4 7 5-7M107 1q10 3 10 20l1 1m4-7-4 7-5-7" stroke="var(--tube-edge)" stroke-width="1.6" fill="none" opacity=".88"/>
   </g>
-  <g transform="translate(141 189)">
-    <path d="M-90 0a90 18 0 1 1 180 0Z" fill="#91dced" fill-opacity=".68" stroke="var(--tube-edge)"/>
-    <path d="M-90 0a90 18 0 1 0 180 0Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
-    <path d="M-90 0H90" stroke="var(--tube-edge)" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <path d="M0 -20v7q0 10 11 10h7" stroke="var(--tube-edge)" stroke-width="7" fill="none"/>
-    <path d="M0 -20v7q0 10 11 10h7" stroke="#bdeaf8" stroke-width="4.5" fill="none"/>
-    <path d="M-90 0v-13A90 18 0 0 0 72.9 -2.4v13A90 18 0 0 1 -90 0Z" stroke="#399fbf" stroke-width="1.3" fill="url(#clear-wall)"/>
-    <path d="M-90 -11A90 18 0 0 0 72.9 -0.4" stroke="white" stroke-opacity=".9" fill="none" stroke-width="1.5"/>
-    <path d="M-85 0q-13 6-8 20t-9 19M85 3q14 7 11 14t6 20" fill="none" stroke="url(#vapor)" stroke-width="10" filter="url(#soft-mist)"/>
+  <g class="fountain-tier" transform="translate(141 195)">
+    <ellipse rx="84" ry="17" fill="url(#opal)" fill-opacity=".45" stroke="var(--tube-edge)" stroke-width="1.4"/>
+    <path d="M-84 0H84" stroke="var(--tube-edge)" stroke-dasharray="4 3" stroke-width="1.3"/>
+    <path d="M-84 0a84 17 0 0 0 168 0" stroke="#73d4ed" fill="none" stroke-width="2.2"/>
+    <path d="M-84 0a84 17 0 0 0 168 0l10 46a94 21 0 0 1 -188 0Z" fill="url(#vapor)" opacity=".5"/>
+    <path d="M-82 0q-13 3-11 21t-3 24M82 0q13 3 11 21t3 24" stroke="url(#vapor)" fill="none" stroke-width="14" filter="url(#soft-mist)"/>
+    <path d="M-83 1q-10 3-10 20l-1 17m-4-7 4 7 5-7M83 1q10 3 10 20l1 17m4-7-4 7-5-7" stroke="var(--tube-edge)" stroke-width="1.6" fill="none" opacity=".88"/>
   </g>
-  <g transform="translate(141 140)">
-    <path d="M-70 0a70 14 0 1 1 140 0Z" fill="#91dced" fill-opacity=".68" stroke="var(--tube-edge)"/>
-    <path d="M-70 0a70 14 0 1 0 140 0Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
-    <path d="M-70 0H70" stroke="var(--tube-edge)" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <path d="M0 -20v7q0 10 11 10h7" stroke="var(--tube-edge)" stroke-width="7" fill="none"/>
-    <path d="M0 -20v7q0 10 11 10h7" stroke="#bdeaf8" stroke-width="4.5" fill="none"/>
-    <path d="M-70 0v-13A70 14 0 0 0 56.7 -4.8v13A70 14 0 0 1 -70 0Z" stroke="#399fbf" stroke-width="1.3" fill="url(#clear-wall)"/>
-    <path d="M-70 -11A70 14 0 0 0 56.7 -2.8" stroke="white" stroke-opacity=".9" fill="none" stroke-width="1.5"/>
-    <path d="M-65 0q-13 6-8 20t-9 19M65 3q14 7 11 14t6 20" fill="none" stroke="url(#vapor)" stroke-width="10" filter="url(#soft-mist)"/>
+  <g class="fountain-tier" transform="translate(141 149)">
+    <ellipse rx="62" ry="12" fill="url(#opal)" fill-opacity=".45" stroke="var(--tube-edge)" stroke-width="1.4"/>
+    <path d="M-62 0H62" stroke="var(--tube-edge)" stroke-dasharray="4 3" stroke-width="1.3"/>
+    <path d="M-62 0a62 12 0 0 0 124 0" stroke="#73d4ed" fill="none" stroke-width="2.2"/>
+    <path d="M-62 0a62 12 0 0 0 124 0l10 46a72 16 0 0 1 -144 0Z" fill="url(#vapor)" opacity=".5"/>
+    <path d="M-60 0q-13 3-11 21t-3 24M60 0q13 3 11 21t3 24" stroke="url(#vapor)" fill="none" stroke-width="14" filter="url(#soft-mist)"/>
+    <path d="M-61 1q-10 3-10 20l-1 17m-4-7 4 7 5-7M61 1q10 3 10 20l1 17m4-7-4 7-5-7" stroke="var(--tube-edge)" stroke-width="1.6" fill="none" opacity=".88"/>
   </g>
-  <g transform="translate(141 91)">
-    <path d="M-50 0a50 10 0 1 1 100 0Z" fill="#91dced" fill-opacity=".68" stroke="var(--tube-edge)"/>
-    <path d="M-50 0a50 10 0 1 0 100 0Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
-    <path d="M-50 0H50" stroke="var(--tube-edge)" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <path d="M0 -20v7q0 10 11 10h7" stroke="var(--tube-edge)" stroke-width="7" fill="none"/>
-    <path d="M0 -20v7q0 10 11 10h7" stroke="#bdeaf8" stroke-width="4.5" fill="none"/>
-    <path d="M-50 0v-13A50 10 0 0 0 40.5 -7.1v13A50 10 0 0 1 -50 0Z" stroke="#399fbf" stroke-width="1.3" fill="url(#clear-wall)"/>
-    <path d="M-50 -11A50 10 0 0 0 40.5 -5.1" stroke="white" stroke-opacity=".9" fill="none" stroke-width="1.5"/>
-    <path d="M-45 0q-13 6-8 20t-9 19M45 3q14 7 11 14t6 20" fill="none" stroke="url(#vapor)" stroke-width="10" filter="url(#soft-mist)"/>
+  <g class="fountain-tier" transform="translate(141 103)">
+    <ellipse rx="40" ry="8" fill="url(#opal)" fill-opacity=".45" stroke="var(--tube-edge)" stroke-width="1.4"/>
+    <path d="M-40 0H40" stroke="var(--tube-edge)" stroke-dasharray="4 3" stroke-width="1.3"/>
+    <path d="M-40 0a40 8 0 0 0 80 0" stroke="#73d4ed" fill="none" stroke-width="2.2"/>
+    <path d="M-40 0a40 8 0 0 0 80 0l10 46a50 12 0 0 1 -100 0Z" fill="url(#vapor)" opacity=".5"/>
+    <path d="M-38 0q-13 3-11 21t-3 24M38 0q13 3 11 21t3 24" stroke="url(#vapor)" fill="none" stroke-width="14" filter="url(#soft-mist)"/>
+    <path d="M-39 1q-10 3-10 20l-1 17m-4-7 4 7 5-7M39 1q10 3 10 20l1 17m4-7-4 7-5-7" stroke="var(--tube-edge)" stroke-width="1.6" fill="none" opacity=".88"/>
   </g>
-  <g transform="translate(141 42)">
-    <path d="M-30 0a30 6 0 1 1 60 0Z" fill="#91dced" fill-opacity=".68" stroke="var(--tube-edge)"/>
-    <path d="M-30 0a30 6 0 1 0 60 0Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
-    <path d="M-30 0H30" stroke="var(--tube-edge)" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <path d="M0 -20v7q0 10 11 10h7" stroke="var(--tube-edge)" stroke-width="7" fill="none"/>
-    <path d="M0 -20v7q0 10 11 10h7" stroke="#bdeaf8" stroke-width="4.5" fill="none"/>
-    <path d="M-30 0v-13A30 6 0 0 0 24.3 -9.5v13A30 6 0 0 1 -30 0Z" stroke="#399fbf" stroke-width="1.3" fill="url(#clear-wall)"/>
-    <path d="M-30 -11A30 6 0 0 0 24.3 -7.5" stroke="white" stroke-opacity=".9" fill="none" stroke-width="1.5"/>
-    <path d="M-25 0q-13 6-8 20t-9 19M25 3q14 7 11 14t6 20" fill="none" stroke="url(#vapor)" stroke-width="10" filter="url(#soft-mist)"/>
+  <g class="fountain-tier" transform="translate(141 57)">
+    <ellipse rx="19" ry="4" fill="url(#opal)" fill-opacity=".45" stroke="var(--tube-edge)" stroke-width="1.4"/>
+    <path d="M-19 0H19" stroke="var(--tube-edge)" stroke-dasharray="4 3" stroke-width="1.3"/>
+    <path d="M-19 0a19 4 0 0 0 38 0" stroke="#73d4ed" fill="none" stroke-width="2.2"/>
+    <path d="M-19 0a19 4 0 0 0 38 0l10 46a29 8 0 0 1 -58 0Z" fill="url(#vapor)" opacity=".5"/>
+    <path d="M-17 0q-13 3-11 21t-3 24M17 0q13 3 11 21t3 24" stroke="url(#vapor)" fill="none" stroke-width="14" filter="url(#soft-mist)"/>
+    <path d="M-18 1q-10 3-10 20l-1 17m-4-7 4 7 5-7M18 1q10 3 10 20l1 17m4-7-4 7-5-7" stroke="var(--tube-edge)" stroke-width="1.6" fill="none" opacity=".88"/>
   </g>
+  <use href="#top-outlet"/>
   <use class="film" href="#outer-film"/>
+    <g class="outlet-label">
+      <g class="leaders"><path d="M141 34 97 24H91"/><circle cx="141" cy="34" r="2.5"/></g>
+      <text class="art-label" x="8" y="28">Top outlet</text>
+    </g>
   <g transform="translate(320 48)">
     <path d="M-45 -4a45 23 0 0 1 90 0Z" fill="#91dced" stroke="var(--tube-edge)"/>
     <path d="M-45 4a45 23 0 0 0 90 0Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
     <path d="M-44 0h88" stroke="var(--tube-edge)" stroke-dasharray="3 4"/>
   </g>
-  <path d="M172 39 226 18H268" class="cut-line"/>
+  <path d="M160 57 226 37H268" class="cut-line"/>
   <g class="leaders">
-    <path d="M179 145 246 132H266"/><circle cx="179" cy="145" r="3"/>
-    <path d="M223 194 264 204H280"/><circle cx="223" cy="194" r="3"/>
+    <path d="M203 149 245 132H266"/><circle cx="203" cy="149" r="3"/>
+    <path d="M236 211 260 204H274"/><circle cx="236" cy="211" r="3"/>
   </g>
   <g class="art-label">
     <text x="320" y="95" text-anchor="middle">Join two halves</text>
-    <text x="273" y="130">Cake collar</text><text class="sub" x="273" y="148">Clear rim</text>
-    <text x="286" y="202">Mist exit</text><text class="sub" x="286" y="220">Open gap</text>
+    <text x="273" y="136">Open edge</text>
+    <text x="280" y="208">Mist falls</text><text class="sub" x="280" y="226">Tier to tier</text>
   </g>
 </svg></a>
-          <figcaption><strong>Five stacked circles</strong>Join two semicircles per level. Bend the clear cake collar around each rim, leave a gap and give each level its own hose.</figcaption>
+          <figcaption><strong>Mist fountain</strong>Join two semicircles per tier. Mist comes out at the top and spills over each open edge onto the wider circle below.</figcaption>
         </figure>
       </div>
-      <p class="path-note">I’d try both with <a href="#parts-mist">water mist</a> first. Clip the optional wrap loosely and leave the bottom open. <a href="#parts-spiral">Plastic &amp; frame</a> · <a href="#parts-branches">Hoses</a></p>
+      <p class="path-note"><a href="#parts-mist">One hose</a> runs up the middle and blows mist out at the top. The optional iridescent cone stays open at the bottom. <a href="#parts-spiral">Plastic &amp; frame</a></p>
     </section>
     <details id="shopping-list" class="disclosure">
       <summary>Shopping list</summary>
       <div class="disclosure-body shopping">
         <div class="kit-head" id="confirmed-purchases"><p>SF · Dec 17, 2026 · Prices cover the quantities shown. † Includes tax.</p><button type="button" id="kit-toggle">Expand all</button></div>
-      <nav aria-label="Jump to a parts list" class="kit-links"><a href="#parts-mist">Water mist</a> <a href="#parts-fog">Chilled fog</a> <a href="#parts-branches">Five outlets</a> <a href="#parts-spiral">Frame &amp; plastic</a> <a href="#parts-light">Lighting &amp; control</a> <a href="#parts-air">Airflow</a> <a href="#parts-snow">Snow finish</a> <a href="#parts-ice">Dry ice</a></nav>
+      <nav aria-label="Jump to a parts list" class="kit-links"><a href="#parts-mist">Water mist</a> <a href="#parts-fog">Chilled fog</a> <a href="#parts-branches">Hoses</a> <a href="#parts-spiral">Frame &amp; plastic</a> <a href="#parts-light">Lighting &amp; control</a> <a href="#parts-air">Airflow</a> <a href="#parts-snow">Snow finish</a> <a href="#parts-ice">Dry ice</a></nav>
       <details class="kit" id="parts-mist">
         <summary>Water mist <span>One hose from the tote</span></summary>
         <div class="kit-body">
           <div class="kit-plan">
             <svg class="part-map" viewBox="0 0 340 194" role="img" aria-label="A pump fills the tote from a smaller water reservoir. A sensor sits at the waterline. The inlet fan pushes mist past a splash shield into a rising hose."><path d="M90 73h171l-6 92H96Z" fill="var(--panel)"/><path d="M94 131q20-5 40 0t40 0 40 0 44 0l-3 34H96Z" fill="var(--tube)" stroke="var(--tube-edge)"/><rect x="7" y="110" width="58" height="55" rx="5"/><path d="M8 128h56v35H8Z" fill="var(--tube)" stroke="none"/><path d="M38 150V87q0-6 7-6h36q17 0 23 9v9" class="flow"/><rect x="26" y="141" width="24" height="16" rx="2"/><rect x="85" y="118" width="15" height="18" rx="4"/><path d="M82 72h184M212 73v40" stroke-width="4"/><rect x="119" y="49" width="49" height="22" rx="3"/><path d="M124 60h38m-19-9v17M104 35H86V106h5v11M213 97h37l25 20h47"/><path d="M143 17V43m-6-6 6 6 6-6M143 80v22m-5-6 5 6 5-6" class="flow"/><rect x="147" y="123" width="48" height="15" rx="6"/><path d="M156 116q-5-6 0-13t0-12m14 25q-6-6 0-13t0-12m14 25q-6-6 0-13t0-12" class="flow"/><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="22" d="M239 72V47Q239 37 249 37H277L323 18"/><path stroke="var(--tube)" stroke-width="20" d="M239 72V47Q239 37 249 37H277L323 18"/><path stroke="var(--sheen)" stroke-width="5" transform="translate(0 -4.6000000000000005)" d="M239 72V47Q239 37 249 37H277L323 18"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M239 72V47Q239 37 249 37H277L323 18"/></g><text x="14" y="39">Sensor</text><text x="155" y="28">Air in</text><text x="269" y="65">4″ out</text><text x="269" y="111">Shield</text><text x="6" y="185">Refill</text><text x="129" y="185">12-head float</text></svg>
-            <p>I’m starting with one 4″ hose. The fan blows in, the float makes mist, and the hose drains back into the tote.</p>
+            <p>The fan pushes mist from the tote up one 4″ hose. It exits at the top and falls back down the tree. Let condensation drain back into the tote.</p>
             <p>Trace each cutout first. Put the FZONE sensor in calm water and test shutoff with the mister off. Use a small refill tank, keep the outlet above water and prevent siphoning. Keep power dry and use GFCI protection.</p>
             <a class="kit-link" href="#parts-mist">Link to water mist</a>
           </div>
@@ -295,19 +319,21 @@ details p{margin-top:8px}
         </div>
       </details>
       <details class="kit" id="parts-branches">
-        <summary>Five outlets <span>One base and four upper feeds</span></summary>
+        <summary>Hoses <span>One top outlet · spare splitters</span></summary>
         <div class="kit-body">
           <div class="kit-plan">
+            <p><strong>Both designs use one 4″ hose.</strong> Run it up the middle. Keep it in one piece and leave the splitters off.</p>
+            <details><summary>Alternate test · five outlets</summary>
             <svg class="part-map" viewBox="0 0 336 181" role="img" aria-label="A six inch trunk splits into three four inch hoses. Two Ys supply four smaller hoses, plus one base outlet."><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="34" d="M7 89H78"/><path stroke="var(--tube)" stroke-width="32" d="M7 89H78"/><path stroke="var(--sheen)" stroke-width="8" transform="translate(0 -7.36)" d="M7 89H78"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M7 89H78"/></g><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="23" d="M75 84C110 84 88 35 127 35H168 M73 89H251 M75 94C110 94 88 144 127 144H168"/><path stroke="var(--tube)" stroke-width="21" d="M75 84C110 84 88 35 127 35H168 M73 89H251 M75 94C110 94 88 144 127 144H168"/><path stroke="var(--sheen)" stroke-width="5.25" transform="translate(0 -4.83)" d="M75 84C110 84 88 35 127 35H168 M73 89H251 M75 94C110 94 88 144 127 144H168"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M75 84C110 84 88 35 127 35H168 M73 89H251 M75 94C110 94 88 144 127 144H168"/></g><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="15" d="M162 35C194 35 184 18 216 18H251M162 35C194 35 184 51 216 51H251M162 144C194 144 184 127 216 127H251M162 144C194 144 184 160 216 160H251"/><path stroke="var(--tube)" stroke-width="13" d="M162 35C194 35 184 18 216 18H251M162 35C194 35 184 51 216 51H251M162 144C194 144 184 127 216 127H251M162 144C194 144 184 160 216 160H251"/><path stroke="var(--sheen)" stroke-width="3.25" transform="translate(0 -2.99)" d="M162 35C194 35 184 18 216 18H251M162 35C194 35 184 51 216 51H251M162 144C194 144 184 127 216 127H251M162 144C194 144 184 160 216 160H251"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M162 35C194 35 184 18 216 18H251M162 35C194 35 184 51 216 51H251M162 144C194 144 184 127 216 127H251M162 144C194 144 184 160 216 160H251"/></g><rect x="63" y="67" width="25" height="44" rx="6"/><path d="M69 70v38m12-38v38M146 25v20m0 89v20"/><ellipse cx="251" cy="18" rx="4" ry="7" fill="var(--tube-edge)"/><text x="265" y="23">2½″</text><ellipse cx="251" cy="51" rx="4" ry="7" fill="var(--tube-edge)"/><text x="265" y="56">2½″</text><ellipse cx="251" cy="89" rx="4" ry="11" fill="var(--tube-edge)"/><text x="265" y="94">4″ base</text><ellipse cx="251" cy="127" rx="4" ry="7" fill="var(--tube-edge)"/><text x="265" y="132">2½″</text><ellipse cx="251" cy="160" rx="4" ry="7" fill="var(--tube-edge)"/><text x="265" y="165">2½″</text><text x="14" y="64">6″ in</text><text x="110" y="18">4″</text><text x="110" y="171">4″</text><text x="160" y="66">Y</text><text x="160" y="125">Y</text></svg>
-            <p>One 4″ hose goes to the base. The other two each split into two 2½″ hoses.</p>
-            <p>Measure with string. Cut two wide hoses into three runs and three narrow ones into four. The tote needs a 4″ to 6″ adapter. I don’t know yet if the fan can push all five.</p>
-            <a class="kit-link" href="#parts-branches">Link to five outlets</a>
+            <p>Only if we try separate feeds. One 4″ line goes to the base. Split each of the other two with a Y. The tote needs a 4″ to 6″ adapter for this layout.</p>
+            </details>
+            <a class="kit-link" href="#parts-branches">Link to hoses</a>
           </div>
           <ul class="kit-items">
             <li><img src="media/shopping/B000ZYVMVC.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B000ZYVMVC">Register boot · 12 × 4″ to 6″</a> <strong>$29.26†</strong><small><b class="here">Delivered</b> Optional catch hood with open air gap</small></div></li>
             <li><img src="media/shopping/B0G654PZJP.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0G654PZJP">Clear 6″ trunk · 10 ft</a> <strong>$38.99</strong><small><b class="here">Delivered</b> Use the shortest practical length</small></div></li>
-            <li><img src="media/shopping/B0B5HJJ9G7.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B5HJJ9G7">6″ to three 4″ splitter</a> <strong>$44.99</strong><small><b class="here">Delivered</b> One base leg and two upper legs</small></div></li>
-            <li><img src="media/shopping/B0HJ27RNB1.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0HJ27RNB1">Hon&amp;Guan 4″ × 10 ft · pair</a> <strong>$55.98</strong><small><b class="here">Delivered</b> 20 ft total before cutting</small></div></li>
+            <li><img src="media/shopping/B0B5HJJ9G7.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B5HJJ9G7">6″ to three 4″ splitter</a> <strong>$44.99</strong><small><b class="here">Delivered</b> Optional five-outlet test</small></div></li>
+            <li><img src="media/shopping/B0HJ27RNB1.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0HJ27RNB1">Hon&amp;Guan 4″ × 10 ft · pair</a> <strong>$55.98</strong><small><b class="here">Delivered</b> One uncut riser and one spare</small></div></li>
             <li><img src="media/shopping/B0FQWNKV1Q.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0FQWNKV1Q">4″ to twin 2½″ Ys · pair</a> <strong>$35.98</strong><small><b class="here">Delivered</b> Two feeds per Y</small></div></li>
             <li><img src="media/shopping/B0G64X2G5N.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0G64X2G5N">Clear 2½″ × 10 ft · three</a> <strong>$65.97</strong><small><b class="here">Delivered</b> 30 ft total for four tips</small></div></li>
             <li><img src="media/shopping/B002Z38KDY.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B002Z38KDY">Knipex 74 01 200</a> <strong>$33.08</strong><small><b class="here">Delivered</b> Snip the wire helix and cover sharp ends</small></div></li>
@@ -318,8 +344,8 @@ details p{margin-top:8px}
         <summary>Frame &amp; plastic <span>Shape the clear tiers</span></summary>
         <div class="kit-body">
           <div class="kit-plan">
-            <svg class="part-map" viewBox="0 0 323 263" role="img" aria-label="Five transparent tiers, with outlets 11, 29, 48, 67 and 86 inches off the floor. Concept for an eight foot tree."><defs><linearGradient id="spiral-glass" x2=".94" y2=".4"><stop stop-color="#3ae1de" stop-opacity=".6"/><stop offset=".42" stop-color="#a0e1ff" stop-opacity=".22"/><stop offset=".72" stop-color="#a59aff" stop-opacity=".52"/><stop offset="1" stop-color="#ffabbf" stop-opacity=".64"/></linearGradient><radialGradient id="spiral-haze"><stop stop-color="#77ece9" stop-opacity=".12"/><stop offset="1" stop-color="#8bb1ed" stop-opacity=".55"/></radialGradient><linearGradient id="spiral-mist" x2="0" y2="1"><stop stop-color="#55dfdb"/><stop offset="1" stop-color="#afa3ed" stop-opacity="0"/></linearGradient><filter id="spiral-blur" x="-300%" width="700%" y="-30%" height="170%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="122" cy="239" rx="111" ry="16" fill="url(#spiral-haze)" stroke="none"/><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="16" d="M122 240V16"/><path stroke="var(--tube)" stroke-width="14" d="M122 240V16"/><path stroke="var(--sheen)" stroke-width="3.5" transform="translate(0 -3.22)" d="M122 240V16"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M122 240V16"/></g><g transform="translate(122 209)"><ellipse rx="96" ry="14.399999999999999" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-96 0Q0 30.72 96 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-96 2q-11 11-5 21t-3 14M96 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-96 1q-7 9-5 16m197-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M105 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">11″</text></g><g transform="translate(122 168)"><ellipse rx="80" ry="12" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-80 0Q0 25.6 80 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-80 2q-11 11-5 21t-3 14M80 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-80 1q-7 9-5 16m165-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M89 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">29″</text></g><g transform="translate(122 127)"><ellipse rx="64" ry="9.6" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-64 0Q0 20.48 64 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-64 2q-11 11-5 21t-3 14M64 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-64 1q-7 9-5 16m133-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M73 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">48″</text></g><g transform="translate(122 86)"><ellipse rx="48" ry="7.199999999999999" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-48 0Q0 15.36 48 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-48 2q-11 11-5 21t-3 14M48 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-48 1q-7 9-5 16m101-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M57 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">67″</text></g><g transform="translate(122 45)"><ellipse rx="32" ry="4.8" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-32 0Q0 10.24 32 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-32 2q-11 11-5 21t-3 14M32 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-32 1q-7 9-5 16m69-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M41 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">86″</text></g><text x="247" y="19">Height</text><text x="251" y="244">Floor</text><path d="M16 240H239" stroke="var(--soft)" stroke-opacity=".4"/></svg>
-            <p><a href="#spiral-design">Spiral</a> · Each slit circle adds one turn. Clip the seams first and check the slope before taping. The inner cone is optional. <a href="#tier-design">Stack</a> · Pair the half circles and clip a strip of cake collar around each rim.</p>
+            <svg class="part-map" viewBox="0 0 323 263" role="img" aria-label="Five fountain tiers at 11, 29, 48, 67 and 86 inches off the floor. One outlet at the top. Concept for an eight foot tree."><defs><linearGradient id="spiral-glass" x2=".94" y2=".4"><stop stop-color="#3ae1de" stop-opacity=".6"/><stop offset=".42" stop-color="#a0e1ff" stop-opacity=".22"/><stop offset=".72" stop-color="#a59aff" stop-opacity=".52"/><stop offset="1" stop-color="#ffabbf" stop-opacity=".64"/></linearGradient><radialGradient id="spiral-haze"><stop stop-color="#77ece9" stop-opacity=".12"/><stop offset="1" stop-color="#8bb1ed" stop-opacity=".55"/></radialGradient><linearGradient id="spiral-mist" x2="0" y2="1"><stop stop-color="#55dfdb"/><stop offset="1" stop-color="#afa3ed" stop-opacity="0"/></linearGradient><filter id="spiral-blur" x="-300%" width="700%" y="-30%" height="170%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="122" cy="239" rx="111" ry="16" fill="url(#spiral-haze)" stroke="none"/><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="16" d="M122 240V16"/><path stroke="var(--tube)" stroke-width="14" d="M122 240V16"/><path stroke="var(--sheen)" stroke-width="3.5" transform="translate(0 -3.22)" d="M122 240V16"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M122 240V16"/></g><g transform="translate(122 209)"><ellipse rx="96" ry="14.399999999999999" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-96 0Q0 30.72 96 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-96 2q-11 11-5 21t-3 14M96 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-96 1q-7 9-5 16m197-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M105 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">11″</text></g><g transform="translate(122 168)"><ellipse rx="80" ry="12" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-80 0Q0 25.6 80 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-80 2q-11 11-5 21t-3 14M80 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-80 1q-7 9-5 16m165-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M89 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">29″</text></g><g transform="translate(122 127)"><ellipse rx="64" ry="9.6" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-64 0Q0 20.48 64 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-64 2q-11 11-5 21t-3 14M64 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-64 1q-7 9-5 16m133-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M73 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">48″</text></g><g transform="translate(122 86)"><ellipse rx="48" ry="7.199999999999999" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-48 0Q0 15.36 48 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-48 2q-11 11-5 21t-3 14M48 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-48 1q-7 9-5 16m101-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M57 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">67″</text></g><g transform="translate(122 45)"><ellipse rx="32" ry="4.8" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-32 0Q0 10.24 32 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-32 2q-11 11-5 21t-3 14M32 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-32 1q-7 9-5 16m69-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M41 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">86″</text></g><text x="247" y="19">Height</text><text x="251" y="244">Floor</text><path d="M16 240H239" stroke="var(--soft)" stroke-opacity=".4"/></svg>
+            <p><a href="#spiral-design">Spiral</a> · Clip the cake collar along the spiral. The inner cone is optional. <a href="#tier-design">Fountain</a> · Join the semicircles and leave the edges open.</p>
             <p>Start low on the 6 ft rack. Support each vinyl tier and hose independently. Wire and clips hold light trim only.</p>
             <a class="kit-link" href="#parts-spiral">Link to frame &amp; plastic</a>
           </div>
@@ -331,7 +357,7 @@ details p{margin-top:8px}
             <li><img src="media/shopping/B09WD3XM59.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09WD3XM59">Cruzix 3 mm wire · 52 ft</a> <strong>$12.56†</strong><small><b class="incoming">Coming Dec 18</b> Bend a rim for lightweight film</small></div></li>
             <li><img src="media/shopping/B0GVMK2VB5.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GVMK2VB5">VAKTX clear clips · 100</a> <strong>$6.48†</strong><small><b class="incoming">Coming Dec 18</b> Temporarily fit trim</small></div></li>
             <li><img src="media/shopping/B07712C14Y.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B07712C14Y">WCS nylon line · 100 ft</a> <strong>$8.68†</strong><small><b class="incoming">Coming Dec 17</b> Position light film only</small></div></li>
-            <li><img src="media/shopping/B09Z8TZLZZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09Z8TZLZZ">Clear 12″ × 394″ collar</a> <strong>$16.99</strong><small><b class="incoming">Coming Dec 17</b> Trim into strips for the outside rims</small></div></li>
+            <li><img src="media/shopping/B09Z8TZLZZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09Z8TZLZZ">Clear 12″ × 394″ cake collar</a> <strong>$16.99</strong><small><b class="incoming">Coming Dec 17</b> Spiral only · trim to fit the outer edge</small></div></li>
             <li><img src="media/shopping/B0GCWR1M2L.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GCWR1M2L">White plastic · 16″ × 96″</a> <strong>Bundled</strong><small><b class="here">Delivered</b> Cut a deflector for a cool outlet</small></div></li>
             <li><img src="media/shopping/B0B38YV8P2.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B38YV8P2">Iridescent 35″ × 50 ft film × 2</a> <strong>$29.98</strong><small><b class="incoming">Coming Dec 17</b> Optional inner cone or outer wrap. Keep away from heat.</small></div></li>
           </ul>
@@ -414,7 +440,7 @@ details p{margin-top:8px}
       </section>
       <p>I’d start on a low shelf. Raise it only with a secured rack, a flat, dry platform rated for the full load and a safe way to refill and drain it. Keep the hot unit away from plastic and people. <a href="https://d295jznhem2tn9.cloudfront.net/ItemRelatedFiles/12709/Entour%20Chill%20-%20User%20Manual%20%2811-21-2022%29.pdf#page=5">ADJ setup</a></p>
       </details>
-      <details class="disclosure shopping-notes" id="five-tier-feed"><summary>Test the five outlets</summary>
+      <details class="disclosure shopping-notes" id="five-tier-feed"><summary>Alternate test · five outlets</summary>
         <ol>
           <li>Start with one short hose on the tote. Check the floor for drips.</li>
           <li>Try the splitter, then the two Ys. Shorten the weakest run first.</li>
@@ -472,7 +498,7 @@ details p{margin-top:8px}
 
         <section class="shopping-bundle" aria-labelledby="two-outlet-parts">
           <h3 id="two-outlet-parts">Two-tier test <span>~$51–$61 more</span></h3>
-          <p>Alternative two-way layout. The ordered three-way splitter covers the five-tier build. Check for a cap in the box.</p>
+          <p>Alternative two-way layout. Keep the three-way splitter for the optional five-outlet test. Check for a cap in the box.</p>
           <ul class="shopping-items">
             <li><img src="media/shopping/metal-wye.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/204165430">6-in to two 4-in metal wye</a> <strong>$31.54</strong><small>Home Depot · 1–2 day delivery where eligible*</small></div></li>
             <li><img src="media/shopping/branch-four.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.homedepot.com/p/307623263">4-in × 10-ft clear hose · two clamps included</a> <strong>~$29</strong><small>Home Depot · 1–2 day delivery where eligible*</small><small>Or the <a href="https://www.amazon.com/dp/B0HJ27RNB1">Hon&amp;Guan roll with four clamps</a> at $22.39 · Amazon ETA at checkout</small></div></li>
@@ -481,7 +507,7 @@ details p{margin-top:8px}
         </section>
 
         <section class="shopping-bundle" aria-labelledby="alternate-feed">
-          <h3 id="alternate-feed">Five-tier layout <span>~$59 in splitters</span></h3>
+          <h3 id="alternate-feed">Alternate five-outlet layout <span>~$59 in splitters</span></h3>
           <p>On the cool side, use one 6-in-to-three-4-in splitter and two smaller Ys. Short pieces of the 4-in hose link them. You get one 4-in feed for the widest tier and four 2½-in feeds above.</p>
           <ul class="shopping-items">
             <li><img src="media/shopping/splitter.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.woodcraft.com/products/woodriver-dust-connection-6-to-4-3-way-splitter">WoodRiver 6-in to three 4-in · #182048</a> <strong>$28.99</strong><small>Woodcraft · Dec 16–22 standard estimate or Dec 15 via overnight if shipped Dec 14 · awaiting shipping quote</small></div></li>
@@ -509,7 +535,7 @@ details p{margin-top:8px}
         <summary>Baffles, fluid and airflow</summary>
         <div class="disclosure-body">
           <p><strong>Baffle</strong> · A plate turns a round jet into a sheet. Leave a gap for air to escape.</p>
-          <p><strong>Manifold</strong> · One inlet feeds several hoses. Start with the splitter we have.</p>
+          <p><strong>Manifold</strong> · One inlet feeds several hoses. Skip it for a single top feed.</p>
           <p><strong>Two-minute test</strong> · With guests out, ventilate and time one short puff from shutoff. Clear-looking air can still contain aerosol. <a href="https://pubmed.ncbi.nlm.nih.gov/15828073/">Fog can cause coughing</a>. Keep alarms active and use lights alone around sensitive guests.</p>
         </div>
       </details>
