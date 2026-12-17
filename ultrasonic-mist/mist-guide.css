@@ -525,7 +525,29 @@ h1 { margin-top: 12px; font-size: clamp(39px,4.45vw,62px); line-height: 1.01; te
 .tree-pair a { display: grid; align-items: center; flex-grow: 1; border-radius: 13px; background: linear-gradient(145deg,var(--tint),var(--glow)); }
 .tree-pair figcaption { margin: 12px 5px 4px; color: var(--soft); font-size: 14px; line-height: 1.43; }
 .tree-pair strong { color: var(--ink); display: block; font-size: 16px; margin-bottom: 3px; }
-.tree-pair .part-map { height: 225px; background: none; margin: 0 auto; }
+.tree-pair .tree-art { display: block; width: 100%; height: auto; }
+.tree-defs { position: absolute; pointer-events: none; }
+.tree-art .rear { opacity: .59; }
+.tree-art .leaders, .tree-art .cut-line { stroke: var(--soft); stroke-width: 1.2; fill: none; }
+.tree-art .cut-line { stroke-dasharray: 4 4; }
+.tree-art .leaders circle { fill: var(--panel); }
+.tree-art .art-label { font: 650 15px system-ui, sans-serif; fill: var(--ink); }
+.tree-art .sub { font-size: 14px; font-weight: 450; fill: var(--soft); }
+.tree-art .film { opacity: 0; }
+#tree-build:has(#wrap-tree:checked) .film { opacity: 1; }
+.film-switch { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; font-size: 14px; font-weight: 550; cursor: pointer; }
+.film-switch input { appearance: none; display: grid; align-items: center; flex: none; width: 42px; height: 25px; border: 1px solid transparent; border-radius: 24px; padding: 2px; margin: 0; background: var(--soft); cursor: pointer; }
+.film-switch input::before { content: ""; width: 19px; height: 19px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #13172d40; }
+.film-switch input:checked { background: #087c93; }
+.film-switch input:checked::before { transform: translateX(17px); }
+@media (prefers-reduced-motion: no-preference) {
+  .tree-art .film { transition: opacity .3s ease; }
+  .film-switch input::before { transition: transform .18s ease; }
+}
+@media (forced-colors: active) {
+  .film-switch input { appearance: auto; }
+  .film-switch input::before { display: none; }
+}
 .part-map { background: linear-gradient(145deg,var(--tint),var(--glow)); border-radius: 14px; }
 .part-map .flow { stroke: var(--tube-edge); }
 .path-note { padding: 0 4px; }
@@ -583,7 +605,6 @@ main > .disclosure > .disclosure-body { padding: 16px 20px 20px; }
   .hero p { margin: 10px 0 17px; }
   h1 { font-size: clamp(30px,8.7vw,43px); }
   .tree-pair { grid-template-columns: 1fr; }
-  .tree-pair figure:last-child .part-map { height: auto; }
   main > .disclosure > summary { padding: 16px; }
   main > .disclosure > .disclosure-body { padding: 10px; }
   .kit-body { padding: 11px; }
