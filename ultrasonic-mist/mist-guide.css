@@ -203,7 +203,8 @@
 
 #shopping-list .shopping {
   display: grid;
-  gap: 14px;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
 }
 .shopping > p, .shopping-bundle > p {
   margin: 0;
@@ -427,3 +428,30 @@ html {
   border-radius: 5px;
 }
 #budget-note { color: var(--soft); }
+
+/* The parts index and the disclosure titles share the same fragment IDs. */
+.kit-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.kit-links a, .kit-link { font-size: 14px; font-weight: 600; }
+.kit-links a { padding: 5px 10px; border-radius: 6px; background: var(--mint); text-decoration: none; }
+.kit-links a:hover { text-decoration: underline; }
+.kit { border: 1px solid var(--line); border-radius: 9px; scroll-margin-top: 14px; }
+.kit:target { border-color: var(--green); }
+.kit summary { padding: 10px 12px; font-weight: 700; cursor: pointer; }
+.kit summary span { font-size: 14px; font-weight: 450; color: var(--soft); margin-left: 8px; }
+.kit-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; padding: 12px; border-top: 1px solid var(--line); }
+.kit-plan, .kit-items { font-size: 14px; line-height: 1.45; }
+.kit-plan p { margin: 0 0 9px; }
+.part-map { display: block; width: 100%; max-width: 380px; margin: 0 auto 12px; padding: 6px; color: var(--ink); background: var(--paper); border-radius: 8px; stroke: currentColor; fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.7; }
+.part-map rect { fill: var(--mint); }
+.part-map text { stroke: none; fill: currentColor; font: 600 14px system-ui, sans-serif; }
+.part-map .flow { stroke: var(--green); stroke-width: 3; }
+.kit-items { margin: 0; padding: 0; list-style: none; }
+.kit-items li { display: grid; grid-template-columns: 50px 1fr; gap: 10px; align-items: center; padding: 6px 0; overflow-wrap: anywhere; }
+.kit-items li + li { border-top: 1px solid var(--line); }
+.kit-items img { object-fit: contain; border-radius: 4px; background: white; }
+.kit-items strong { white-space: nowrap; }
+.kit-items small { display: block; font-size: 13px; color: var(--soft); margin-top: 2px; }
+@media (max-width: 1000px) {
+  .kit-body { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .kit summary span { display: block; margin-left: 18px; }
+}
