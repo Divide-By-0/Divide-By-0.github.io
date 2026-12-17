@@ -60,7 +60,7 @@ details p{margin-top:8px}
 @media(max-width:850px){.cards{grid-template-columns:1fr}.card{grid-template-columns:minmax(125px,36%) 1fr}.physics{grid-template-columns:minmax(150px,38%) 1fr}}
 @media(max-width:540px){.physics{grid-template-columns:1fr}.physics figure{max-width:320px}.card{grid-template-columns:1fr}.card figure{max-width:320px}.toolbar{align-items:flex-start}.title{flex-direction:row;align-items:baseline;justify-content:space-between}.price{text-align:right}}
 </style>
-<link rel="stylesheet" href="mist-guide.css?v=two-trees-20261217">
+<link rel="stylesheet" href="mist-guide.css?v=joined-circles-20261217">
 </head>
 <body>
 <div class="page-layout">
@@ -94,7 +94,10 @@ details p{margin-top:8px}
     </header>
     <section id="tree-build" aria-labelledby="tree-heading">
       <div class="section-head"><h2 id="tree-heading">Two ways to build it</h2><span>8 ft goal · 6 ft test rack</span></div>
-      <label class="film-switch"><input type="checkbox" id="wrap-tree" role="switch" aria-controls="tree-options">Add an iridescent wrap over the whole tree</label>
+      <div class="tree-controls">
+        <label class="film-switch"><input type="checkbox" id="inner-tree" role="switch" aria-controls="spiral-design" checked>Inner cone · spiral only</label>
+        <label class="film-switch"><input type="checkbox" id="wrap-tree" role="switch" aria-controls="tree-options">Iridescent wrap · both</label>
+      </div>
       <svg class="tree-defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="opal">
@@ -124,16 +127,18 @@ details p{margin-top:8px}
 </svg>
       <div class="tree-pair" id="tree-options">
         <figure id="spiral-design">
-          <a href="#parts-spiral"><svg class="tree-art" viewBox="0 0 400 300" role="img" aria-label="One continuous spiral between an iridescent inner tent and a clear outer tent. The front is cut away to show the ramp.">
+          <a href="#parts-spiral"><svg class="tree-art" viewBox="0 0 400 300" role="img" aria-label="Circles slit from the edge to the center join at the cut to make a continuous descending spiral. The translucent inner cone is optional.">
   <use href="#base-shadow"/>
   <path d="M141 20 24 251Q141 216 258 251Z" fill="url(#clear-wall)" opacity=".52"/>
   <g class="turn rear"><path d="M119.8 56C117.7 58.2 125.8 59.3 141 63.4C156.2 67.5 171.5 73 173.5 81L156.9 81C155.9 74.8 148.4 70.3 141 66C133.6 61.7 129.6 59.4 130.6 56Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M119.8 56C117.7 58.2 125.8 59.3 141 63.4C156.2 67.5 171.5 73 173.5 81" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M119.8 56C117.7 58.2 125.8 59.3 141 63.4C156.2 67.5 171.5 73 173.5 81" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <g class="turn rear"><path d="M97.3 106C95.2 105.8 113.1 105 141 109.1C168.9 113.2 194 120.6 196 131L167.9 131C167 123.6 154.7 118.2 141 113.9C127.3 109.6 118.6 108.2 119.6 106Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M97.3 106C95.2 105.8 113.1 105 141 109.1C168.9 113.2 194 120.6 196 131" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M97.3 106C95.2 105.8 113.1 105 141 109.1C168.9 113.2 194 120.6 196 131" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <g class="turn rear"><path d="M74.8 156C72.7 153.4 100.4 150.7 141 154.8C181.6 159 216.5 168.2 218.5 181L179 181C178 172.4 160.9 166.1 141 161.8C121.1 157.5 107.5 157 108.5 156Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M74.8 156C72.7 153.4 100.4 150.7 141 154.8C181.6 159 216.5 168.2 218.5 181" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M74.8 156C72.7 153.4 100.4 150.7 141 154.8C181.6 159 216.5 168.2 218.5 181" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <g class="turn rear"><path d="M52.3 206C50.2 201 87.6 196.5 141 200.6C194.4 204.7 239 215.8 241 231L190 231C189 221.2 167.2 214 141 209.7C114.8 205.4 96.5 205.8 97.5 206Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M52.3 206C50.2 201 87.6 196.5 141 200.6C194.4 204.7 239 215.8 241 231" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M52.3 206C50.2 201 87.6 196.5 141 200.6C194.4 204.7 239 215.8 241 231" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
-  <path d="M141 20 83 250Q141 273 199 250Z" fill="url(#opal)" fill-opacity=".85" stroke="#827ecd" stroke-width="1.4"/>
+  <g class="inner-cone" opacity=".48">
+    <path d="M141 20 83 250Q141 273 199 250Z" fill="url(#opal)" fill-opacity=".52" stroke="#827ecd" stroke-dasharray="5 4" stroke-width="2"/>
   <path d="M141 20 109 258 120 259Z M141 20 164 259 183 255Z" fill="white" opacity=".32"/>
   <path d="M141 20 106 258M141 20 174 257" fill="none" stroke="#fff" opacity=".48"/>
+  </g>
   <g class="turn"><path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56L130.6 56C131.6 52.6 136.7 49.6 141 45C145.3 40.3 146.9 36 145.9 31Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M151 31C153 36.6 149.8 41.6 141 46.5C132.2 51.4 121.8 53.8 119.8 56" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <g class="turn"><path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106L119.6 106C120.6 103.8 130.4 101.7 141 97C151.6 92.4 157.9 87.2 156.9 81Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M173.5 81C175.5 89 162.6 95.9 141 100.7C119.4 105.6 99.3 106.2 97.3 106" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
   <g class="turn"><path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156L108.5 156C109.5 155 124.2 153.8 141 149.1C157.8 144.5 168.9 138.4 167.9 131Z" fill="url(#opal)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156" stroke="var(--tube-edge)" stroke-width="4" fill="none"/><path d="M196 131C198 141.4 175.3 150.1 141 155C106.7 159.9 76.8 158.6 74.8 156" stroke="#d5ffff" stroke-width="1.6" fill="none"/></g>
@@ -142,19 +147,31 @@ details p{margin-top:8px}
   <path d="M141 20 24 251Q70 266 111 266L141 20Z" fill="url(#clear-wall)" stroke="#59b7ca" stroke-width="1.3"/>
   <path d="M141 20 50 257 58 258Z" fill="#c8feff" opacity=".58"/>
   <path d="M141 20 258 251Q245 256 231 258" class="cut-line"/>
-  <use class="film" href="#outer-film"/>
-  <g class="leaders">
-    <path d="M155 81 219 38H250"/><circle cx="155" cy="81" r="3"/>
-    <path d="M183 146 255 129H273"/><circle cx="183" cy="146" r="3"/>
-    <path d="M235 213 267 201H287"/><circle cx="235" cy="213" r="3"/>
+  <g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 4">
+    <path d="M157 81H173.5M168 131H196M179 181H218.5M190 231H241"/>
   </g>
+  <use class="film" href="#outer-film"/>
   <g class="art-label">
-    <text x="258" y="35">Inner tent</text><text class="sub" x="258" y="53">Iridescent</text>
-    <text x="280" y="126">One spiral</text><text class="sub" x="280" y="144">Top to base</text>
+    <g class="inner-cone">
+      <g class="leaders"><path d="M147 73 189 32H212"/><circle cx="147" cy="73" r="3"/></g>
+      <text x="219" y="30">Inner cone</text>
+      <text class="sub" x="219" y="48">Optional</text>
+    </g>
+    <g class="leaders">
+      <path d="M186 131 219 111H255"/><circle cx="186" cy="131" r="3"/>
+      <path d="M235 213 267 201H287"/><circle cx="235" cy="213" r="3"/>
+    </g>
+    <g transform="translate(311 85)">
+      <path d="M45 -4A46 16 0 1 0 45 4L0 0Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
+      <path d="M45 35A46 16 0 1 0 45 43L0 39Z" fill="url(#opal)" stroke="var(--tube-edge)"/>
+      <path d="M0 0 45 4M0 39 45 35" stroke="var(--ink)" stroke-width="2.4"/>
+      <path d="M12 2V38M41 5V34" stroke="var(--ink)" stroke-dasharray="3 3" stroke-width="1.6"/>
+    </g>
+    <text x="309" y="160" text-anchor="middle">Join cut edges</text>
     <text x="294" y="198">Outer tent</text><text class="sub" x="294" y="216">Clear</text>
   </g>
 </svg></a>
-          <figcaption><strong>One big spiral</strong>Two tents, one inside the other. I’d run a single clear spiral between them and feed mist in at the top.</figcaption>
+          <figcaption><strong>One big spiral</strong>Slit each circle from the rim to the center. Join the lower cut edge of one to the upper edge of the next. I’d try it without the inner cone first.</figcaption>
         </figure>
         <figure id="tier-design">
           <a href="#parts-branches"><svg class="tree-art" viewBox="0 0 400 300" role="img" aria-label="Five stacked circular shelves. Each joins two half circles, with a clear cake collar around the outside and a gap for mist.">
@@ -302,7 +319,7 @@ details p{margin-top:8px}
         <div class="kit-body">
           <div class="kit-plan">
             <svg class="part-map" viewBox="0 0 323 263" role="img" aria-label="Five transparent tiers, with outlets 11, 29, 48, 67 and 86 inches off the floor. Concept for an eight foot tree."><defs><linearGradient id="spiral-glass" x2=".94" y2=".4"><stop stop-color="#3ae1de" stop-opacity=".6"/><stop offset=".42" stop-color="#a0e1ff" stop-opacity=".22"/><stop offset=".72" stop-color="#a59aff" stop-opacity=".52"/><stop offset="1" stop-color="#ffabbf" stop-opacity=".64"/></linearGradient><radialGradient id="spiral-haze"><stop stop-color="#77ece9" stop-opacity=".12"/><stop offset="1" stop-color="#8bb1ed" stop-opacity=".55"/></radialGradient><linearGradient id="spiral-mist" x2="0" y2="1"><stop stop-color="#55dfdb"/><stop offset="1" stop-color="#afa3ed" stop-opacity="0"/></linearGradient><filter id="spiral-blur" x="-300%" width="700%" y="-30%" height="170%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="122" cy="239" rx="111" ry="16" fill="url(#spiral-haze)" stroke="none"/><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="16" d="M122 240V16"/><path stroke="var(--tube)" stroke-width="14" d="M122 240V16"/><path stroke="var(--sheen)" stroke-width="3.5" transform="translate(0 -3.22)" d="M122 240V16"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M122 240V16"/></g><g transform="translate(122 209)"><ellipse rx="96" ry="14.399999999999999" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-96 0Q0 30.72 96 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-96 2q-11 11-5 21t-3 14M96 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-96 1q-7 9-5 16m197-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M105 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">11″</text></g><g transform="translate(122 168)"><ellipse rx="80" ry="12" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-80 0Q0 25.6 80 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-80 2q-11 11-5 21t-3 14M80 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-80 1q-7 9-5 16m165-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M89 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">29″</text></g><g transform="translate(122 127)"><ellipse rx="64" ry="9.6" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-64 0Q0 20.48 64 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-64 2q-11 11-5 21t-3 14M64 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-64 1q-7 9-5 16m133-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M73 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">48″</text></g><g transform="translate(122 86)"><ellipse rx="48" ry="7.199999999999999" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-48 0Q0 15.36 48 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-48 2q-11 11-5 21t-3 14M48 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-48 1q-7 9-5 16m101-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M57 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">67″</text></g><g transform="translate(122 45)"><ellipse rx="32" ry="4.8" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-32 0Q0 10.24 32 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-32 2q-11 11-5 21t-3 14M32 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-32 1q-7 9-5 16m69-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M41 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">86″</text></g><text x="247" y="19">Height</text><text x="251" y="244">Floor</text><path d="M16 240H239" stroke="var(--soft)" stroke-opacity=".4"/></svg>
-            <p><a href="#spiral-design">Spiral</a> · Slit the rounds to the center and join one cut edge to the next round. <a href="#tier-design">Stack</a> · Pair the half circles and clip a strip of cake collar around each rim.</p>
+            <p><a href="#spiral-design">Spiral</a> · Each slit circle adds one turn. Clip the seams first and check the slope before taping. The inner cone is optional. <a href="#tier-design">Stack</a> · Pair the half circles and clip a strip of cake collar around each rim.</p>
             <p>Start low on the 6 ft rack. Support each vinyl tier and hose independently. Wire and clips hold light trim only.</p>
             <a class="kit-link" href="#parts-spiral">Link to frame &amp; plastic</a>
           </div>
@@ -316,7 +333,7 @@ details p{margin-top:8px}
             <li><img src="media/shopping/B07712C14Y.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B07712C14Y">WCS nylon line · 100 ft</a> <strong>$8.68†</strong><small><b class="incoming">Coming Dec 17</b> Position light film only</small></div></li>
             <li><img src="media/shopping/B09Z8TZLZZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09Z8TZLZZ">Clear 12″ × 394″ collar</a> <strong>$16.99</strong><small><b class="incoming">Coming Dec 17</b> Trim into strips for the outside rims</small></div></li>
             <li><img src="media/shopping/B0GCWR1M2L.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GCWR1M2L">White plastic · 16″ × 96″</a> <strong>Bundled</strong><small><b class="here">Delivered</b> Cut a deflector for a cool outlet</small></div></li>
-            <li><img src="media/shopping/B0B38YV8P2.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B38YV8P2">Iridescent 35″ × 50 ft film × 2</a> <strong>$29.98</strong><small><b class="incoming">Coming Dec 17</b> Inner tent or optional outer wrap. Keep away from heat.</small></div></li>
+            <li><img src="media/shopping/B0B38YV8P2.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B38YV8P2">Iridescent 35″ × 50 ft film × 2</a> <strong>$29.98</strong><small><b class="incoming">Coming Dec 17</b> Optional inner cone or outer wrap. Keep away from heat.</small></div></li>
           </ul>
         </div>
       </details>
