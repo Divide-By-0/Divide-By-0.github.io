@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="mist" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#47eacf"/><stop offset=".54" stop-color="#089fba"/><stop offset="1" stop-color="#615ce8"/></linearGradient></defs>
+  <path fill="url(#mist)" d="M32 1 18 21q7 5 21 0L32 1Zm-5 23-16 13q13 6 38-4l-9-10q-7 3-13 1Zm-6 18L4 54q18 7 55-5L48 37q-16 6-27 5Zm7 16v5h8v-6Z"/>
+  <path d="M13 23q22 7 34-5M6 40q24 6 49-7M12 58q27 3 49-6" fill="none" stroke="#55d9da" stroke-width="3" stroke-linecap="round"/>
+</svg>
