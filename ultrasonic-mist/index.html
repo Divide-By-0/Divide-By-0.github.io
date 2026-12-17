@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mist Tree Planning</title>
+<link rel="icon" type="image/svg+xml" href="mist-tree.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="mist-tree.png">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const choice = localStorage.getItem("mist-tree.theme");
+  if (choice === "dark" || choice === "light") document.documentElement.dataset.theme = choice;
+} catch {}
+</script>
 <meta name="description" content="A Christmas tree with mist for branches.">
 <link rel="canonical" href="https://aayushg.com/ultrasonic-mist/">
 <style>
@@ -22,12 +31,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #15765f;outline-offset:4p
 .physics{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:24px 0;padding:18px}
 .physics figure{align-self:center}
 .physics img,.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#10232b;border-radius:8px}
-.physics p{margin:9px 0;color:#28484c}
+.physics p{margin:9px 0;color:var(--ink)}
 .physics figcaption,.card figcaption{margin-top:6px;color:var(--soft);font-size:12px}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
 .filters{display:flex;gap:7px;flex-wrap:wrap}
 button{font-size:13px;border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:6px 11px}
-button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}
+button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--panel)}
 .cataloggroup{margin-top:35px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .card{display:grid;grid-template-columns:minmax(125px,39%) 1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;scroll-margin-top:14px}
@@ -38,12 +47,12 @@ button[aria-pressed="true"]{background:var(--green);border-color:var(--green);co
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
 dt{font-size:11px;line-height:1.2;color:var(--soft)}
 dd{margin:3px 0 0;font-size:13px;line-height:1.25;overflow-wrap:anywhere;font-weight:650}
-.eta{margin-top:9px;background:#e8f3ef;padding:5px 8px;border-radius:6px;font-size:12px}
+.eta{margin-top:9px;background:var(--mint);padding:5px 8px;border-radius:6px;font-size:12px}
 .eta strong{padding-right:4px}
-.fit{margin-top:8px;font-size:13px;color:#29474a}
+.fit{margin-top:8px;font-size:13px;color:var(--ink)}
 nav{display:flex;flex-wrap:wrap;gap:4px 11px;margin-top:8px;font-size:12px}
 nav span{color:var(--soft)}
-details{font-size:14px;color:#29474a;margin-top:18px}
+details{font-size:14px;color:var(--ink);margin-top:18px}
 summary{color:var(--ink);font-weight:650;cursor:pointer}
 details p{margin-top:8px}
 [hidden]{display:none!important}
@@ -51,20 +60,20 @@ details p{margin-top:8px}
 @media(max-width:850px){.cards{grid-template-columns:1fr}.card{grid-template-columns:minmax(125px,36%) 1fr}.physics{grid-template-columns:minmax(150px,38%) 1fr}}
 @media(max-width:540px){.physics{grid-template-columns:1fr}.physics figure{max-width:320px}.card{grid-template-columns:1fr}.card figure{max-width:320px}.toolbar{align-items:flex-start}.title{flex-direction:row;align-items:baseline;justify-content:space-between}.price{text-align:right}}
 </style>
-<link rel="stylesheet" href="mist-guide.css?v=parts-20261217">
+<link rel="stylesheet" href="mist-guide.css?v=aurora-20261217">
 </head>
 <body>
 <div class="page-layout">
   <nav class="page-toc" aria-label="Table of contents">
-    <span class="toc-label">On this page</span>
+    <span class="toc-label"><img src="mist-tree.svg" width="26" height="26" alt="">Mist tree</span>
     <ul class="toc-links">
       <li><a href="#top" aria-current="location">Overview</a></li>
-      <li><a href="#machines">Fog machines</a></li>
-      <li><a href="#used">Used deals</a></li>
       <li><a href="#tree-build">Tree design</a></li>
       <li><a href="#shopping-list">Shopping list</a></li>
+      <li><a href="#build-notes">Build notes</a></li>
+      <li><a href="#used">Local pickup</a></li>
       <li><a href="#operating-cost">Running costs</a></li>
-      <li><a href="#falling-fog">Dry ice and gas</a></li>
+      <li><a href="#falling-fog">Dry ice &amp; gas</a></li>
       <li><a href="#mist-science">How mist works</a></li>
       <li><a href="#catalog">Full catalog</a></li>
     </ul>
@@ -72,111 +81,47 @@ details p{margin-top:8px}
   <main>
     <header id="top" class="hero">
       <div>
+        <span class="eyebrow">San Francisco · Dec 2026</span>
         <h1>Mist Tree Planning</h1>
-        <p>A Christmas tree with mist for branches. I’m testing whether mist will spill down two clear tiers before building the full eight-foot tree.</p>
+        <p>Can I make a Christmas tree out of fog? I’m trying two clear tiers first. If the mist falls off both edges, I’ll build five.</p>
+        <div class="hero-links"><a href="#shopping-list">Shopping list ↓</a><a href="#tree-build">See the design</a></div>
       </div>
       <figure>
-        <div class="hero-crop">
-          <img src="media/mist-tree-v1.webp" width="2048" height="2048" fetchpriority="high" alt="Mist spilling down the clear, illuminated tiers of a Christmas tree.">
-        </div>
-        <figcaption>V1 · Midjourney</figcaption>
+        <div class="hero-crop"><img src="media/mist-tree-v1.webp" width="2048" height="2048" fetchpriority="high" alt="Concept of a mist tree lit in blue and coral."></div>
+        <figcaption>Concept · Midjourney</figcaption>
       </figure>
+      <button type="button" id="theme" aria-label="Change color theme">Auto</button>
     </header>
-<section id="machines" class="quick-guide" aria-labelledby="machines-heading">
-  <h2 id="machines-heading">Fog machine shortlist</h2>
-  <p><strong>$500 machine cap.</strong> Keep the machine low. Test one riser before splitting the flow. <a href="#shopping-list">Shopping list and order status</a></p>
-  <ul class="deal-list" aria-label="Good deals and price references">
-    <li><a href="#parts-fog">ADJ Entour Chill</a> · ordered · ice and drain bag</li>
-    <li><a href="https://megamusicstore.net/product/american-dj-adj-mister-kool-ii-fog-machine-used/">Mister Kool II</a> · $150 used · timer</li>
-    <li><a href="https://www.bhphotovideo.com/c/product/1818414-REG/eliminator_lighting_mister_kool_ep_high.html">Mister Kool EP</a> · $240 new · drain</li>
-    <li><a href="https://www.amazon.com/dp/B0DQWXB1CG">XWSTGEQ 1500W</a> · ~$340 · 10 ft hose</li>
-    <li><a href="https://www.proaudioworldrentals.com/lighting">Chauvet Nimbus</a> · $125/day Bay Area</li>
-  </ul>
-  <details class="disclosure">
-    <summary>Hose, drainage, and controls</summary>
-    <div class="disclosure-body">
-      <ul class="machine-notes">
-        <li><strong>BORGOVA</strong> · Retired after fog leaked from the sides and spread through the room.</li>
-        <li><strong>Mister Kool II vs. EP</strong> · Same published 700 W heater, 4 lb ice hopper, 0.8 L fluid tank, 3,000 CFM output and gravity drain. Both list about 27 seconds to reheat. The EP is lighter (16.25 vs. 19 lb) and uses a VPEPT3 wired timer instead of the ADJ VFTR13. It’s a new replacement, not more lift. Buy used only if the timer is included and the pump and drain work. <a href="https://www.adj.com/products/mister-kool-ii">ADJ specs</a> · <a href="https://www.eliminatorlighting.com/products/mister-kool-ep">Eliminator specs</a></li>
-        <li><strong>ADJ Entour Chill</strong> · $420 new, listed backordered, or $357 advertised open-box, stock unverified. Gravity drain, DMX and continuous-output design. Still untested through this riser. <a href="https://www.adj.com/products/entour-chill">ADJ specs</a> · <a href="https://www.sweetwater.com/store/detail/EntourChill--adj-entour-chil-800w-low-lying-fog-machine?cond=entourchilld2">Open-box listing</a></li>
-        <li><strong>TCFUNDY and XWSTGEQ</strong> · The hose versions use water and fog fluid. TCFUNDY has a <a href="https://savercratemart.com/products/tcfundy-1500w-low-lying-fog-machine-dry-ice-effect-fogger-w-tube-ground-smoke-machine-w-dmx-wireless-remote-control-ideal-atmosphere-maker-for-halloween-parties-weddings-and-stage">~$275 listing with a 6.6 ft hose</a>. XWSTGEQ’s 1500 W model has onboard fan and pulse settings. Verify the fan’s DMX channel on the unit. For laptop cues, use QLC+ with an active USB-to-DMX interface that matches the machine’s DMX input. <a href="https://manuals.plus/asin/B0DQWXB1CG">XWSTGEQ manual</a> · <a href="https://docs.qlcplus.org/v4/plugins/dmx-usb">QLC+ interfaces</a></li>
-        <li><strong>Antari</strong> · The DNG-250 chills fluid-generated fog with a compressor. It uses Antari FLL, has a condensate tray and a 3 m fog hose, and supports timed or DMX cues. Listed new at $9,429. The ICE-101 accepts dry ice or regular ice. Under $500 used leads were pickup only or unverified for SF delivery. The <a href="https://www.ebay.com/itm/205805559361">$350 unit is Phoenix-area pickup</a>. The Nimbus listing above is a separate hot-water/dry-ice rental. <a href="https://www.antari.com/usermanual/DNG/DNG-250/DNG-250.pdf">DNG-250 manual</a> · <a href="https://phantomdynamics.com/dng-250-low-lying-fog-generator-create-stunning-ground-hugging-fog-effects/">DNG-250 dealer</a> · <a href="https://antari.com/products/ice-101/">ICE-101 specs</a></li>
-      </ul>
-      <p>Hose length alone does not establish vertical lift. Compare the plume at floor level and at the top of the riser, using the same pulse setting.</p>
-    </div>
-  </details>
-</section>
-<details id="used" class="disclosure">
-  <summary>Used ultrasonic deals</summary>
-  <div class="disclosure-body">
-    <p>December 3 listings. Shipped prices are historical before tax. Check availability and current San Francisco delivery.</p>
-    <ul class="deal-list">
-      <li><a href="https://offerup.com/item/detail/b6aacdb1-3339-3297-a9e8-5174cfac5298">PureGuardian 2-gal</a> · $20 · San Carlos pickup</li>
-      <li><a href="https://www.ebay.com/itm/227431268068">Three single-disc heads</a> · $54 shipped · one adapter shown</li>
-      <li><a href="https://www.ebay.com/itm/156253769329">House of Hydro 5-disc kit</a> · $129.24 shipped · $149.99 <a href="#hh5">new</a></li>
-      <li><a href="https://offerup.com/item/detail/6bd8f356-e946-3042-a125-ae0143a51199">House of Hydro 3-disc kit</a> · $150 Oakland pickup · $99.99 <a href="#hh3">new</a></li>
-      <li><a href="https://www.ebay.com/itm/318767980692">House of Hydro 12-disc head</a> · $132.94 shipped · ~$233 with transformer and float</li>
-      <li><a href="https://www.ebay.com/itm/318767986048">House of Hydro 12-disc with transformer</a> · $214.94 shipped · ~$240 with float, $249.99 <a href="#hh12">new</a></li>
-    </ul>
-  </div>
-</details>
-<details id="tree-build" class="disclosure">
-  <summary id="tree-heading">Tree design</summary>
-  <div class="disclosure-body guide-section">
-  <p class="guide-intro">Use 8 ft tall and 4½ ft wide as the reference. For the stepped Christmas-tree silhouette, release mist from several staggered tiers. For a smooth cone, give the mist a clear wall to flow against.</p>
-  <div class="guide-grid">
-    <article class="guide-panel">
-      <h3>Stepped tree with five mist outlets</h3>
-      <figure class="tier-diagram">
-        <figcaption>Starting dimensions in inches · outlet height × diameter</figcaption>
-        <ol>
-          <li><span style="--spread:19%"></span>86 × 10</li>
-          <li><span style="--spread:39%"></span>67 × 21</li>
-          <li><span style="--spread:59%"></span>48 × 32</li>
-          <li><span style="--spread:80%"></span>29 × 43</li>
-          <li><span style="--spread:100%"></span>11 × 54</li>
-        </ol>
-      </figure>
-      <p>Feed a vertical riser from a floor-level ultrasonic chamber. Give each branch an adjustable damper and a shallow ring outlet aimed slightly outward and down. The overhanging edges create the stepped outline. For a one-sided view, try a clear back panel with five shallow, flared outlets before building full rings.</p>
-    </article>
-    <article class="guide-panel">
-      <h3>Single 8 ft clear plastic cone</h3>
-      <p>Build a vented shell about 96 in high with a 54 in base. For a first pass, stretch clear vinyl over a freestanding frame in tapered panels. Feed water mist near the top and leave a bottom opening above a catch pan. Expect a smooth silhouette and some visible condensation on the skin.</p>
-      <p>For a cleaner, repeatable shape, get a quote for framed clear polycarbonate panels. Four flat panels make a faceted cone. Ask for curved panels if the circular profile matters. A ready-made clear cone in this size was unverified.</p>
-      <p>Start with 20-gauge, 54-in-wide clear vinyl listed at $11.95 per linear yard. Allow about 12 yards for four tapered panels with cutting allowance. That puts the vinyl around $143 before shipping, frame and fasteners. TAP Plastics at 154 South Van Ness in San Francisco offers cut-to-size plastic and fabrication. Confirm material pickup or fabrication lead time before ordering. <a href="https://www.fabricempire.com/20-gauge-clear-vinyl-fabric-54-wide-sold-by-the-yard.aspx">Vinyl listing</a> · <a href="https://www.tapplastics.com/about/locations/detail/san_francisco_ca">SF pickup and fabrication</a></p>
-    </article>
-    <article class="guide-panel">
-      <h3>Tubes, fan and water return</h3>
-      <p>For an ultrasonic trial, start with a smooth 4-in trunk and short, smooth branches. Put the variable-speed fan on the clean-air inlet to the mist chamber. A moisture-rated mixed-flow or centrifugal blower is an option if a small axial fan loses flow through the full riser and branches. Set output with the actual duct and one tier attached, then rebalance as you add tiers.</p>
-      <p>Slope runs so condensate can return to the tank or drain to a catch pan. Use removable sections for cleaning. The 4-in example is for water mist. Commercial low-fog machines use the duct specified in their manuals. <a href="https://thehouseofhydro.com/pages/build-your-own-diy-humidifier">House of Hydro build</a> · <a href="https://thehouseofhydro.com/collections/all-products/products/4-fogger-to-chamber-duct-kit-8-ft">4-in mist duct</a> · <a href="https://www.carelparts.com/amfile/file/download/file/1635/category/14238/#page=10">Condensate guidance</a></p>
-    </article>
-    <article class="guide-panel">
-      <h3>Clear materials and a two-tier test</h3>
-      <p>Use clear polycarbonate for outlet lips and removable panels. Thin vinyl is easy to replace and can wrinkle. Cast acrylic is clear and stiff, with more brittle edges. If you want glass, ask a glazier for framed safety glazing with protected edges, cut and drilled before tempering. Keep the tank, heavy equipment and water at floor level. <a href="https://tapplastics.com/custom-cut-to-size-plastic-sheets/clear-plastic-sheets">Clear plastic options</a> · <a href="https://www.extralum.com/wp-content/uploads/2024/02/IT-038-Heat-Treated-Glass.pdf#page=2">Glass fabrication notes</a></p>
-      <p>Film two tiers at eye level against a dark backdrop with side lighting. Adjust branch dampers until two edges read distinctly and check where condensate lands. Add height after both tiers hold their shape in the room’s normal airflow. The full-height tree still needs this test.</p>
-    </article>
-  </div>
-  <details id="shopping-list" class="disclosure">
-    <summary>Shopping list · fog tree</summary>
-    <div class="disclosure-body shopping">
-      <p id="confirmed-purchases"><strong>Tree parts · December 17, 2026</strong> · Start with one water outlet and a side light. Test chilled fog separately. Dates are San Francisco delivery estimates. Prices cover the quantity shown. † Includes tax.</p>
+    <section id="tree-build" aria-labelledby="tree-heading">
+      <div class="section-head"><h2 id="tree-heading">Tree design</h2><span>8 ft goal · 6 ft test rack</span></div>
+      <div class="tree-pair">
+        <figure><a href="#parts-spiral"><svg class="part-map" viewBox="0 0 323 263" role="img" aria-label="Five transparent tiers, with outlets 11, 29, 48, 67 and 86 inches off the floor. Concept for an eight foot tree."><defs><linearGradient id="tree-glass" x2=".94" y2=".4"><stop stop-color="#3ae1de" stop-opacity=".6"/><stop offset=".42" stop-color="#a0e1ff" stop-opacity=".22"/><stop offset=".72" stop-color="#a59aff" stop-opacity=".52"/><stop offset="1" stop-color="#ffabbf" stop-opacity=".64"/></linearGradient><radialGradient id="tree-haze"><stop stop-color="#77ece9" stop-opacity=".12"/><stop offset="1" stop-color="#8bb1ed" stop-opacity=".55"/></radialGradient><linearGradient id="tree-mist" x2="0" y2="1"><stop stop-color="#55dfdb"/><stop offset="1" stop-color="#afa3ed" stop-opacity="0"/></linearGradient><filter id="tree-blur" x="-300%" width="700%" y="-30%" height="170%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="122" cy="239" rx="111" ry="16" fill="url(#tree-haze)" stroke="none"/><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="16" d="M122 240V16"/><path stroke="var(--tube)" stroke-width="14" d="M122 240V16"/><path stroke="var(--sheen)" stroke-width="3.5" transform="translate(0 -3.22)" d="M122 240V16"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M122 240V16"/></g><g transform="translate(122 209)"><ellipse rx="96" ry="14.399999999999999" fill="url(#tree-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-96 0Q0 30.72 96 0L9 -31Z" fill="url(#tree-glass)" stroke="var(--tube-edge)"/><path d="M-96 2q-11 11-5 21t-3 14M96 2q15 9 6 19t5 13" stroke="url(#tree-mist)" stroke-width="10" filter="url(#tree-blur)"/><path d="M-96 1q-7 9-5 16m197-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M105 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">11″</text></g><g transform="translate(122 168)"><ellipse rx="80" ry="12" fill="url(#tree-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-80 0Q0 25.6 80 0L9 -31Z" fill="url(#tree-glass)" stroke="var(--tube-edge)"/><path d="M-80 2q-11 11-5 21t-3 14M80 2q15 9 6 19t5 13" stroke="url(#tree-mist)" stroke-width="10" filter="url(#tree-blur)"/><path d="M-80 1q-7 9-5 16m165-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M89 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">29″</text></g><g transform="translate(122 127)"><ellipse rx="64" ry="9.6" fill="url(#tree-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-64 0Q0 20.48 64 0L9 -31Z" fill="url(#tree-glass)" stroke="var(--tube-edge)"/><path d="M-64 2q-11 11-5 21t-3 14M64 2q15 9 6 19t5 13" stroke="url(#tree-mist)" stroke-width="10" filter="url(#tree-blur)"/><path d="M-64 1q-7 9-5 16m133-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M73 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">48″</text></g><g transform="translate(122 86)"><ellipse rx="48" ry="7.199999999999999" fill="url(#tree-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-48 0Q0 15.36 48 0L9 -31Z" fill="url(#tree-glass)" stroke="var(--tube-edge)"/><path d="M-48 2q-11 11-5 21t-3 14M48 2q15 9 6 19t5 13" stroke="url(#tree-mist)" stroke-width="10" filter="url(#tree-blur)"/><path d="M-48 1q-7 9-5 16m101-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M57 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">67″</text></g><g transform="translate(122 45)"><ellipse rx="32" ry="4.8" fill="url(#tree-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-32 0Q0 10.24 32 0L9 -31Z" fill="url(#tree-glass)" stroke="var(--tube-edge)"/><path d="M-32 2q-11 11-5 21t-3 14M32 2q15 9 6 19t5 13" stroke="url(#tree-mist)" stroke-width="10" filter="url(#tree-blur)"/><path d="M-32 1q-7 9-5 16m69-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M41 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">86″</text></g><text x="247" y="19">Height</text><text x="251" y="244">Floor</text><path d="M16 240H239" stroke="var(--soft)" stroke-opacity=".4"/></svg></a><figcaption><strong>Five tiers</strong> I’ll start with the bottom two. The numbers show where the hoses end.</figcaption></figure>
+        <figure><a href="#parts-branches"><svg class="part-map" viewBox="0 0 320 177" role="img" aria-label="Cross section. The hose discharges underneath a small deflector. Mist spreads along the clear shelf and spills over the rim."><defs><linearGradient id="fogfall" x2="0" y2="1"><stop stop-color="#48c5da" stop-opacity=".75"/><stop offset="1" stop-color="#8199ed" stop-opacity=".05"/></linearGradient></defs><path d="M26 86H236l-3 8H26Z" fill="var(--tube)" stroke="var(--tube-edge)"/><path d="M126 76Q170 60 219 74T255 151" stroke="url(#fogfall)" stroke-width="19"/><path d="M130 76Q196 61 231 79T253 144m-5-8 5 8 5-8" class="flow"/><path d="M32 45h69q14 0 14 12v25" stroke="var(--tube-edge)" stroke-width="21"/><path d="M32 45h69q14 0 14 12v25" stroke="var(--tube)" stroke-width="17"/><path d="M37 45h61q16 0 16 12v14m-5-6 5 6 5-6" class="flow"/><path d="M130 44l35 12" stroke-width="5"/><path d="M148 47l24-24h39M234 72l29-25h37M87 95v24H62" stroke="var(--soft)"/><text x="28" y="23">Hose</text><text x="215" y="27">Baffle</text><text x="267" y="42">Rim</text><text x="26" y="139">Clear tier</text><text x="143" y="154">Mist falls</text></svg></a><figcaption><strong>One edge, cut away</strong> A small plate spreads the jet across the shelf. I want the mist to roll off the lip.</figcaption></figure>
+      </div>
+      <p class="path-note"><a href="#parts-mist">Water mist</a> → one 4″ hose → one edge. <a href="#parts-fog">Chilled fog</a> gets its own floor test.</p>
+    </section>
+    <details id="shopping-list" class="disclosure">
+      <summary>Shopping list</summary>
+      <div class="disclosure-body shopping">
+        <div class="kit-head" id="confirmed-purchases"><p>SF · Dec 17, 2026 · Prices cover the quantities shown. † Includes tax.</p><button type="button" id="kit-toggle">Expand all</button></div>
       <nav aria-label="Jump to a parts list" class="kit-links"><a href="#parts-mist">Water mist</a> <a href="#parts-fog">Chilled fog</a> <a href="#parts-branches">Five outlets</a> <a href="#parts-spiral">Frame &amp; spiral</a> <a href="#parts-light">Lighting &amp; control</a> <a href="#parts-air">Airflow</a> <a href="#parts-snow">Snow finish</a> <a href="#parts-ice">Dry ice</a></nav>
       <details class="kit" id="parts-mist">
         <summary>Water mist <span>One hose from the tote</span></summary>
         <div class="kit-body">
           <div class="kit-plan">
-            <svg class="part-map" role="img" viewBox="0 0 320 144" aria-label="One hose from the tote"><rect x="62" y="48" width="158" height="68" rx="4"/><rect x="76" y="30" width="40" height="18" rx="4"/><rect x="182" y="35" width="25" height="13" rx="4"/><path d="M57 48h168 M163 49v29 M63 92h156"/><rect x="91" y="84" width="56" height="12" rx="4"/><path class="flow" d="M26 39H96V70m-5-6 5 6 5-6 M186 72V23h60l23-10m-4 8 4-8-9-1 M117 78q-6-6 0-12 M132 78q-6-6 0-12"/><text x="8" y="25">Air in</text><text x="79" y="20">Fan</text><text x="229" y="47">4″ hose</text><text x="83" y="134">Floating mister</text><text x="230" y="85">Shield</text><path d="M224 80l-60-10"/></svg>
-            <p>Use the tote and drill on hand. Trace the flange neck and fan opening separately before cutting the lid. Keep a splash shield between the float and outlet. Slope the hose back to the tote.</p>
-            <p>Use fresh low-mineral water. Empty and dry daily. Keep electrical connections dry and use GFCI protection. Borrow one <a href="#parts-branches">4″ hose</a> for this trial.</p>
+            <svg class="part-map" viewBox="0 0 340 194" role="img" aria-label="A pump fills the tote from a smaller water reservoir. A sensor sits at the waterline. The inlet fan pushes mist past a splash shield into a rising hose."><path d="M90 73h171l-6 92H96Z" fill="var(--panel)"/><path d="M94 131q20-5 40 0t40 0 40 0 44 0l-3 34H96Z" fill="var(--tube)" stroke="var(--tube-edge)"/><rect x="7" y="110" width="58" height="55" rx="5"/><path d="M8 128h56v35H8Z" fill="var(--tube)" stroke="none"/><path d="M38 150V87q0-6 7-6h36q17 0 23 9v9" class="flow"/><rect x="26" y="141" width="24" height="16" rx="2"/><rect x="85" y="118" width="15" height="18" rx="4"/><path d="M82 72h184M212 73v40" stroke-width="4"/><rect x="119" y="49" width="49" height="22" rx="3"/><path d="M124 60h38m-19-9v17M104 35H86V106h5v11M213 97h37l25 20h47"/><path d="M143 17V43m-6-6 6 6 6-6M143 80v22m-5-6 5 6 5-6" class="flow"/><rect x="147" y="123" width="48" height="15" rx="6"/><path d="M156 116q-5-6 0-13t0-12m14 25q-6-6 0-13t0-12m14 25q-6-6 0-13t0-12" class="flow"/><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="22" d="M239 72V47Q239 37 249 37H277L323 18"/><path stroke="var(--tube)" stroke-width="20" d="M239 72V47Q239 37 249 37H277L323 18"/><path stroke="var(--sheen)" stroke-width="5" transform="translate(0 -4.6000000000000005)" d="M239 72V47Q239 37 249 37H277L323 18"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M239 72V47Q239 37 249 37H277L323 18"/></g><text x="14" y="39">Sensor</text><text x="155" y="28">Air in</text><text x="269" y="65">4″ out</text><text x="269" y="111">Shield</text><text x="6" y="185">Refill</text><text x="129" y="185">12-head float</text></svg>
+            <p>I’m starting with one 4″ hose. The fan blows in, the float makes mist, and the hose drains back into the tote.</p>
+            <p>Trace each cutout first. Put the FZONE sensor in calm water and test shutoff with the mister off. Use a small refill tank, keep the outlet above water and prevent siphoning. Keep power dry and use GFCI protection.</p>
             <a class="kit-link" href="#parts-mist">Link to water mist</a>
           </div>
           <ul class="kit-items">
-            <li><img src="media/shopping/B0GTMNSPWY.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GTMNSPWY">GOOYA NETTOYA · 12 heads, 400 W</a> <strong>$105.36†</strong><small><b>Delivered</b> · Float on water with the supplied power unit</small></div></li>
-            <li><img src="media/shopping/B0D62XWDTR.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D62XWDTR">Wathai IP67 · 120 mm fan</a> <strong>$22.99</strong><small><b>Due Dec 17</b> · Blow dry air in at low speed</small></div></li>
-            <li><img src="media/shopping/B0DRHS67QY.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DRHS67QY">EMSTAR 4″ hole saw + arbor</a> <strong>$7.89</strong><small><b>Due Dec 17</b> · Check fit on scrap first</small></div></li>
-            <li><img src="media/shopping/B0DS6XC65K.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DS6XC65K">Cionyce 4″ ABS flange</a> <strong>$7.49</strong><small><b>Due Dec 17</b> · Clamp the outlet hose to the neck</small></div></li>
-            <li><img src="media/shopping/B0DQKSYM6D.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DQKSYM6D">Weatherstrip · 20 ft</a> <strong>Bundled</strong><small><b>Delivered</b> · Seal gaps at the cool lid</small></div></li>
-            <li><img src="media/shopping/B08G1DFRW7.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B08G1DFRW7">Yotache foam strip</a> <strong>Bundled</strong><small><b>Delivered</b> · Spare gasket for the tote</small></div></li>
+            <li><img src="media/shopping/B0GTMNSPWY.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GTMNSPWY">GOOYA NETTOYA · 12 heads, 400 W</a> <strong>$105.36†</strong><small><b class="here">Delivered</b> Float on water with the supplied power unit</small></div></li>
+            <li><img src="media/shopping/B09YVP3L22.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09YVP3L22">FZONE auto top-off · dual sensor</a> <strong>$39.99</strong><small><b class="incoming">Coming Dec 17</b> Pumps water from a separate refill tank</small></div></li>
+            <li><img src="media/shopping/B0D62XWDTR.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D62XWDTR">Wathai IP67 · 120 mm fan</a> <strong>$22.99</strong><small><b class="incoming">Coming Dec 17</b> Blow dry air in at low speed</small></div></li>
+            <li><img src="media/shopping/B0DRHS67QY.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DRHS67QY">EMSTAR 4″ hole saw + arbor</a> <strong>$7.89</strong><small><b class="incoming">Coming Dec 17</b> Check fit on scrap first</small></div></li>
+            <li><img src="media/shopping/B0DS6XC65K.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DS6XC65K">Cionyce 4″ ABS flange</a> <strong>$7.49</strong><small><b class="incoming">Coming Dec 17</b> Clamp the outlet hose to the neck</small></div></li>
+            <li><img src="media/shopping/B0DQKSYM6D.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DQKSYM6D">Weatherstrip · 20 ft</a> <strong>Bundled</strong><small><b class="here">Delivered</b> Seal gaps at the cool lid</small></div></li>
+            <li><img src="media/shopping/B08G1DFRW7.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B08G1DFRW7">Yotache foam strip</a> <strong>Bundled</strong><small><b class="here">Delivered</b> Spare gasket for the tote</small></div></li>
           </ul>
         </div>
       </details>
@@ -185,18 +130,17 @@ details p{margin-top:8px}
         <div class="kit-body">
           <div class="kit-plan">
             <svg class="part-map" role="img" viewBox="0 0 320 144" aria-label="Floor test with regular ice"><rect x="55" y="43" width="121" height="56" rx="4"/><rect x="65" y="53" width="45" height="34" rx="4"/><rect x="119" y="53" width="46" height="34" rx="4"/><path d="M48 100h136M180 65h8v15h-8 M55 78H27v26"/><rect x="8" y="104" width="38" height="24" rx="4"/><path class="flow" d="M198 69q37 0 47 26t58 18 M197 78q26 1 37 30t63 14"/><text x="60" y="28">Entour Chill</text><text x="73" y="75">Fluid</text><text x="132" y="75">Ice</text><text x="57" y="124">Drain bag</text><text x="204" y="54">Open outlet</text></svg>
-            <p>Start with the Entour Chill level on a stable, low support. Test the open outlet first. Route the drain downhill into its bag in a pan. Refill ice and empty the bag by hand.</p>
-            <p><strong>Check before running</strong> · <a href="https://www.sweetwater.com/store/detail/KoolFog--adj-kool-fog-low-lying-fog-fluid">ADJ Kool Fog · $26.99</a> is the <a href="https://www.adj.com/products/entour-chill">recommended fluid</a>. Purchase unconfirmed. The <a href="https://d295jznhem2tn9.cloudfront.net/ItemRelatedFiles/12709/Entour%20Chill%20-%20User%20Manual%20%2811-21-2022%29.pdf#page=8">manual</a> requires approved ADJ water-based fluid and prohibits dry ice.</p>
-            <p><strong>Two-minute test</strong> · Cooling helps the plume sink. Warm air and drafts disperse it. With guests out, ventilate and time one short puff from shutoff. Check visibility at 120 seconds. Clear-looking air can still contain aerosol. <a href="https://pubmed.ncbi.nlm.nih.gov/15828073/">Cough and throat irritation</a> are possible. Skip fog around sensitive guests and use light alone.</p>
+            <p>I’ll test it on the floor before trying the <a href="#high-rack">8 ft rack</a>. Plain ice in the tray. <a href="https://www.sweetwater.com/store/detail/KoolFog--adj-kool-fog-low-lying-fog-fluid">ADJ Kool Fog · $26.99</a> in the tank. Drain into the bag below.</p>
+            <p><strong>Cryofreeze stays out of this machine.</strong> The <a href="https://d295jznhem2tn9.cloudfront.net/ItemRelatedFiles/12709/Entour%20Chill%20-%20User%20Manual%20%2811-21-2022%29.pdf#page=8">ADJ manual</a> requires approved ADJ fluid and rules out dry ice.</p>
+
             <a class="kit-link" href="#parts-fog">Link to chilled fog</a>
           </div>
           <ul class="kit-items">
-            <li><img src="media/shopping/entour.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.adj.com/products/entour-chill">ADJ Entour Chill · 800 W</a> <strong>$401.90†</strong><small><b>Ordered · delivery unconfirmed</b> · Main ice-cooled machine</small></div></li>
-            <li><img src="media/shopping/B0D3GV1VQS.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D3GV1VQS">EUHOMY · 26.5 lb/day rated</a> <strong>$58.29†</strong><small><b>Delivered</b> · Make ice ahead in batches</small></div></li>
-            <li><img src="media/shopping/B0D5YN6PMG.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D5YN6PMG">Jhoinrch USB to DMX</a> <strong>Bundled</strong><small><b>Delivered</b> · Optional after testing the included remote</small></div></li>
-            <li><img src="media/shopping/B004B46LFO.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B004B46LFO">Froggy’s Velocity · 1 gal</a> <strong>$38.01†</strong><small><b>Set aside</b> · Quick fade, outside the ADJ specification</small></div></li>
-            <li><img src="media/shopping/B08DVCG21H.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B08DVCG21H">Froggy’s Freezin Fog · ½ gal</a> <strong>Bundled</strong><small><b>Set aside</b> · Low fog, outside the ADJ specification</small></div></li>
-            <li><img src="media/shopping/B0H9DJGT1V.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0H9DJGT1V">BORGOVA · 1200 W</a> <strong>$199.99</strong><small><b>Retired</b> · Leaked fog at the sides. Keep out of use</small></div></li>
+            <li><img src="media/shopping/entour.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.adj.com/products/entour-chill">ADJ Entour Chill · 800 W</a> <strong>$401.90†</strong><small><b class="incoming">Coming Dec 18</b> Main ice-cooled machine</small></div></li>
+            <li><img src="media/shopping/B0D3GV1VQS.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D3GV1VQS">EUHOMY · 26.5 lb/day rated</a> <strong>$58.29†</strong><small><b class="here">Delivered</b> Make ice ahead in batches</small></div></li>
+            <li><img src="media/shopping/B0D5YN6PMG.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D5YN6PMG">Jhoinrch USB to DMX</a> <strong>Bundled</strong><small><b class="here">Delivered</b> Optional after testing the included remote</small></div></li>
+            <li><img src="media/shopping/B004B4902K.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B004B4902K">Froggy’s Cryofreeze · 1 gal</a> <strong>$34.99</strong><small><b class="incoming">Coming Dec 17</b> For a compatible chiller only. Keep out of the ADJ.</small></div></li>
+            <li><img src="media/shopping/B0H9DJGT1V.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0H9DJGT1V">BORGOVA · 1200 W</a> <strong>$199.99</strong><small><b class="returning">Returning</b> Fog leaked through the sides</small></div></li>
           </ul>
         </div>
       </details>
@@ -204,19 +148,19 @@ details p{margin-top:8px}
         <summary>Five outlets <span>One base and four upper feeds</span></summary>
         <div class="kit-body">
           <div class="kit-plan">
-            <svg class="part-map" role="img" viewBox="0 0 320 144" aria-label="One base and four upper feeds"><rect x="59" y="43" width="60" height="54" rx="4"/><path d="M7 62H59M7 78H59"/><path class="flow" d="M119 55H144V27H186M119 70H259M119 85H144V112H186 M186 27l22-14h45 M186 27l22 14h45 M186 112l22-14h45 M186 112l22 14h45"/><text x="20" y="52">6″</text><text x="72" y="67">3 ×</text><text x="78" y="85">4″</text><text x="160" y="19">Y</text><text x="160" y="104">Y</text><text x="265" y="75">Base</text><text x="260" y="18">2½″</text><text x="260" y="46">2½″</text><text x="260" y="103">2½″</text><text x="260" y="131">2½″</text></svg>
-            <p>Try one short run first. For the full layout, one 4″ leg feeds the base. Two more legs each feed a Y. Split one of the three 2½″ hoses into two short runs for the nearer tiers.</p>
-            <p>Dry-fit with string before cutting. The two 4″ hoses must cover three legs. Check included clamps and support each hose separately. The 4″ tote outlet needs an adapter to test the 6″ trunk. Flow at full height is unproven.</p>
+            <svg class="part-map" viewBox="0 0 336 181" role="img" aria-label="A six inch trunk splits into three four inch hoses. Two Ys supply four smaller hoses, plus one base outlet."><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="34" d="M7 89H78"/><path stroke="var(--tube)" stroke-width="32" d="M7 89H78"/><path stroke="var(--sheen)" stroke-width="8" transform="translate(0 -7.36)" d="M7 89H78"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M7 89H78"/></g><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="23" d="M75 84C110 84 88 35 127 35H168 M73 89H251 M75 94C110 94 88 144 127 144H168"/><path stroke="var(--tube)" stroke-width="21" d="M75 84C110 84 88 35 127 35H168 M73 89H251 M75 94C110 94 88 144 127 144H168"/><path stroke="var(--sheen)" stroke-width="5.25" transform="translate(0 -4.83)" d="M75 84C110 84 88 35 127 35H168 M73 89H251 M75 94C110 94 88 144 127 144H168"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M75 84C110 84 88 35 127 35H168 M73 89H251 M75 94C110 94 88 144 127 144H168"/></g><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="15" d="M162 35C194 35 184 18 216 18H251M162 35C194 35 184 51 216 51H251M162 144C194 144 184 127 216 127H251M162 144C194 144 184 160 216 160H251"/><path stroke="var(--tube)" stroke-width="13" d="M162 35C194 35 184 18 216 18H251M162 35C194 35 184 51 216 51H251M162 144C194 144 184 127 216 127H251M162 144C194 144 184 160 216 160H251"/><path stroke="var(--sheen)" stroke-width="3.25" transform="translate(0 -2.99)" d="M162 35C194 35 184 18 216 18H251M162 35C194 35 184 51 216 51H251M162 144C194 144 184 127 216 127H251M162 144C194 144 184 160 216 160H251"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M162 35C194 35 184 18 216 18H251M162 35C194 35 184 51 216 51H251M162 144C194 144 184 127 216 127H251M162 144C194 144 184 160 216 160H251"/></g><rect x="63" y="67" width="25" height="44" rx="6"/><path d="M69 70v38m12-38v38M146 25v20m0 89v20"/><ellipse cx="251" cy="18" rx="4" ry="7" fill="var(--tube-edge)"/><text x="265" y="23">2½″</text><ellipse cx="251" cy="51" rx="4" ry="7" fill="var(--tube-edge)"/><text x="265" y="56">2½″</text><ellipse cx="251" cy="89" rx="4" ry="11" fill="var(--tube-edge)"/><text x="265" y="94">4″ base</text><ellipse cx="251" cy="127" rx="4" ry="7" fill="var(--tube-edge)"/><text x="265" y="132">2½″</text><ellipse cx="251" cy="160" rx="4" ry="7" fill="var(--tube-edge)"/><text x="265" y="165">2½″</text><text x="14" y="64">6″ in</text><text x="110" y="18">4″</text><text x="110" y="171">4″</text><text x="160" y="66">Y</text><text x="160" y="125">Y</text></svg>
+            <p>One 4″ hose goes to the base. The other two each split into two 2½″ hoses.</p>
+            <p>Measure with string. Cut two wide hoses into three runs and three narrow ones into four. The tote needs a 4″ to 6″ adapter. I don’t know yet if the fan can push all five.</p>
             <a class="kit-link" href="#parts-branches">Link to five outlets</a>
           </div>
           <ul class="kit-items">
-            <li><img src="media/shopping/B000ZYVMVC.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B000ZYVMVC">Register boot · 12 × 4″ to 6″</a> <strong>$29.26†</strong><small><b>Delivered</b> · Optional catch hood with open air gap</small></div></li>
-            <li><img src="media/shopping/B0G654PZJP.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0G654PZJP">Clear 6″ trunk · 10 ft</a> <strong>$38.99</strong><small><b>Delivered</b> · Use the shortest practical length</small></div></li>
-            <li><img src="media/shopping/B0B5HJJ9G7.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B5HJJ9G7">6″ to three 4″ splitter</a> <strong>$44.99</strong><small><b>Delivered</b> · One base leg and two upper legs</small></div></li>
-            <li><img src="media/shopping/B0HJ27RNB1.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0HJ27RNB1">Hon&amp;Guan 4″ × 10 ft · pair</a> <strong>$55.98</strong><small><b>Delivered</b> · 20 ft total before cutting</small></div></li>
-            <li><img src="media/shopping/B0FQWNKV1Q.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0FQWNKV1Q">4″ to twin 2½″ Ys · pair</a> <strong>$35.98</strong><small><b>Delivered</b> · Two feeds per Y</small></div></li>
-            <li><img src="media/shopping/B0G64X2G5N.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0G64X2G5N">Clear 2½″ × 10 ft · three</a> <strong>$65.97</strong><small><b>Delivered</b> · 30 ft total for four tips</small></div></li>
-            <li><img src="media/shopping/B002Z38KDY.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B002Z38KDY">Knipex 74 01 200</a> <strong>$33.08</strong><small><b>Delivered</b> · Snip the wire helix and cover sharp ends</small></div></li>
+            <li><img src="media/shopping/B000ZYVMVC.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B000ZYVMVC">Register boot · 12 × 4″ to 6″</a> <strong>$29.26†</strong><small><b class="here">Delivered</b> Optional catch hood with open air gap</small></div></li>
+            <li><img src="media/shopping/B0G654PZJP.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0G654PZJP">Clear 6″ trunk · 10 ft</a> <strong>$38.99</strong><small><b class="here">Delivered</b> Use the shortest practical length</small></div></li>
+            <li><img src="media/shopping/B0B5HJJ9G7.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B5HJJ9G7">6″ to three 4″ splitter</a> <strong>$44.99</strong><small><b class="here">Delivered</b> One base leg and two upper legs</small></div></li>
+            <li><img src="media/shopping/B0HJ27RNB1.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0HJ27RNB1">Hon&amp;Guan 4″ × 10 ft · pair</a> <strong>$55.98</strong><small><b class="here">Delivered</b> 20 ft total before cutting</small></div></li>
+            <li><img src="media/shopping/B0FQWNKV1Q.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0FQWNKV1Q">4″ to twin 2½″ Ys · pair</a> <strong>$35.98</strong><small><b class="here">Delivered</b> Two feeds per Y</small></div></li>
+            <li><img src="media/shopping/B0G64X2G5N.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0G64X2G5N">Clear 2½″ × 10 ft · three</a> <strong>$65.97</strong><small><b class="here">Delivered</b> 30 ft total for four tips</small></div></li>
+            <li><img src="media/shopping/B002Z38KDY.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B002Z38KDY">Knipex 74 01 200</a> <strong>$33.08</strong><small><b class="here">Delivered</b> Snip the wire helix and cover sharp ends</small></div></li>
           </ul>
         </div>
       </details>
@@ -224,22 +168,22 @@ details p{margin-top:8px}
         <summary>Frame &amp; spiral <span>Shape the clear tiers</span></summary>
         <div class="kit-body">
           <div class="kit-plan">
-            <svg class="part-map" role="img" viewBox="0 0 320 144" aria-label="Shape the clear tiers"><path d="M140 124V10h36v114 M140 34h36 M140 62h36 M140 90h36 M140 118h36 M94 23h26 M61 109H24 M228 94h29"/><path class="flow" d="M127 22q10-12 57 0t-27 16T102 56q7 9 70 11t48 10q-7 9-62 11T73 108q12 12 167 12"/><text x="16" y="27">36″ top</text><text x="13" y="75">42″ mid</text><text x="8" y="130">48″ base</text><text x="207" y="28">Rack</text><path d="M204 23h-28M72 71l34-13"/><text x="259" y="98">Lip</text><path d="M206 82l22 12"/></svg>
-            <p>Try a tabletop section first. Cut a radial slit in a paper circle and overlap the edges to test a cone. For a spiral, offset the cut edges vertically and join the next turn. Transfer the pattern to one clear blank.</p>
-            <p>Use wire to shape light trim. Support heavy vinyl and hoses on separate rigid brackets. Check stability, load limits, anti-tip restraints and ballast before adding height. The 6 ft rack sets the current height limit.</p>
+            <svg class="part-map" viewBox="0 0 323 263" role="img" aria-label="Five transparent tiers, with outlets 11, 29, 48, 67 and 86 inches off the floor. Concept for an eight foot tree."><defs><linearGradient id="spiral-glass" x2=".94" y2=".4"><stop stop-color="#3ae1de" stop-opacity=".6"/><stop offset=".42" stop-color="#a0e1ff" stop-opacity=".22"/><stop offset=".72" stop-color="#a59aff" stop-opacity=".52"/><stop offset="1" stop-color="#ffabbf" stop-opacity=".64"/></linearGradient><radialGradient id="spiral-haze"><stop stop-color="#77ece9" stop-opacity=".12"/><stop offset="1" stop-color="#8bb1ed" stop-opacity=".55"/></radialGradient><linearGradient id="spiral-mist" x2="0" y2="1"><stop stop-color="#55dfdb"/><stop offset="1" stop-color="#afa3ed" stop-opacity="0"/></linearGradient><filter id="spiral-blur" x="-300%" width="700%" y="-30%" height="170%"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="122" cy="239" rx="111" ry="16" fill="url(#spiral-haze)" stroke="none"/><g stroke-linecap="butt" stroke-linejoin="round" fill="none"><path stroke="var(--tube-edge)" stroke-width="16" d="M122 240V16"/><path stroke="var(--tube)" stroke-width="14" d="M122 240V16"/><path stroke="var(--sheen)" stroke-width="3.5" transform="translate(0 -3.22)" d="M122 240V16"/><path stroke="var(--tube-edge)" stroke-width="1.4" stroke-dasharray="4 5" d="M122 240V16"/></g><g transform="translate(122 209)"><ellipse rx="96" ry="14.399999999999999" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-96 0Q0 30.72 96 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-96 2q-11 11-5 21t-3 14M96 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-96 1q-7 9-5 16m197-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M105 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">11″</text></g><g transform="translate(122 168)"><ellipse rx="80" ry="12" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-80 0Q0 25.6 80 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-80 2q-11 11-5 21t-3 14M80 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-80 1q-7 9-5 16m165-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M89 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">29″</text></g><g transform="translate(122 127)"><ellipse rx="64" ry="9.6" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-64 0Q0 20.48 64 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-64 2q-11 11-5 21t-3 14M64 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-64 1q-7 9-5 16m133-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M73 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">48″</text></g><g transform="translate(122 86)"><ellipse rx="48" ry="7.199999999999999" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-48 0Q0 15.36 48 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-48 2q-11 11-5 21t-3 14M48 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-48 1q-7 9-5 16m101-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M57 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">67″</text></g><g transform="translate(122 45)"><ellipse rx="32" ry="4.8" fill="url(#spiral-haze)" stroke="var(--tube-edge)" stroke-width="1"/><path d="M-9 -31L-32 0Q0 10.24 32 0L9 -31Z" fill="url(#spiral-glass)" stroke="var(--tube-edge)"/><path d="M-32 2q-11 11-5 21t-3 14M32 2q15 9 6 19t5 13" stroke="url(#spiral-mist)" stroke-width="10" filter="url(#spiral-blur)"/><path d="M-32 1q-7 9-5 16m69-16q10 7 5 15" stroke="var(--tube-edge)" stroke-opacity=".75"/><path d="M41 0H117" stroke="var(--soft)" stroke-dasharray="2 4" opacity=".65"/><text x="129" y="5">86″</text></g><text x="247" y="19">Height</text><text x="251" y="244">Floor</text><path d="M16 240H239" stroke="var(--soft)" stroke-opacity=".4"/></svg>
+            <p>I’ll cut one paper circle, slit it to the middle and overlap it for a cone. Offset the cut edges to try a spiral.</p>
+            <p>Start low on the 6 ft rack. Support each vinyl tier and hose independently. Wire and clips hold light trim only.</p>
             <a class="kit-link" href="#parts-spiral">Link to frame &amp; spiral</a>
           </div>
           <ul class="kit-items">
-            <li><img src="media/shopping/B06X6H2HB4.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B06X6H2HB4">Honey-Can-Do 72″ rack</a> <strong>$85.29</strong><small><b>Delivered</b> · Frame for a low mock-up</small></div></li>
-            <li><img src="media/shopping/B0DRV5PN28.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DRV5PN28">36″ clear round · 1.5 mm</a> <strong>$30.40†</strong><small><b>Due Dec 17</b> · Small upper blank</small></div></li>
-            <li><img src="media/shopping/B0CBQC3J27.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0CBQC3J27">42″ clear rounds · 1.5 mm × 2</a> <strong>$67.98</strong><small><b>Due Dec 19</b> · Middle blanks</small></div></li>
-            <li><img src="media/shopping/B0DRV5RPWX.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DRV5RPWX">48″ clear rounds · 2 mm × 2</a> <strong>$93.98</strong><small><b>Due Dec 17</b> · Widest lower blanks</small></div></li>
-            <li><img src="media/shopping/B09WD3XM59.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09WD3XM59">Cruzix 3 mm wire · 52 ft</a> <strong>$12.56†</strong><small><b>Due Dec 18</b> · Bend a rim for lightweight film</small></div></li>
-            <li><img src="media/shopping/B0GVMK2VB5.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GVMK2VB5">VAKTX clear clips · 100</a> <strong>$6.48†</strong><small><b>Due Dec 18</b> · Temporarily fit trim</small></div></li>
-            <li><img src="media/shopping/B07712C14Y.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B07712C14Y">WCS nylon line · 100 ft</a> <strong>$8.68†</strong><small><b>Due Dec 17</b> · Position light film only</small></div></li>
-            <li><img src="media/shopping/B09Z8TZLZZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09Z8TZLZZ">Clear 12″ × 394″ collar</a> <strong>$16.99</strong><small><b>Due Dec 17</b> · Bend a small spill lip</small></div></li>
-            <li><img src="media/shopping/B0GCWR1M2L.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GCWR1M2L">White plastic · 16″ × 96″</a> <strong>Bundled</strong><small><b>Delivered</b> · Cut a deflector for a cool outlet</small></div></li>
-            <li><img src="media/shopping/B0B38YV8P2.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B38YV8P2">Iridescent 35″ × 50 ft film × 2</a> <strong>$29.98</strong><small><b>Due Dec 17</b> · Clip to the outside, clear of heat</small></div></li>
+            <li><img src="media/shopping/B06X6H2HB4.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B06X6H2HB4">Honey-Can-Do 72″ rack</a> <strong>$85.29</strong><small><b class="here">Delivered</b> Frame for a low mock-up</small></div></li>
+            <li><img src="media/shopping/B0DRV5PN28.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DRV5PN28">36″ clear round · 1.5 mm</a> <strong>$30.40†</strong><small><b class="incoming">Coming Dec 17</b> Small upper blank</small></div></li>
+            <li><img src="media/shopping/B0CBQC3J27.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0CBQC3J27">42″ clear rounds · 1.5 mm × 2</a> <strong>$67.98</strong><small><b class="incoming">Coming Dec 19</b> Middle blanks</small></div></li>
+            <li><img src="media/shopping/B0DRV5RPWX.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0DRV5RPWX">48″ clear rounds · 2 mm × 2</a> <strong>$93.98</strong><small><b class="incoming">Coming Dec 17</b> Widest lower blanks</small></div></li>
+            <li><img src="media/shopping/B09WD3XM59.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09WD3XM59">Cruzix 3 mm wire · 52 ft</a> <strong>$12.56†</strong><small><b class="incoming">Coming Dec 18</b> Bend a rim for lightweight film</small></div></li>
+            <li><img src="media/shopping/B0GVMK2VB5.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GVMK2VB5">VAKTX clear clips · 100</a> <strong>$6.48†</strong><small><b class="incoming">Coming Dec 18</b> Temporarily fit trim</small></div></li>
+            <li><img src="media/shopping/B07712C14Y.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B07712C14Y">WCS nylon line · 100 ft</a> <strong>$8.68†</strong><small><b class="incoming">Coming Dec 17</b> Position light film only</small></div></li>
+            <li><img src="media/shopping/B09Z8TZLZZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09Z8TZLZZ">Clear 12″ × 394″ collar</a> <strong>$16.99</strong><small><b class="incoming">Coming Dec 17</b> Bend a small spill lip</small></div></li>
+            <li><img src="media/shopping/B0GCWR1M2L.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GCWR1M2L">White plastic · 16″ × 96″</a> <strong>Bundled</strong><small><b class="here">Delivered</b> Cut a deflector for a cool outlet</small></div></li>
+            <li><img src="media/shopping/B0B38YV8P2.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0B38YV8P2">Iridescent 35″ × 50 ft film × 2</a> <strong>$29.98</strong><small><b class="incoming">Coming Dec 17</b> Clip to the outside, clear of heat</small></div></li>
           </ul>
         </div>
       </details>
@@ -248,18 +192,18 @@ details p{margin-top:8px}
         <div class="kit-body">
           <div class="kit-plan">
             <svg class="part-map" role="img" viewBox="0 0 320 144" aria-label="Grazing light along the rim"><rect x="8" y="14" width="62" height="34" rx="4"/><rect x="98" y="14" width="68" height="34" rx="4"/><path d="M70 31h28 M166 31h40v25 M197 58h100V95H197z M182 103h128 M77 103h45l12-22-46-10z"/><path class="flow" d="M201 68h92 M136 82l46-14 M134 94l48-2"/><text x="22" y="36">12 V</text><text x="112" y="36">WLED</text><text x="202" y="88">LED strip</text><text x="22" y="123">Spotlight</text><text x="217" y="125">Dry rim</text></svg>
-            <p>Start with a spotlight across the edge against a dark background. Then try one addressable strip on the dry side of a tier. Match the controller to the strip type.</p>
-            <p>Check polarity, fuse size and current before connecting. The 12 V supply is limited to 5 A total. Set a brightness limit and verify draw. Keep the power supply and controller dry.</p>
+            <p>I’ll try the spotlight first. Then one strip at a time, with WLED on the dry side.</p>
+            <p>Match the strip type and polarity. Fuse the wiring, limit brightness and keep total draw below 5 A.</p>
             <a class="kit-link" href="#parts-light">Link to lighting &amp; control</a>
           </div>
           <ul class="kit-items">
-            <li><img src="media/shopping/B0CBQBZC3P.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0CBQBZC3P">ZUCKEO spotlight</a> <strong>$19.99</strong><small><b>Delivered</b> · Side light for the first trial</small></div></li>
-            <li><img src="media/shopping/B0BW5T6HW4.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0BW5T6HW4">BTF WS2811 FCOB · 16.4 ft</a> <strong>$32.99</strong><small><b>Due Dec 17</b> · Diffuse 12 V strip</small></div></li>
-            <li><img src="media/shopping/B0GF7M9W52.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GF7M9W52">SEZO WS2815 IP65 · 16.4 ft</a> <strong>$23.99</strong><small><b>Delivered</b> · Alternate 12 V strip</small></div></li>
-            <li><img src="media/shopping/B0D4Z4YG4H.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D4Z4YG4H">GLEDOPTO WLED controller</a> <strong>$25.99</strong><small><b>Delivered</b> · Send effects over Wi-Fi</small></div></li>
-            <li><img src="media/shopping/B073QTNF9F.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B073QTNF9F">Chanzon 12 V · 5 A</a> <strong>$19.99</strong><small><b>Delivered</b> · Power one limited test</small></div></li>
-            <li><img src="media/shopping/B0H4QZ56BW.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0H4QZ56BW">18 AWG DC pigtails · pair</a> <strong>$7.49</strong><small><b>Delivered</b> · Check connector ratings</small></div></li>
-            <li><img src="media/shopping/B0CR1HVVHZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0CR1HVVHZ">Waveshare ESP32-GEEK</a> <strong>$18.99</strong><small><b>Due Dec 17</b> · Separate USB coding trial, needs firmware</small></div></li>
+            <li><img src="media/shopping/B0CBQBZC3P.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0CBQBZC3P">ZUCKEO spotlight</a> <strong>$19.99</strong><small><b class="here">Delivered</b> Side light for the first trial</small></div></li>
+            <li><img src="media/shopping/B0BW5T6HW4.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0BW5T6HW4">BTF WS2811 FCOB · 16.4 ft</a> <strong>$32.99</strong><small><b class="incoming">Coming Dec 17</b> Diffuse 12 V strip</small></div></li>
+            <li><img src="media/shopping/B0GF7M9W52.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GF7M9W52">SEZO WS2815 IP65 · 16.4 ft</a> <strong>$23.99</strong><small><b class="here">Delivered</b> Alternate 12 V strip</small></div></li>
+            <li><img src="media/shopping/B0D4Z4YG4H.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D4Z4YG4H">GLEDOPTO WLED controller</a> <strong>$25.99</strong><small><b class="here">Delivered</b> Send effects over Wi-Fi</small></div></li>
+            <li><img src="media/shopping/B073QTNF9F.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B073QTNF9F">Chanzon 12 V · 5 A</a> <strong>$19.99</strong><small><b class="here">Delivered</b> Power one limited test</small></div></li>
+            <li><img src="media/shopping/B0H4QZ56BW.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0H4QZ56BW">18 AWG DC pigtails · pair</a> <strong>$7.49</strong><small><b class="here">Delivered</b> Check connector ratings</small></div></li>
+            <li><img src="media/shopping/B0CR1HVVHZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0CR1HVVHZ">Waveshare ESP32-GEEK</a> <strong>$18.99</strong><small><b class="incoming">Coming Dec 17</b> Separate USB coding trial, needs firmware</small></div></li>
           </ul>
         </div>
       </details>
@@ -268,12 +212,12 @@ details p{margin-top:8px}
         <div class="kit-body">
           <div class="kit-plan">
             <svg class="part-map" role="img" viewBox="0 0 320 144" aria-label="Dry floor trial"><rect x="14" y="50" width="62" height="52" rx="4"/><circle cx="45" cy="76" r="20"/><path d="M8 104h300 M45 58v36 M27 76h36 M246 104V20h38"/><path class="flow" d="M86 64h99l-7-6m7 6-7 6 M86 84h99l-7-6m7 6-7 6 M284 21q-16 20 4 39t13 28"/><text x="8" y="35">Air mover</text><text x="114" y="48">Draft</text><text x="212" y="124">Ribbon test</text></svg>
-            <p>Start with the blower off. Use a ribbon at the base to see the draft, then aim the blower across the dry floor from a distance. Compare how quickly the outline breaks up.</p>
-            <p>Keep the air mover away from water, loose film and powder. Use the small <a href="#parts-mist">inlet fan</a> on the tote.</p>
+            <p>A ribbon at the base shows the draft. Try the blower from across the room.</p>
+            <p>Keep it dry, away from loose film and powder. The <a href="#parts-mist">small fan</a> goes on the tote.</p>
             <a class="kit-link" href="#parts-air">Link to airflow</a>
           </div>
           <ul class="kit-items">
-            <li><img src="media/shopping/B06Y5H5XT3.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B06Y5H5XT3">MOUNTO AM30LOC · 1,200 CFM</a> <strong>$170.99</strong><small><b>Due Dec 17</b> · Separate cross-draft experiment</small></div></li>
+            <li><img src="media/shopping/B06Y5H5XT3.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B06Y5H5XT3">MOUNTO AM30LOC · 1,200 CFM</a> <strong>$170.99</strong><small><b class="incoming">Coming Dec 17</b> Separate cross-draft experiment</small></div></li>
           </ul>
         </div>
       </details>
@@ -282,15 +226,15 @@ details p{margin-top:8px}
         <div class="kit-body">
           <div class="kit-plan">
             <svg class="part-map" role="img" viewBox="0 0 320 144" aria-label="Flock removable trim"><rect x="17" y="49" width="50" height="51" rx="4"/><path d="M34 49V30H21V20h50v10H48v19 M125 32h65l-8 30h-49z M136 51h43 M103 99h114 M236 88h73"/><path class="flow" d="M75 30l28-5 M75 34l27 9 M143 69v9 M160 69v14 M176 69v9 M240 78h63 M294 69l9 9-9 9"/><text x="14" y="123">Mist</text><text x="119" y="123">Sift lightly</text><text x="243" y="123">Dry fully</text></svg>
-            <p>Work away from fans and electrical gear. Follow the powder label for protection and application. Mist a scrap, sift a light coat and let it cure fully.</p>
-            <p>Check for shedding before mounting. Keep loose powder out of the air path and reservoir.</p>
+            <p>Mist a scrap, sift a little flock and let it dry. Check for shedding.</p>
+            <p>Follow the bag’s protective gear instructions. Work away from fans, lights and water tanks.</p>
             <a class="kit-link" href="#parts-snow">Link to snow finish</a>
           </div>
           <ul class="kit-items">
-            <li><img src="media/shopping/B0FJ4Q7CGV.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0FJ4Q7CGV">TTTred 10 oz sprayers · pair</a> <strong>$5.99</strong><small><b>Delivered</b> · Water for the test patch</small></div></li>
-            <li><img src="media/shopping/B0GLXLG4MZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GLXLG4MZ">PATIKIL 7.9″ sieve · 14 mesh</a> <strong>$23.29</strong><small><b>Delivered</b> · 1.43 mm openings</small></div></li>
-            <li><img src="media/shopping/B0D9QJW7YF.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D9QJW7YF">Self-adhesive flock · 2 lb</a> <strong>Bundled</strong><small><b>Delivered</b> · Trial on scrap</small></div></li>
-            <li><img src="media/shopping/B01N980DCE.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B01N980DCE">Peak Seasons Sno-Bond · 5 lb</a> <strong>$65.18†</strong><small><b>Delivered</b> · Separate batch for trim</small></div></li>
+            <li><img src="media/shopping/B0FJ4Q7CGV.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0FJ4Q7CGV">TTTred 10 oz sprayers · pair</a> <strong>$5.99</strong><small><b class="here">Delivered</b> Water for the test patch</small></div></li>
+            <li><img src="media/shopping/B0GLXLG4MZ.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0GLXLG4MZ">PATIKIL 7.9″ sieve · 14 mesh</a> <strong>$23.29</strong><small><b class="here">Delivered</b> 1.43 mm openings</small></div></li>
+            <li><img src="media/shopping/B0D9QJW7YF.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B0D9QJW7YF">Self-adhesive flock · 2 lb</a> <strong>Bundled</strong><small><b class="here">Delivered</b> Trial on scrap</small></div></li>
+            <li><img src="media/shopping/B01N980DCE.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B01N980DCE">Peak Seasons Sno-Bond · 5 lb</a> <strong>$65.18†</strong><small><b class="here">Delivered</b> Separate batch for trim</small></div></li>
           </ul>
         </div>
       </details>
@@ -299,32 +243,36 @@ details p{margin-top:8px}
         <div class="kit-body">
           <div class="kit-plan">
             <svg class="part-map" role="img" viewBox="0 0 320 144" aria-label="Separate outdoor experiment"><rect x="13" y="52" width="107" height="60" rx="4"/><path d="M8 43h119 M23 64h87 M135 80h49l-7-7m7 7-7 7"/><path class="flow" d="M38 36q-9-11 0-22 M64 36q-9-11 0-22 M90 36q-9-11 0-22"/><rect x="198" y="44" width="113" height="68" rx="4"/><text x="26" y="82">Vented</text><text x="26" y="100">chest</text><text x="206" y="72">Rated dry</text><text x="206" y="91">ice machine</text><text x="114" y="132">Outdoors only</text></svg>
-            <p>Gloves are the only confirmed part. This option needs a vented dry-ice-rated chest, appropriate eye protection and a dedicated compatible machine.</p>
-            <p>CO₂ can accumulate in low spaces. Keep this experiment outdoors away from pits, doors and air intakes. Never put dry ice in the tote, Entour Chill, household freezer or a sealed box.</p>
+            <p><a href="https://www.sfice.com/dry-ice-san-francisco">SF Ice</a> lists same-day dry ice. Call <a href="tel:+14156711055">415-671-1055</a> by 11 am. They <a href="https://www.sfice.com/ice-delivery-san-francisco">deliver seven days a week</a>, but were out last time. Confirm stock and a weekend slot first.</p>
+            <p>Backup · <a href="https://bensdryice.com/collections/all">Ben’s Dry Ice</a> · 415-735-4423. Weekend timing unconfirmed. Outdoors only, with a vented chest and compatible machine.</p>
             <a class="kit-link" href="#parts-ice">Link to dry ice</a>
           </div>
           <ul class="kit-items">
-            <li><img src="media/shopping/B09HBPDVR6.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09HBPDVR6">Bonvoisin 14.2″ cryogenic gloves</a> <strong>$28.72†</strong><small><b>Due Dec 17</b> · Check fit and rating before handling</small></div></li>
+            <li><img src="media/shopping/B09HBPDVR6.webp" width="50" height="50" loading="lazy" alt=""><div><a href="https://www.amazon.com/dp/B09HBPDVR6">Bonvoisin 14.2″ cryogenic gloves</a> <strong>$28.72†</strong><small><b class="incoming">Coming Dec 17</b> Check fit and rating before handling</small></div></li>
           </ul>
         </div>
       </details>
-      <details class="disclosure shopping-notes"><summary>Optional 8 ft rack and alternate shell</summary>
+      </div>
+    </details>
+<details class="disclosure" id="build-notes">
+    <summary>Build notes &amp; receipts</summary>
+    <div class="disclosure-body">
+      <details id="high-rack" class="disclosure shopping-notes"><summary>8 ft rack · raise the fog machine</summary>
       <section class="shopping-bundle">
-        <h3>Save for later · 8 ft rack <span>$202.34 before tax</span></h3>
-        <ul class="shopping-items"><li><img src="media/shopping/regency.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.webstaurantstore.com/regency-24-x-24-nsf-chrome-wire-4-shelf-kit-with-96-posts/460EC2424K94.html">Regency 460EC2424K94 · four shelves · 24 × 24 × 96 in</a> <strong>$116.99 + $85.35 ground</strong><small>SF residential estimate, Dec 14. Usually ships in one business day. Arrival unconfirmed. Six-shelf kit is a separate alternative. Skip both for the first test.</small></div></li></ul>
+        <h3>Regency · optional <span>$202.34 before tax</span></h3>
+        <ul class="shopping-items"><li><img src="media/shopping/regency.webp" alt="" width="72" height="64" loading="lazy"><div><a href="https://www.webstaurantstore.com/regency-24-x-24-nsf-chrome-wire-4-shelf-kit-with-96-posts/460EC2424K94.html">Regency 460EC2424K94 · four shelves · 24 × 24 × 96 in</a> <strong>$116.99 + $85.35 ground</strong><small>SF estimate, Dec 14. I’d raise the fog machine so the fog can fall from above.</small></div></li></ul>
       </section>
-      <p>For a freestanding alternative, six 2 × 2 × 8 ft furring strips, a roll of <a href="https://www.homedepot.com/p/204711653">3.5 mil film</a>, bracing and ballast were estimated at $59–84. Test the existing rack first.</p>
+      <p>I’d start on a low shelf. Raise it only with a secured rack, a flat, dry platform rated for the full load and a safe way to refill and drain it. Keep the hot unit away from plastic and people. <a href="https://d295jznhem2tn9.cloudfront.net/ItemRelatedFiles/12709/Entour%20Chill%20-%20User%20Manual%20%2811-21-2022%29.pdf#page=5">ADJ setup</a></p>
       </details>
-      <details class="shopping-bundle" id="five-tier-feed"><summary>Test sequence for the five outlets</summary>
+      <details class="disclosure shopping-notes" id="five-tier-feed"><summary>Test the five outlets</summary>
         <ol>
-          <li>Keep the Entour Chill level and low, with regular ice. Leave the outlet and vents unobstructed. Hood fit is unverified. Support the boot separately across an open air gap. Check temperature limits before attaching PVC on the cool side. Leave vents clear.</li>
-          <li>Try the shortest timer burst and wait for the plume to clear. Increase the pause if fog pools. Stop if the room becomes hazy. Test one 6 in run first. DMX needs the exact model’s channel map and a compatible interface.</li>
-          <li>Send one 4 in branch to the base and the other two to the Ys for four upper feeds. Shorten bends on weak runs. Use a small baffle at each outlet. If needed, partly trim only the strongest branch with a <a href="https://powertecproducts.com/70135-4-aluminum-blast-gate/">4 in gate</a>. Keep an open flow path.</li>
-          <li>Check for drips, slick flooring and blocked sightlines. Ventilate, keep alarms active and stop if fog accumulates. Keep a catch pan below the drain, away from power. Collect residue for disposal according to the fluid label. Keep it out of planters.</li>
+          <li>Start with one short hose on the tote. Check the floor for drips.</li>
+          <li>Try the splitter, then the two Ys. Shorten the weakest run first.</li>
+          <li>Test the ADJ separately with the outlet clear. Keep the vents open. A supported catch hood with an air gap is untested.</li>
         </ol>
       </details>
       <details class="disclosure shopping-notes">
-        <summary>Ice refill and drainage · compare before upgrading</summary>
+        <summary>Ice and drainage</summary>
         <div class="disclosure-body">
           <p><strong>No verified automatic cube feed under $500.</strong> Start with bagged ice and a scoop. Refill the Entour Chill by hand. Measure ice used and meltwater collected in 30 minutes, then double each for an hourly estimate. Check again at full duty. Stay with the machine.</p>
           <ul class="shopping-items">
@@ -339,7 +287,7 @@ details p{margin-top:8px}
         <summary>Dry ice · separate equipment only</summary>
         <div class="disclosure-body">
           <p><strong>Skip the freezer.</strong> Use a vented dry-ice chest or a <a href="https://www.yeti.com/dry-ice-cooler.html">compatible YETI hard cooler</a> per its instructions. Never seal it or store it in a household freezer, enclosed vehicle or poorly ventilated room. Use insulated gloves, tongs and eye protection. <a href="https://www.uvm.edu/safety/cryogenic-materials-and-dry-ice">Storage precautions</a></p>
-          <p>Confirm stock, vented packaging and delivery before planning a dry ice test. SF Ice was unavailable at last check.</p>
+          <p><a href="#parts-ice">SF weekend delivery and backup supplier</a></p>
           <p>Keep dry ice out of the Entour Chill and BORGOVA. The <a href="https://www.antari.com/usermanual/ICE/ICE-101/ICE-101.pdf#page=6">Antari ICE-101</a> accepts regular or dry ice and has a drain hose. <a href="https://www.bhphotovideo.com/c/product/1527798-REG/antari_ice_101_low_lying_fog_machine.html">~$1,080 new</a>, manual refill. For one night consider a Nimbus rental (~$125/day plus ice). Use a qualified operator with a CO₂ ventilation and monitoring plan. Avoid occupied low spots.</p>
         </div>
       </details>
@@ -358,7 +306,7 @@ details p{margin-top:8px}
         </div>
         <small id="budget-note">Amounts stay in this browser. The three-way splitter is included in the combined order. Leave standalone splitter blank.</small>
       </section></details>
-      <details class="disclosure shopping-notes"><summary>Reference photos and alternate suppliers · no repeat orders</summary>
+      <details class="disclosure shopping-notes"><summary>Spare parts and suppliers</summary>
       <p>Earlier price and delivery examples. Photos show comparable fittings. The Amazon parts above take priority.</p>
       <div class="shopping-bundles">
         <section class="shopping-bundle" aria-labelledby="one-outlet-parts">
@@ -410,21 +358,35 @@ details p{margin-top:8px}
       <details class="disclosure shopping-notes">
         <summary>Baffles, fluid and airflow</summary>
         <div class="disclosure-body">
-          <p><strong>Baffle.</strong> A small plate that redirects the fog. Try one of the polypropylene sheets behind a cool tier outlet to spread the round hose jet into a wider sheet. Leave room around the plate for flow. To cut flow to a whole branch, use an adjustable damper or gate.</p>
-          <p><strong>Fluid choice</strong> · Use <a href="#parts-fog">ADJ Kool Fog</a> in the Entour Chill. Keep Freezin Fog and Velocity for other compatible equipment.</p>
-          <p><strong>Manifold.</strong> A hollow box with one big inlet and several outlets. Each flange has a flat mounting rim and a short round neck for a hose clamp. A custom metal box can take a <a href="https://www.homedepot.com/p/100396966">6-in inlet collar</a> and <a href="https://www.rockler.com/2-1-2-dust-port">2½-in hose flanges</a> in the cool section. Use short, supported runs, gentle bends and a low point for drainage.</p>
-          <p><strong>If the lift is weak.</strong> Try a <a href="https://acinfinity.com/cloudline-s6-quiet-inline-fan-6-with-speed-controller/">variable-speed blower</a> pushing clean air into the open hood in the direction of the fog. Start low and back off if fog blows out of the gap or gets visibly thinner. Keep the motor out of the wet fog path.</p>
+          <p><strong>Baffle</strong> · A plate turns a round jet into a sheet. Leave a gap for air to escape.</p>
+          <p><strong>Manifold</strong> · One inlet feeds several hoses. Start with the splitter we have.</p>
+          <p><strong>Two-minute test</strong> · With guests out, ventilate and time one short puff from shutoff. Clear-looking air can still contain aerosol. <a href="https://pubmed.ncbi.nlm.nih.gov/15828073/">Fog can cause coughing</a>. Keep alarms active and use lights alone around sensitive guests.</p>
         </div>
       </details>
     </div>
   </details>
-  <p class="guide-note">Related installations show how much of the visible shape comes from the outlets and surrounding air. <a href="https://www.lozano-hemmer.com/cloud_display.php">Cloud Display</a> · <a href="https://gasathj.com/en/article93-Orogeny-of-the-Mists">Orogeny of the Mists</a> · <a href="https://ultratecfx.com/atmospherics/products-catalog/fog-curtain/">Ultratec Fog Curtain</a></p>
+<details id="used" class="disclosure">
+  <summary>Used gear near SF</summary>
+  <div class="disclosure-body">
+    <p>Both ads still take offers. Check stock and ask for a running video before heading over.</p>
+    <ul class="deal-list">
+      <li><a href="https://offerup.com/item/detail/6bd8f356-e946-3042-a125-ae0143a51199">Oakland · House of Hydro</a> · $150 · Confirm the head count and power supply.</li>
+      <li><a href="https://offerup.com/item/detail/b6aacdb1-3339-3297-a9e8-5174cfac5298">San Carlos · 2 gal humidifier</a> · $20 · Small mist test.</li>
+    </ul>
+    <details><summary>Older shipped listings · Dec 3 prices</summary>
+      <ul class="deal-list">
+        <li><a href="https://www.ebay.com/itm/227431268068">Three single-disc heads</a> · $54 shipped · one adapter shown</li>
+        <li><a href="https://www.ebay.com/itm/156253769329">House of Hydro 5-disc kit</a> · $129.24 shipped · $149.99 <a href="#hh5">new</a></li>
+        <li><a href="https://www.ebay.com/itm/318767980692">House of Hydro 12-disc head</a> · $132.94 shipped · ~$233 with transformer and float</li>
+        <li><a href="https://www.ebay.com/itm/318767986048">House of Hydro 12-disc with transformer</a> · $214.94 shipped · ~$240 with float, $249.99 <a href="#hh12">new</a></li>
+      </ul>
+    </details>
   </div>
 </details>
 <details id="operating-cost" class="disclosure">
   <summary id="operating-heading">Costs and maintenance</summary>
   <div class="disclosure-body guide-section">
-  <p class="guide-intro">For water mist, budget <strong>$1.65–$4.90/h</strong>. For the Entour Chill, record the fluid and ice used during a timed trial. There’s no published consumption rate to budget the whole night from.</p>
+  <p class="guide-intro">Water mist · <strong>$1.65–$4.90/h</strong>. Entour Chill · <strong>~$6/h of fog</strong> plus ice and power. I’ll weigh the ice before and after a test.</p>
 
   <div class="guide-table-wrap">
     <table class="guide-table">
@@ -484,7 +446,7 @@ details p{margin-top:8px}
 <details id="falling-fog" class="disclosure">
   <summary id="fog-heading">Dry ice, CO₂, and nitrogen</summary>
   <div class="disclosure-body guide-section">
-  <p class="guide-intro">An ultrasonic disc makes water droplets directly. A dry-ice machine lowers solid CO₂ into a hot-water bath, creating a burst of cold, wet air. Liquid CO₂ chillers cool fog made by a separate theatrical fog generator. Liquid nitrogen can chill water or humid air, depending on the equipment. Cold fog tends to sink because the surrounding mixture is denser, then lifts or disperses as it warms and mixes. A fan or the machine’s blower can still carry finished fog upward before it exits.</p>
+  <p class="guide-intro">Dry ice cools a hot water bath. Liquid CO₂ chills stage fog. Nitrogen can cool humid air. The cold cloud sinks until it warms up. <a href="#parts-ice">Find dry ice in SF</a>.</p>
   <div class="guide-grid">
     <div class="guide-panel">
       <h3>Best fit for a repeatable tree</h3>
@@ -959,9 +921,38 @@ footage.addEventListener("click", () => {
   footage.setAttribute("aria-pressed", String(footageOnly));
   applyFilters();
 });
+const themeButton = document.getElementById("theme");
+const root = document.documentElement;
+function showTheme() {
+  const mode = root.dataset.theme || "auto";
+  const next = {auto: "dark", dark: "light", light: "auto"}[mode];
+  themeButton.textContent = {auto: "◐  Auto", dark: "☾  Dark", light: "☀  Light"}[mode];
+  themeButton.setAttribute("aria-label", "Theme " + mode + ". Switch to " + next);
+  themeButton.onclick = () => {
+    if (next === "auto") delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try { localStorage.setItem("mist-tree.theme", next); } catch {}
+    showTheme();
+  };
+}
+showTheme();
+
+const kits = [...document.querySelectorAll("#shopping-list .kit")];
+const expandKits = document.getElementById("kit-toggle");
+function updateKits() {
+  expandKits.textContent = kits.every(kit => kit.open) ? "Collapse all" : "Expand all";
+}
+function setKits(open) {
+  for (const kit of kits) kit.open = open;
+  updateKits();
+}
+kits.forEach(kit => kit.addEventListener("toggle", updateKits));
+expandKits.addEventListener("click", () => setKits(!kits.every(kit => kit.open)));
+
 function revealFragment(hash) {
   const target = document.getElementById(hash.slice(1));
   if (!target) return;
+  if (hash === "#shopping-list") setKits(true);
 
   if (target.matches("[data-group]")) {
     if (footageOnly) footage.click();
