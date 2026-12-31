@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:55:42Z",
+  "generatedAt": "2026-12-31T07:46:53Z",
   "source": {
     "provider": "GitHub Actions",
     "repo": "Divide-By-0/Divide-By-0.github.io",
@@ -14,12 +14,6 @@
       "method": "HTTP GET",
       "target": "https://lipoker.io/",
       "samples": [
-        {
-          "t": "2026-10-02T01:25:00Z",
-          "s": "up",
-          "ms": 145.33,
-          "r": "HTTP 200"
-        },
         {
           "t": "2026-10-02T08:08:56Z",
           "s": "up",
@@ -1063,6 +1057,12 @@
           "s": "up",
           "ms": 284.62,
           "r": "HTTP 200"
+        },
+        {
+          "t": "2026-12-31T07:46:53Z",
+          "s": "up",
+          "ms": 343.31,
+          "r": "HTTP 200"
         }
       ]
     },
@@ -1073,12 +1073,6 @@
       "method": "HTTP GET",
       "target": "https://api.lipoker.io/api/health",
       "samples": [
-        {
-          "t": "2026-10-02T01:25:00Z",
-          "s": "up",
-          "ms": 132.91,
-          "r": "HTTP 200"
-        },
         {
           "t": "2026-10-02T08:08:56Z",
           "s": "up",
@@ -2122,6 +2116,12 @@
           "s": "up",
           "ms": 217.61,
           "r": "HTTP 200"
+        },
+        {
+          "t": "2026-12-31T07:46:54Z",
+          "s": "up",
+          "ms": 290.83,
+          "r": "HTTP 200"
         }
       ]
     },
@@ -2132,12 +2132,6 @@
       "method": "HTTP GET",
       "target": "https://api.lipoker.io/api/ready",
       "samples": [
-        {
-          "t": "2026-10-02T01:25:00Z",
-          "s": "up",
-          "ms": 2555.07,
-          "r": "SELECT 1"
-        },
         {
           "t": "2026-10-02T08:08:57Z",
           "s": "up",
@@ -3180,6 +3174,12 @@
           "t": "2026-12-31T00:55:43Z",
           "s": "up",
           "ms": 306.23,
+          "r": "HTTP 200"
+        },
+        {
+          "t": "2026-12-31T07:46:54Z",
+          "s": "up",
+          "ms": 253.23,
           "r": "HTTP 200"
         }
       ]
